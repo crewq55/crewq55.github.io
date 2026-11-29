@@ -26,6 +26,7 @@ lock() {
   local base="${f%.html}"
   local h; h=$(echo -n "${base}:${PW}" | sha256sum | cut -c1-8)
   local secret="${base}-${h}.html"
+  rm -f "$SITE/${base}-"*.html            # vecchi link-hash muoiono a ogni sync
   cp "$SRC/$f" "$SITE/$secret"
   # il blob = il nome segreto cifrato con la password
   local blob; blob=$(echo -n "$secret" | openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -pass "pass:$PW" | base64 -w0)
