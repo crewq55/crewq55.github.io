@@ -82,6 +82,7 @@
       <button data-t="bn" onclick="tab('bn',this)">BAN</button>
       <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
     </div>
+    <button class="ghost" onclick="refresh()" style="width:100%;margin-bottom:12px">⟳ RICARICA</button>
 
     <!-- TICKET -->
     <div id="t-tk"></div>
@@ -301,8 +302,9 @@ async function delRp(u, r) {
   catch (e) { toast(e.message, true); }
 }
 
-// auto-login se sessione viva
+// auto-login se sessione viva + i ticket arrivano da soli ogni 30s
 if (tok) entra();
+setInterval(() => { if (tok && document.getElementById("panel").style.display !== "none") refresh(); }, 30000);
 </script>
 </body>
 </html>
