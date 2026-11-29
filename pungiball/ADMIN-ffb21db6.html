@@ -198,7 +198,7 @@ function renderTk(j) {
   document.getElementById("t-tk").innerHTML = tickets.length
     ? tickets.map((t, i) => `<div class="tk${t.letto ? "" : " unread"}" onclick="apri(${i})">
         <div class="h"><span class="p">${esc(t.player || "?")}</span>
-        <span class="tag ${t.letto ? "done" : "new"}">${t.letto ? "GESTITO" : "NUOVO"}</span></div>
+        <span class="tag ${t.letto ? "done" : "new"}">${t.letto ? "GESTITO" : "NUOVO"}</span>${t.motivo === "sito" ? '<span class="tag" style="background:#8effa0;color:#06210f;margin-left:6px">EMAIL</span>' : ""}</div>
         <div class="h"><span><b style="color:${motCol(t.motivo)}">${esc(t.motivo)}</b> · ${esc(t.lingua || "?")}</span><span>${esc(t.data)}</span></div>
         <div class="t">${esc(t.testo)}</div></div>`).join("")
     : "<div class='sub'>nessun ticket</div>";
@@ -210,6 +210,7 @@ function apri(i) {
   d.innerHTML = `<div class="meta"><b>${esc(t.player || "?")}</b> · ${esc(t.email || "no email")} · ${esc(t.lingua || "?")}<br>${esc(t.uid)} / ${t.ts}</div>
     <div class="msg">${esc(t.testo)}</div>
     ${t.risposta ? `<div class="rep"><b>TUA RISPOSTA (${esc(t.rispostaData || "?")}):</b><br>${esc(t.risposta)}</div>` : ""}
+    ${t.motivo === "sito" ? `<div class="rep" style="border-color:#8effa0"><b style="color:#8effa0">⚠ TICKET DAL SITO:</b> questo utente potrebbe NON avere il gioco — rispondi via email a <b>${esc(t.email)}</b>, non da qui.</div>` : ""}
     <textarea id="rpTxt" placeholder="scrivi la risposta — arriva in-game in MESSAGGI (verde, 48h)"></textarea>
     <div class="row">
       <button class="green" onclick="rispondi(${i})">INVIA RISPOSTA</button>
