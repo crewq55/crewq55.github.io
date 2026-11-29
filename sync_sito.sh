@@ -3,9 +3,16 @@
 # privacy+terms pubblici; checklist+idee dietro gate password.
 # Il gate cifra SOLO il nome del file segreto -> redirect -> la pagina vera
 # e' HTML normale: script/bottoni/immagini funzionano su telefono.
-# uso: bash sync_sito.sh [password]
+# uso: bash sync_sito.sh [password] — senza arg legge pw.txt (locale, mai committato)
 set -e
-PW="$(echo "${1:-saidsaid}" | tr 'A-Z' 'a-z')"
+if [ -n "$1" ]; then
+  PW="$1"
+elif [ -f "$(dirname "$0")/pw.txt" ]; then
+  PW="$(head -1 "$(dirname "$0")/pw.txt" | tr -d '[:space:]')"
+else
+  echo "ERRORE: passa la password o crea pw.txt accanto allo script" >&2; exit 1
+fi
+PW="$(echo "$PW" | tr 'A-Z' 'a-z')"
 SRC="C:/Users/icelil/PunchBall/docs"
 SITE="C:/Users/icelil/site/pungiball"
 TPL="C:/Users/icelil/site/gate_template.html"
