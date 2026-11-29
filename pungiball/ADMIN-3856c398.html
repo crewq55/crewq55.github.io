@@ -114,7 +114,8 @@
     <div class="card" id="t-bn" style="display:none">
       <h4>Banna giocatore (uid)</h4>
       <input id="bnUid" placeholder="uid del giocatore">
-      <button class="red" onclick="doBan(true)" style="width:100%">BANNA</button>
+      <input id="bnMot" placeholder="motivo (lo vede il giocatore)">
+      <button class="red" onclick="doBan()" style="width:100%">BANNA</button>
       <h4 style="margin-top:14px">Bannati</h4>
       <div id="bnList"></div>
     </div>
@@ -184,6 +185,7 @@ function oggi() {
   return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
 }
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const motCol = m => ({ ban: "#ff5b5b", email_persa: "#ffb64d", password: "#ffb64d", problema: "#ffe14d", altro: "#9fb3ff" })[m] || "#7df";
 
 // ---------------- TICKET ----------------
 let tickets = [];
@@ -197,7 +199,7 @@ function renderTk(j) {
     ? tickets.map((t, i) => `<div class="tk${t.letto ? "" : " unread"}" onclick="apri(${i})">
         <div class="h"><span class="p">${esc(t.player || "?")}</span>
         <span class="tag ${t.letto ? "done" : "new"}">${t.letto ? "GESTITO" : "NUOVO"}</span></div>
-        <div class="h"><span>${esc(t.motivo)} · ${esc(t.lingua || "?")}</span><span>${esc(t.data)}</span></div>
+        <div class="h"><span><b style="color:${motCol(t.motivo)}">${esc(t.motivo)}</b> · ${esc(t.lingua || "?")}</span><span>${esc(t.data)}</span></div>
         <div class="t">${esc(t.testo)}</div></div>`).join("")
     : "<div class='sub'>nessun ticket</div>";
 }
@@ -269,7 +271,8 @@ function renderBn(j) {
   const ks = j ? Object.keys(j) : [];
   document.getElementById("nBan").textContent = ks.length;
   document.getElementById("bnList").innerHTML = ks.length
-    ? ks.map(k => `<div class="list-item"><div class="v">${esc(k)}</div>
+    ? ks.map(k => `<div class="list-item"><div class="v">${esc(k)}<br>
+        <span style="color:#ff9a9a">${esc((j[k] && j[k].m) || "")}</span></div>
         <button class="green" onclick="unBan('${k}')">SBANNA</button></div>`).join("")
     : "<div class='sub'>nessun ban</div>";
 }
@@ -277,7 +280,8 @@ async function doBan() {
   const u = document.getElementById("bnUid").value.trim();
   if (!u) { toast("serve l'uid", true); return; }
   if (!confirm("Bannare " + u + "?")) return;
-  try { await db("/bans/" + u, "PUT", true); toast("bannato"); refresh(); }
+  const m = document.getElementById("bnMot").value.trim();
+  try { await db("/bans/" + u, "PUT", m ? { m } : true); toast("bannato"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 async function unBan(u) {
@@ -286,16 +290,42 @@ async function unBan(u) {
 }
 
 // ---------------- REPORT ----------------
+// reports/{segnalato}/{segnalatore} = {m, mid, ts} — risolve i nomi da leaderboard/users
+const nomi = {};
+async function nome(uid, elId) {
+  if (!(uid in nomi)) {
+    nomi[uid] = null;
+    try { nomi[uid] = await db("/leaderboard/" + uid + "/n", "GET") || null; } catch (e) {}
+    if (!nomi[uid]) try { nomi[uid] = await db("/users/" + uid + "/name", "GET") || null; } catch (e) {}
+  }
+  const el = document.getElementById(elId);
+  if (el && nomi[uid]) el.textContent = nomi[uid] + " · " + uid.slice(0, 8) + "…";
+}
 function renderRp(j) {
   let n = 0, html = "";
   if (j) for (const u in j) for (const rep in j[u]) {
     n++;
-    html += `<div class="list-item"><div class="v"><b>${esc(u)}</b><br>
-      <span style="color:#7d8bc9">${esc(j[u][rep].m || "")}</span></div>
-      <button class="red" onclick="delRp('${u}','${rep}')">X</button></div>`;
+    const r = j[u][rep], tag = (u + "_" + rep).replace(/[^a-zA-Z0-9_]/g, "");
+    html += `<div class="list-item"><div class="v">
+      <b style="color:#ff5b5b">${esc(r.m || "")}</b><br>
+      <span style="color:#7d8bc9">segnalato: <span id="rs_${tag}">${esc(u)}</span><br>
+      da: <span id="rd_${tag}">${esc(rep)}</span>${r.mid ? " · match " + esc(r.mid) : ""}<br>
+      ${r.ts ? new Date(r.ts).toLocaleString("it-IT") : ""}</span></div>
+      <div><button class="red" onclick="banRp('${u}','${rep}')">BAN</button>
+      <button class="green" onclick="delRp('${u}','${rep}')">✓</button></div></div>`;
+    nome(u, "rs_" + tag); nome(rep, "rd_" + tag);
   }
   document.getElementById("nRep").textContent = n;
   document.getElementById("rpList").innerHTML = html || "<div class='sub'>nessun report</div>";
+}
+async function banRp(u, rep) {
+  const m = prompt("Motivo ban (lo vede il giocatore bannato):", "cheating rilevato");
+  if (m === null) return;
+  try {
+    await db("/bans/" + u, "PUT", { m });
+    await db(`/reports/${u}/${rep}`, "DELETE");
+    toast("bannato — report chiuso"); refresh();
+  } catch (e) { toast(e.message, true); }
 }
 async function delRp(u, r) {
   try { await db(`/reports/${u}/${r}`, "DELETE"); toast("eliminato"); refresh(); }
