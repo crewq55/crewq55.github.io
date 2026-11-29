@@ -27,6 +27,7 @@ lock() {
 }
 
 lock BETA_CHECKLIST.html "Checklist"
+lock ADMIN.html "Admin"
 lock IDEE.html "Bacheca Idee"
 lock FIREBASE_REGOLE.html "Regole Firebase"
 lock ECONOMIA.html "Economia"

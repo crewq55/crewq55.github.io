@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PKA — Admin</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0f2e; color:#dfe6ff; font-family:'Segoe UI',Arial,sans-serif; min-height:100vh; }
+  .wrap { max-width:640px; margin:0 auto; padding:14px; }
+  h1 { color:#ffd54a; font-size:22px; letter-spacing:2px; text-align:center; margin:12px 0 4px; text-shadow:0 0 18px #ff8f0066; }
+  .sub { text-align:center; color:#7d8bc9; font-size:12px; margin-bottom:14px; }
+  .card { background:#131a3d; border:1px solid #2a3a7a; border-radius:14px; padding:14px; margin-bottom:12px; }
+  input, textarea, select { width:100%; background:#0d1330; border:1px solid #2a3a7a; color:#fff;
+    border-radius:10px; padding:11px; font-size:15px; margin-bottom:8px; }
+  textarea { min-height:80px; resize:vertical; }
+  button { background:linear-gradient(180deg,#ffb300,#ff8f00); color:#241500; font-weight:bold;
+    border:0; border-radius:10px; padding:11px 16px; font-size:14px; cursor:pointer; }
+  button.ghost { background:#2a3a7a; color:#dfe6ff; }
+  button.red { background:#a3232e; color:#fff; }
+  button.green { background:#1d8a4a; color:#fff; }
+  button:disabled { opacity:.4; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; }
+  .tabs button { flex:1; padding:10px 4px; font-size:12px; background:#1a2450; color:#9fb3ff; border-radius:10px; }
+  .tabs button.on { background:linear-gradient(180deg,#ffb300,#ff8f00); color:#241500; }
+  .row { display:flex; gap:8px; }
+  .row>* { flex:1; }
+  .tk { background:#0d1330; border:1px solid #2a3a7a; border-radius:10px; padding:10px; margin-bottom:8px; cursor:pointer; }
+  .tk.unread { border-color:#ffd54a; }
+  .tk .h { display:flex; justify-content:space-between; font-size:12px; color:#9fb3ff; }
+  .tk .p { font-weight:bold; color:#fff; }
+  .tk .t { color:#b9c4f0; font-size:13px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tk .tag { font-size:10px; padding:2px 7px; border-radius:8px; background:#2a3a7a; }
+  .tk .tag.new { background:#ffd54a; color:#241500; }
+  .tk .tag.done { background:#1d8a4a; color:#fff; }
+  .det .meta { font-size:12px; color:#9fb3ff; margin-bottom:6px; word-break:break-all; }
+  .det .msg { background:#0d1330; border-radius:10px; padding:11px; font-size:14px; margin-bottom:10px; white-space:pre-wrap; }
+  .det .rep { background:#0f2b1a; border:1px solid #1d8a4a; border-radius:10px; padding:11px; font-size:14px; margin-bottom:10px; white-space:pre-wrap; }
+  .stats { display:flex; gap:8px; margin-bottom:12px; }
+  .st { flex:1; background:#131a3d; border:1px solid #2a3a7a; border-radius:12px; padding:10px 4px; text-align:center; }
+  .st b { display:block; font-size:20px; color:#ffd54a; }
+  .st span { font-size:10px; color:#9fb3ff; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#1d8a4a; color:#fff;
+    padding:10px 22px; border-radius:12px; font-size:14px; display:none; z-index:9; }
+  .toast.err { background:#a3232e; }
+  .uidbox { font-size:11px; color:#7d8bc9; word-break:break-all; text-align:center; margin-bottom:10px; }
+  .list-item { background:#0d1330; border-radius:10px; padding:10px; margin-bottom:8px; font-size:13px;
+    display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .list-item .v { word-break:break-all; }
+  .list-item button { flex-shrink:0; padding:7px 12px; font-size:12px; }
+  .lbl { font-size:11px; color:#9fb3ff; margin:8px 0 3px; text-transform:uppercase; letter-spacing:1px; }
+  #login { max-width:340px; margin:12vh auto 0; }
+  h4 { color:#9fb3ff; font-size:12px; letter-spacing:1px; margin-bottom:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <div class="card" id="login">
+    <h1>PUNCHKING ADMIN</h1>
+    <div class="sub">pannello controllo gioco</div>
+    <input id="em" type="email" placeholder="email admin" autocomplete="username">
+    <input id="pw" type="password" placeholder="password" autocomplete="current-password">
+    <button onclick="login()" style="width:100%">ENTRA</button>
+    <div class="sub" id="lerr" style="margin-top:8px;color:#ff7a7a"></div>
+  </div>
+
+  <!-- PANNELLO -->
+  <div id="panel" style="display:none">
+    <h1>PUNCHKING ADMIN</h1>
+    <div class="uidbox" id="uidbox"></div>
+    <div class="stats">
+      <div class="st"><b id="nTk">–</b><span>TICKET</span></div>
+      <div class="st"><b id="nBan">–</b><span>BAN</span></div>
+      <div class="st"><b id="nRep">–</b><span>REPORT</span></div>
+      <div class="st"><b id="nMsg">–</b><span>MSG SYS</span></div>
+    </div>
+    <div class="tabs">
+      <button class="on" data-t="tk" onclick="tab('tk',this)">TICKET</button>
+      <button data-t="bc" onclick="tab('bc',this)">BROADCAST</button>
+      <button data-t="bn" onclick="tab('bn',this)">BAN</button>
+      <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
+    </div>
+
+    <!-- TICKET -->
+    <div id="t-tk"></div>
+    <div class="card det" id="tkDet" style="display:none"></div>
+
+    <!-- BROADCAST -->
+    <div class="card" id="t-bc" style="display:none">
+      <h4>Nuovo messaggio di sistema</h4>
+      <div class="lbl">Titolo</div><input id="bcT" placeholder="MAINTENANCE / EVENTO...">
+      <div class="lbl">Testo</div><textarea id="bcX" placeholder="testo del messaggio"></textarea>
+      <div class="row">
+        <div><div class="lbl">Tipo</div><select id="bcTy"><option value="all">all (banner+msg)</option><option value="msg">msg (solo inbox)</option><option value="banner">banner (solo striscione)</option></select></div>
+        <div><div class="lbl">Giorni validità</div><input id="bcG" type="number" placeholder="es. 3"></div>
+      </div>
+      <div class="row">
+        <div><div class="lbl">Data (oggi vuoto)</div><input id="bcD" placeholder="2026-02-21"></div>
+        <div><div class="lbl">Ora</div><input id="bcO" placeholder="18:00"></div>
+      </div>
+      <div class="row">
+        <div><div class="lbl">Ricompensa monete (opt)</div><input id="bcR" type="number" placeholder="0"></div>
+        <div><div class="lbl">Una volta sola</div><select id="bcU"><option value="">no</option><option value="true">sì</option></select></div>
+      </div>
+      <button onclick="sendBc()" style="width:100%;margin-top:8px">PUBBLICA</button>
+      <h4 style="margin-top:14px">Messaggi attivi</h4>
+      <div id="bcList"></div>
+    </div>
+
+    <!-- BAN -->
+    <div class="card" id="t-bn" style="display:none">
+      <h4>Banna giocatore (uid)</h4>
+      <input id="bnUid" placeholder="uid del giocatore">
+      <button class="red" onclick="doBan(true)" style="width:100%">BANNA</button>
+      <h4 style="margin-top:14px">Bannati</h4>
+      <div id="bnList"></div>
+    </div>
+
+    <!-- REPORT -->
+    <div class="card" id="t-rp" style="display:none">
+      <h4>Cheat report automatici</h4>
+      <div id="rpList"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "AIzaSyA5fBqtyRelzgo3TvOhLA2gOukbdLjD4NY";
+const RTDB = "https://punchballarcade-default-rtdb.europe-west1.firebasedatabase.app";
+let tok = sessionStorage.pkaTok || "", uid = sessionStorage.pkaUid || "";
+
+function toast(m, err) {
+  const t = document.getElementById("toast");
+  t.textContent = m; t.className = "toast" + (err ? " err" : "");
+  t.style.display = "block"; setTimeout(() => t.style.display = "none", 2600);
+}
+async function db(path, method, body) {
+  const r = await fetch(RTDB + path + ".json?auth=" + tok,
+    method === "GET" ? {} : { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error("HTTP " + r.status + (r.status === 401 || r.status === 403 ? " — non sei in admins/{uid}" : ""));
+  return r.json();
+}
+async function login() {
+  const em = document.getElementById("em").value.trim(), pw = document.getElementById("pw").value;
+  try {
+    const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API,
+      { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: em, password: pw, returnSecureToken: true }) });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error.message);
+    tok = j.idToken; uid = j.localId;
+    sessionStorage.pkaTok = tok; sessionStorage.pkaUid = uid;
+    entra();
+  } catch (e) { document.getElementById("lerr").textContent = e.message; }
+}
+async function entra() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  document.getElementById("uidbox").textContent = "uid: " + uid + " — se 403: aggiungi admins/" + uid + " = true in console";
+  await refresh();
+}
+async function refresh() {
+  try {
+    const [tk, bn, rp, sy] = await Promise.all([
+      db("/supportMessages", "GET").catch(() => null),
+      db("/bans", "GET").catch(() => null),
+      db("/reports", "GET").catch(() => null),
+      db("/system", "GET").catch(() => null)]);
+    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy);
+  } catch (e) { toast(e.message, true); }
+}
+function tab(t, el) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
+  el.classList.add("on");
+  ["tk", "bc", "bn", "rp"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
+  document.getElementById("tkDet").style.display = "none";
+}
+function oggi() {
+  const d = new Date();
+  return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------------- TICKET ----------------
+let tickets = [];
+function renderTk(j) {
+  tickets = [];
+  if (j) for (const u in j) for (const ts in j[u])
+    tickets.push({ uid: u, ts, ...j[u][ts] });
+  tickets.sort((a, b) => (a.letto ? 1 : 0) - (b.letto ? 1 : 0) || b.ts - a.ts);
+  document.getElementById("nTk").textContent = tickets.filter(t => !t.letto).length;
+  document.getElementById("t-tk").innerHTML = tickets.length
+    ? tickets.map((t, i) => `<div class="tk${t.letto ? "" : " unread"}" onclick="apri(${i})">
+        <div class="h"><span class="p">${esc(t.player || "?")}</span>
+        <span class="tag ${t.letto ? "done" : "new"}">${t.letto ? "GESTITO" : "NUOVO"}</span></div>
+        <div class="h"><span>${esc(t.motivo)} · ${esc(t.lingua || "?")}</span><span>${esc(t.data)}</span></div>
+        <div class="t">${esc(t.testo)}</div></div>`).join("")
+    : "<div class='sub'>nessun ticket</div>";
+}
+function apri(i) {
+  const t = tickets[i];
+  const d = document.getElementById("tkDet");
+  d.style.display = "block";
+  d.innerHTML = `<div class="meta"><b>${esc(t.player || "?")}</b> · ${esc(t.email || "no email")} · ${esc(t.lingua || "?")}<br>${esc(t.uid)} / ${t.ts}</div>
+    <div class="msg">${esc(t.testo)}</div>
+    ${t.risposta ? `<div class="rep"><b>TUA RISPOSTA (${esc(t.rispostaData || "?")}):</b><br>${esc(t.risposta)}</div>` : ""}
+    <textarea id="rpTxt" placeholder="scrivi la risposta — arriva in-game in MESSAGGI (verde, 48h)"></textarea>
+    <div class="row">
+      <button class="green" onclick="rispondi(${i})">INVIA RISPOSTA</button>
+      <button class="red" onclick="cancella(${i})">ELIMINA</button>
+    </div>`;
+  d.scrollIntoView({ behavior: "smooth" });
+}
+async function rispondi(i) {
+  const t = tickets[i], r = document.getElementById("rpTxt").value.trim();
+  if (r.length < 2) { toast("risposta troppo corta", true); return; }
+  try {
+    await db(`/supportMessages/${t.uid}/${t.ts}`, "PATCH",
+      { risposta: r, rispostaData: oggi(), letto: true });
+    toast("risposta inviata — il giocatore la vede in MESSAGGI");
+    refresh();
+  } catch (e) { toast(e.message, true); }
+}
+async function cancella(i) {
+  const t = tickets[i];
+  if (!confirm("Eliminare il ticket di " + (t.player || t.uid) + "?")) return;
+  try {
+    await db(`/supportMessages/${t.uid}/${t.ts}`, "DELETE");
+    toast("ticket eliminato"); refresh();
+  } catch (e) { toast(e.message, true); }
+}
+
+// ---------------- BROADCAST ----------------
+function renderSy(j) {
+  const ks = j ? Object.keys(j) : [];
+  document.getElementById("nMsg").textContent = ks.length;
+  document.getElementById("bcList").innerHTML = ks.length
+    ? ks.sort().reverse().map(k => `<div class="list-item"><div class="v"><b>${esc(j[k].titolo || k)}</b><br><span style="color:#7d8bc9">${esc(k)} · ${esc(j[k].data || "")}</span></div>
+        <button class="red" onclick="delBc('${k}')">X</button></div>`).join("")
+    : "<div class='sub'>nessun messaggio</div>";
+}
+async function sendBc() {
+  const t = document.getElementById("bcT").value.trim(), x = document.getElementById("bcX").value.trim();
+  if (!t || !x) { toast("titolo e testo obbligatori", true); return; }
+  const id = "msg_" + Date.now();
+  const m = { titolo: t, testo: x, tipo: document.getElementById("bcTy").value,
+              data: document.getElementById("bcD").value.trim() || oggi(),
+              ora: document.getElementById("bcO").value.trim() || "12:00" };
+  const g = parseInt(document.getElementById("bcG").value); if (g > 0) m.giorni = g;
+  const r = parseInt(document.getElementById("bcR").value); if (r > 0) m.ricompensa = r;
+  if (document.getElementById("bcU").value) m.una = true;
+  try {
+    await db("/system/" + id, "PUT", m);
+    toast("messaggio pubblicato"); refresh();
+  } catch (e) { toast(e.message, true); }
+}
+async function delBc(k) {
+  if (!confirm("Eliminare " + k + "?")) return;
+  try { await db("/system/" + k, "DELETE"); toast("eliminato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------- BAN ----------------
+function renderBn(j) {
+  const ks = j ? Object.keys(j) : [];
+  document.getElementById("nBan").textContent = ks.length;
+  document.getElementById("bnList").innerHTML = ks.length
+    ? ks.map(k => `<div class="list-item"><div class="v">${esc(k)}</div>
+        <button class="green" onclick="unBan('${k}')">SBANNA</button></div>`).join("")
+    : "<div class='sub'>nessun ban</div>";
+}
+async function doBan() {
+  const u = document.getElementById("bnUid").value.trim();
+  if (!u) { toast("serve l'uid", true); return; }
+  if (!confirm("Bannare " + u + "?")) return;
+  try { await db("/bans/" + u, "PUT", true); toast("bannato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+async function unBan(u) {
+  try { await db("/bans/" + u, "DELETE"); toast("sbannato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------- REPORT ----------------
+function renderRp(j) {
+  let n = 0, html = "";
+  if (j) for (const u in j) for (const rep in j[u]) {
+    n++;
+    html += `<div class="list-item"><div class="v"><b>${esc(u)}</b><br>
+      <span style="color:#7d8bc9">${esc(j[u][rep].m || "")}</span></div>
+      <button class="red" onclick="delRp('${u}','${rep}')">X</button></div>`;
+  }
+  document.getElementById("nRep").textContent = n;
+  document.getElementById("rpList").innerHTML = html || "<div class='sub'>nessun report</div>";
+}
+async function delRp(u, r) {
+  try { await db(`/reports/${u}/${r}`, "DELETE"); toast("eliminato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// auto-login se sessione viva
+if (tok) entra();
+</script>
+</body>
+</html>
