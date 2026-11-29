@@ -184,7 +184,8 @@
     <div class="item"><input type="checkbox" data-k="ac8" checked><span><b>Sito promo</b><small>crewq55.github.io/pungiball-site — landing stile Play Store: logo, screenshot, badge leghe, AgaStudio</small></span></div>
     <div class="item"><input type="checkbox" data-k="d3" checked><span><b>Cloud save</b><small>users/{uid}: monete, personaggi, stat, rank, premi — merge "vince il massimo"</small></span></div>
     <div class="item"><input type="checkbox" data-k="d5" checked><span><b>Bot assistenza</b><small>chat multilingua → ticket su Firebase supportMessages</small></span></div>
-    <div class="item"><input type="checkbox" data-k="d6" checked><span><b>Regole RTDB</b><small>supportMessages, leaderboard, users, system, queue/match/matchbox, bans, reports</small></span></div>
+    <div class="item"><input type="checkbox" data-k="d6" checked><span><b>Regole RTDB</b><small>admins, supportMessages, leaderboard, users, system, queue/match/matchbox, bans, reports</small></span></div>
+    <div class="item"><input type="checkbox" data-k="adm1" checked><span><b>Pannello ADMIN web</b><small>crewq55.github.io/pungiball/ADMIN.html — login account Firebase + nodo <code>admins/{uid}=true</code> — tab TICKET (risposta arriva in-game verde), BROADCAST (scrive /system), BAN con motivo, REPORT (nomi giocatori + BAN diretto) — auto-refresh 30s</small></span></div>
     <div class="item"><input type="checkbox" data-k="d7" checked><span><b>Avviso guest</b><small>reminder registrazione ogni ~2,5 min → punta a Settings → ButtonGoogleAdd</small></span></div>
     <div class="item"><input type="checkbox" data-k="d4" checked><span><b>Messaggi di sistema</b><small>striscione + posta + regali monete — programmabili con datastart/orastart/datafine/orafine, una/nuovi, per-lingua — vedi Firebase Ops</small></span></div>
     <div class="item"><input type="checkbox" data-k="b1" checked><span><b>Tasto Back Android</b><small>chiude pannelli a livelli, annulla ricerca ranked, conferma uscita</small></span></div>
@@ -330,21 +331,24 @@
     </div>
     <h4>Premi classifica stagione</h4>
     <div class="kv"><b>Nodo</b><span><code>premiLeader</code> = <code>{"p1":5000,"p2":3000,"p3":2000,"p4_10":1000,"p11_20":500}</code> — editabili senza aggiornare l'app (manca → default interno)</span></div>
-    <h4>Bannare un cheater</h4>
-    <div class="kv"><b>Nodo</b><span><code>bans/{uid}</code> = <code>true</code> → schermo nero + form appello assistenza. L'uid lo trovi in <code>users/</code> o <code>reports/</code></span></div>
+    <h4>Pannello admin web — ADMIN.html (metodo principale)</h4>
+    <div class="kv"><b>URL</b><span><code>crewq55.github.io/pungiball/ADMIN.html</code> — file <code>docs/ADMIN.html</code> nel repo (in <code>lock</code> di sync_sito.sh)</span></div>
+    <div class="kv"><b>Login</b><span>email + password di un account Firebase Auth (serve password, non solo Google — vedi nota sotto) → ti mostra il tuo <code>uid</code> → in console metti <code>admins/{uid} = true</code> → ricarica</span></div>
+    <div class="kv"><b>TICKET</b><span>lista supportMessages — NUOVO/GESTITO, motivo colorato (<b>ban=rosso</b>, password/email=arancio, problema=giallo) → APRI → INVIA RISPOSTA scrive <code>risposta</code>+<code>rispostaData</code>+<code>letto:true</code> → il giocatore la vede in MESSAGGI verde (48h). Auto-refresh 30s + ⟳ RICARICA</span></div>
+    <div class="kv"><b>BROADCAST</b><span>scrive <code>system/{id}</code> dal form (titolo/testo/tipo/date/regalo) — alternativa rapida al generatore JSON sopra</span></div>
+    <div class="kv"><b>BAN</b><span>uid + motivo → <code>bans/{uid} = {m:"..."}</code> — il bannato vede il motivo nello schermo nero. Lista ban con motivi + SBANNA</span></div>
+    <div class="kv"><b>REPORT</b><span>cheat report con <b>nomi risolti</b> (non uid), match id, data → <b>BAN</b> diretto (banna + chiude il report) o ✓ archivia</span></div>
+    <div class="kv"><b>Nota login</b><span>l'account Google-only non ha password Firebase → nel gioco usa PASSWORD DIMENTICATA per aggiungerla, oppure Authentication → Aggiungi utente per un account admin dedicato</span></div>
+    <h4>Bannare un cheater (console, fallback)</h4>
+    <div class="kv"><b>Nodo</b><span><code>bans/{uid}</code> = <code>{"m":"motivo"}</code> (o <code>true</code>) → schermo nero + form appello assistenza. Il motivo <code>m</code> appare al bannato</span></div>
     <h4>Crash dei giocatori</h4>
     <div class="kv"><b>Nodo</b><span><code>users/{uid}/crash</code> → lista di <code>{t,m,s,v,d,o,ts}</code>: t = tipo (x exception, e error, a assert), m = messaggio, s = stack, v = versione, d = device, o = OS</span></div>
-    <h4>Ticket assistenza — come rispondere (privato, arriva in-game)</h4>
-    <div class="kv"><b>Nodo</b><span><code>supportMessages/{uid}</code> → ticket del giocatore (bot login + pannello SUPPORT/BUG in Setting)</span></div>
-    <div class="kv"><b>Passo 1</b><span>Firebase Console → <b>Realtime Database</b> → <code>supportMessages</code> → cerca ticket con <code>"letto": false</code>. Dentro trovi: <code>player</code>, <code>email</code>, <code>motivo</code>, <code>testo</code>, <code>data</code></span></div>
-    <div class="kv"><b>Passo 2</b><span>Apri il ticket (<code>{uid}/{timestamp}</code>) → <b>+ aggiungi campo</b> <code>risposta</code> (stringa) = la tua risposta</span></div>
-    <div class="kv"><b>Passo 3</b><span>Aggiungi <code>rispostaData</code> (stringa) = data di oggi formato <code>2026-02-21</code> → la risposta si auto-cancella dopo 48h (senza data resta finché non elimini il nodo)</span></div>
-    <div class="kv"><b>Passo 4</b><span>Cambia <code>letto</code> in <code>true</code> → sai che l'hai gestito</span></div>
-    <div class="kv"><b>Risultato</b><span>il giocatore vede la risposta in <b>MESSAGGI</b> (inbox) — riga verde <i>SUPPORT</i> con la sua domanda + la tua risposta, badge verde sul bottone. <b>Nessuno scrive manualmente uid: i ticket sono già sotto il suo uid</b></span></div>
-    <div class="kv"><b>Esempio</b><span><code>supportMessages/abc123/1739999999</code> dopo la risposta:<br><code>{ "email":"mario@x.com", "motivo":"panel", "testo":"crashes on ranked", "player":"MarioKing", "data":"2026-02-21 14:32 UTC", "letto":true, "risposta":"Fixed in update 1.2, thanks!", "rispostaData":"2026-02-21" }</code></span></div>
+    <h4>Ticket assistenza — da console (fallback)</h4>
+    <div class="kv"><b>Nodo</b><span><code>supportMessages/{uid}/{ts}</code> → ticket del giocatore. Fonti: pannello SUPPORT/BUG (motivo <code>panel</code>), bot login (<code>problema/password/email_persa/altro</code>), appello ban (<code>ban</code>)</span></div>
+    <div class="kv"><b>Rispondere</b><span>nel ticket aggiungi <code>risposta</code> (testo) + <code>rispostaData</code> (<code>2026-02-21</code>, scade 48h) + <code>letto:true</code> → arriva in MESSAGGI verde in-game. ADMIN.html lo fa in un click</span></div>
     <div class="kv"><b>Cancellare</b><span>elimina il nodo ticket → la risposta sparisce ovunque (console bypassa le rules)</span></div>
     <h4>Cheat report automatici</h4>
-    <div class="kv"><b>Nodo</b><span><code>reports/{uid}</code> → segnalazioni auto per score ≥2000 impossibili</span></div>
+    <div class="kv"><b>Nodo</b><span><code>reports/{segnalato}/{segnalatore}</code> = <code>{m, mid, ts}</code> → segnalazioni auto per score ≥2000 impossibili. In ADMIN.html tab REPORT: nomi + BAN diretto</span></div>
   </div>
 </div>
 
@@ -493,9 +497,10 @@
       <b>queue/{uid}</b><span>matchmaking: chi cerca (+ "cd" sfide amici) — <code>.indexOn ts</code>, delete scaduti &gt;40s/</code>70s</span>
       <b>matchbox/{uid}</b><span>invito match trovato</span>
       <b>match/{a_b}</b><span>stanza: pa0..2/pb0..2 (-1 non tirato, 0 miss), primo, ts turni, ea/eb emoji</span>
-      <b>supportMessages/{uid}</b><span>ticket bot assistenza</span>
-      <b>bans/{uid}</b><span>ban manuale → schermo nero + appello</span>
-      <b>reports/{uid}</b><span>segnalazioni auto score ≥2000</span>
+      <b>admins/{uid}</b><span>admin autorizzati — sbloccano ADMIN.html (read/write da console)</span>
+      <b>supportMessages/{uid}/{ts}</b><span>ticket assistenza (pannello Setting, bot login, appello ban) → risposta in ADMIN.html</span>
+      <b>bans/{uid}</b><span>ban → schermo nero + appello — <code>{m:"motivo"}</code> visibile al bannato</span>
+      <b>reports/{segnalato}/{segnalatore}</b><span>segnalazioni auto score ≥2000 → ADMIN.html tab REPORT</span>
     </div></div>
   <div class="card"><h3>Quota Firebase (Spark gratis) — post-ottimizzazione</h3>
     <p><b>10 GB/mese download</b> · 1 GB storage · 100 connessioni realtime.<br>
