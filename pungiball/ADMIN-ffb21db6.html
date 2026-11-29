@@ -185,7 +185,7 @@ function oggi() {
   return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
 }
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const motCol = m => ({ ban: "#ff5b5b", email_persa: "#ffb64d", password: "#ffb64d", problema: "#ffe14d", altro: "#9fb3ff" })[m] || "#7df";
+const motCol = m => ({ ban: "#ff5b5b", email_persa: "#ffb64d", password: "#ffb64d", problema: "#ffe14d", altro: "#9fb3ff", sito: "#8effa0" })[m] || "#7df";
 
 // ---------------- TICKET ----------------
 let tickets = [];
