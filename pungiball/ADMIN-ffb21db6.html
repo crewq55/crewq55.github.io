@@ -82,7 +82,10 @@
       <button data-t="bn" onclick="tab('bn',this)">BAN</button>
       <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
     </div>
-    <button class="ghost" onclick="refresh()" style="width:100%;margin-bottom:12px">⟳ RICARICA</button>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
+      <button class="red" onclick="esci()">ESCI</button>
+    </div>
 
     <!-- TICKET -->
     <div id="t-tk"></div>
@@ -139,11 +142,37 @@ function toast(m, err) {
   t.textContent = m; t.className = "toast" + (err ? " err" : "");
   t.style.display = "block"; setTimeout(() => t.style.display = "none", 2600);
 }
-async function db(path, method, body) {
+async function db(path, method, body, retry = true) {
   const r = await fetch(RTDB + path + ".json?auth=" + tok,
     method === "GET" ? {} : { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error("HTTP " + r.status + (r.status === 401 || r.status === 403 ? " — non sei in admins/{uid}" : ""));
+  // idToken scade dopo 1h: al primo 401 rinnova col refresh token e riprova
+  if ((r.status === 401 || r.status === 403) && retry && await rinnova()) return db(path, method, body, false);
+  if (!r.ok) {
+    if (r.status === 401 || r.status === 403) esci("sessione scaduta o non sei in admins/{uid} — rilogga");
+    throw new Error("HTTP " + r.status);
+  }
   return r.json();
+}
+async function rinnova() {
+  const rt = sessionStorage.pkaRef;
+  if (!rt) return false;
+  try {
+    const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + API, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "grant_type=refresh_token&refresh_token=" + rt });
+    const j = await r.json();
+    if (!j.id_token) return false;
+    tok = j.id_token; sessionStorage.pkaTok = tok;
+    sessionStorage.pkaRef = j.refresh_token;
+    return true;
+  } catch (e) { return false; }
+}
+function esci(msg) {
+  delete sessionStorage.pkaTok; delete sessionStorage.pkaUid; delete sessionStorage.pkaRef;
+  tok = uid = "";
+  document.getElementById("panel").style.display = "none";
+  document.getElementById("login").style.display = "block";
+  if (msg) document.getElementById("lerr").textContent = msg;
 }
 async function login() {
   const em = document.getElementById("em").value.trim(), pw = document.getElementById("pw").value;
@@ -155,13 +184,19 @@ async function login() {
     if (j.error) throw new Error(j.error.message);
     tok = j.idToken; uid = j.localId;
     sessionStorage.pkaTok = tok; sessionStorage.pkaUid = uid;
+    sessionStorage.pkaRef = j.refreshToken;
     entra();
-  } catch (e) { document.getElementById("lerr").textContent = e.message; }
+  } catch (e) {
+    const m = e.message || "";
+    document.getElementById("lerr").textContent =
+      /CREDENTIAL|PASSWORD|EMAIL/i.test(m) ? "email o password sbagliate (serve l'account Firebase, non il codice del sito)" : m;
+  }
 }
 async function entra() {
   document.getElementById("login").style.display = "none";
   document.getElementById("panel").style.display = "block";
   document.getElementById("uidbox").textContent = "uid: " + uid + " — se 403: aggiungi admins/" + uid + " = true in console";
+  await rinnova();
   await refresh();
 }
 async function refresh() {
@@ -333,8 +368,8 @@ async function delRp(u, r) {
   catch (e) { toast(e.message, true); }
 }
 
-// auto-login se sessione viva + i ticket arrivano da soli ogni 30s
-if (tok) entra();
+// auto-login se sessione viva (anche solo refresh token) + i ticket arrivano da soli ogni 30s
+if (tok || sessionStorage.pkaRef) entra();
 setInterval(() => { if (tok && document.getElementById("panel").style.display !== "none") refresh(); }, 30000);
 </script>
 </body>
