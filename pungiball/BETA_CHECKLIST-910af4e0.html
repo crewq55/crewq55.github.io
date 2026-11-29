@@ -243,9 +243,9 @@
     <div class="item"><input type="checkbox" data-k="y8" checked><span><b>Collega guest → account</b><small>ButtonGoogleAdd in Setting + avviso guest punta a Settings ✅ (login Google su device = voce b4)</small></span></div>
     <div class="item"><input type="checkbox" data-k="y10"><span><b>Evento (solo 1)</b><small>evento a tempo nella cella calendario PanelEvent — testo/timer da /system</small></span></div>
     <div class="item"><input type="checkbox" data-k="y11"><span><b>Zona "?" misteriosa</b><small>slot in basso PanelEvent — idee nel tab Futuro</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y13"><span><b>Pannello Assistenza in Setting</b><small>bot esiste — collegare UI</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y13" checked><span><b>Pannello Assistenza in Setting</b><small>FATTO ✅ SUPPORT/BUG → PanelSuportSetting: hint in loop, ≥10 caratteri, ticket su Firebase — risposte private verdi in MESSAGGI (48h)</small></span></div>
     <div class="item"><input type="checkbox" data-k="y14"><span><b>Achievements ondata 2</b><small>step 2 pronti in ECONOMIA.html</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y16"><span><b>Template email Firebase</b> <span class="prio">BLOCCATO</span><small>brandizzare mail con logo — Firebase blocca edit, da ritentare</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y16"><span><b>Template email Firebase</b><small>BLOCCATO lato Firebase ("aggiornamenti non disponibili per questo progetto") — testi EN pronti in <code>docs/EMAIL_TEMPLATES.txt</code> da incollare quando si sblocca. Mittente e reply-to già impostati ✅</small> <span class="prio">BLOCCATO</span><small>brandizzare mail con logo — Firebase blocca edit, da ritentare</small></span></div>
   </div>
 </div>
 
@@ -334,8 +334,15 @@
     <div class="kv"><b>Nodo</b><span><code>bans/{uid}</code> = <code>true</code> → schermo nero + form appello assistenza. L'uid lo trovi in <code>users/</code> o <code>reports/</code></span></div>
     <h4>Crash dei giocatori</h4>
     <div class="kv"><b>Nodo</b><span><code>users/{uid}/crash</code> → lista di <code>{t,m,s,v,d,o,ts}</code>: t = tipo (x exception, e error, a assert), m = messaggio, s = stack, v = versione, d = device, o = OS</span></div>
-    <h4>Ticket assistenza</h4>
-    <div class="kv"><b>Nodo</b><span><code>supportMessages/{uid}</code> → messaggi del bot assistenza per utente</span></div>
+    <h4>Ticket assistenza — come rispondere (privato, arriva in-game)</h4>
+    <div class="kv"><b>Nodo</b><span><code>supportMessages/{uid}</code> → ticket del giocatore (bot login + pannello SUPPORT/BUG in Setting)</span></div>
+    <div class="kv"><b>Passo 1</b><span>Firebase Console → <b>Realtime Database</b> → <code>supportMessages</code> → cerca ticket con <code>"letto": false</code>. Dentro trovi: <code>player</code>, <code>email</code>, <code>motivo</code>, <code>testo</code>, <code>data</code></span></div>
+    <div class="kv"><b>Passo 2</b><span>Apri il ticket (<code>{uid}/{timestamp}</code>) → <b>+ aggiungi campo</b> <code>risposta</code> (stringa) = la tua risposta</span></div>
+    <div class="kv"><b>Passo 3</b><span>Aggiungi <code>rispostaData</code> (stringa) = data di oggi formato <code>2026-02-21</code> → la risposta si auto-cancella dopo 48h (senza data resta finché non elimini il nodo)</span></div>
+    <div class="kv"><b>Passo 4</b><span>Cambia <code>letto</code> in <code>true</code> → sai che l'hai gestito</span></div>
+    <div class="kv"><b>Risultato</b><span>il giocatore vede la risposta in <b>MESSAGGI</b> (inbox) — riga verde <i>SUPPORT</i> con la sua domanda + la tua risposta, badge verde sul bottone. <b>Nessuno scrive manualmente uid: i ticket sono già sotto il suo uid</b></span></div>
+    <div class="kv"><b>Esempio</b><span><code>supportMessages/abc123/1739999999</code> dopo la risposta:<br><code>{ "email":"mario@x.com", "motivo":"panel", "testo":"crashes on ranked", "player":"MarioKing", "data":"2026-02-21 14:32 UTC", "letto":true, "risposta":"Fixed in update 1.2, thanks!", "rispostaData":"2026-02-21" }</code></span></div>
+    <div class="kv"><b>Cancellare</b><span>elimina il nodo ticket → la risposta sparisce ovunque (console bypassa le rules)</span></div>
     <h4>Cheat report automatici</h4>
     <div class="kv"><b>Nodo</b><span><code>reports/{uid}</code> → segnalazioni auto per score ≥2000 impossibili</span></div>
   </div>
