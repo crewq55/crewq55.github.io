@@ -167,7 +167,7 @@
   <div class="card"><h3>Gioco</h3>
     <div class="item"><input type="checkbox" data-k="g1" checked><span><b>Gameplay pungiball 3D</b><small>turni cinematici, mira sulla palla, tecniche, macchine varianti, conteggio imprevedibile</small></span></div>
     <div class="item"><input type="checkbox" data-k="g2" checked><span><b>Personaggi + upgrade</b><small>selezione, acquisto, livelli, stat Forza/Focus/Rabbia, economia ribilanciata</small></span></div>
-    <div class="item"><input type="checkbox" data-k="g3" checked><span><b>Ranked</b><small>matchmaking, rank tiers, difficoltà per rango, punti, stagione con timer</small></span></div>
+    <div class="item"><input type="checkbox" data-k="g3" checked><span><b>Ranked</b><small>matchmaking, rank tiers, difficoltà per rango, punti, stagione con timer — IA rank-aware (forza colpi scala col suo rank, Bronze ~46% cap → PunchKing ~79%) + char credibili: Bronze/Silver solo gratis, Platinum+ tutto il roster</small></span></div>
     <div class="item"><input type="checkbox" data-k="g4" checked><span><b>Daily reward + tutorial</b><small>premio 24h, tutorial guidato con coach, regalo 1000 monete</small></span></div>
     <div class="item"><input type="checkbox" data-k="g5" checked><span><b>Audio completo</b><small>suoni reali + procedurali, crossfade musica, volumi solo da SndVolumi, ducking</small></span></div>
     <div class="item"><input type="checkbox" data-k="g6" checked><span><b>Profilo + avatar</b><small>nome, livello, EXP, avatar liberi/VIP, statistiche</small></span></div>
@@ -199,7 +199,7 @@
     <div class="item"><input type="checkbox" data-k="ng1" checked><span><b>Gioco solo online (NetGate)</b><small>ogni azione di rete offline → toast "NESSUNA CONNESSIONE INTERNET" — lingua bloccata in match, niente ranked vs IA</small></span></div>
     <div class="item"><input type="checkbox" data-k="ng2" checked><span><b>Attesa avversario + connessione</b><small>IN ATTESA DELL'AVVERSARIO in handshake rdy + CONNESSIONE PERSA se i poll falliscono — forfait automatico a 2 miss</small></span></div>
     <div class="item"><input type="checkbox" data-k="ng3" checked><span><b>AdsFree 5/24h + MusicaTutorial</b><small>5 ads gratis/24h da 50 monete con volo moneta + traccia tutorial dedicata con fade out</small></span></div>
-    <div class="item"><input type="checkbox" data-k="mm1" checked><span><b>Matchmaking scalabile + fascia rank</b><small>coda O(1) orderBy+limitToFirst(15), backoff a coda vuota, cleanup fantasmi — fascia ±1 lega, master↔platino 20%</small></span></div>
+    <div class="item"><input type="checkbox" data-k="mm1" checked><span><b>Matchmaking scalabile + fascia rank</b><small>coda O(1) orderBy+limitToFirst(15), backoff a coda vuota, cleanup fantasmi — fascia ±1 lega, master↔platino 20%. Fallback IA invisibile: se nessuno arriva in ~25s entra la IA (istante random 3-8s, suono found + schermata VS identica a un player, nomi umani tipo MarcoPugile) — mai "avversario non trovato", niente bottone da cliccare; rete morta o non loggato → IA subito</small></span></div>
     <div class="item"><input type="checkbox" data-k="mm2" checked><span><b>Interstitial ogni 5-6 match</b><small>a fine partita prima del risultato, anche ranked — mai 2 spot di fila (salta l'ads del perdente)</small></span></div>
     <div class="item"><input type="checkbox" data-k="av1" checked><span><b>Avatar a regole (AvatarRules)</b><small>AvatarVip{lv} + alias Avatar{n}Vip, AvatarVip{Lega} (max storico), AvatarRank{n} settimanale rotante, AvatarMission{n} permanente, suffissi Girl/Uomo — lucchetto + requisito nel report, riblocco automatico</small></span></div>
     <div class="item"><input type="checkbox" data-k="av2" checked><span><b>Griglia avatar automatica 4×N</b><small>slot clonati e disposti dal codice (misura il pannello) — righe in base al numero di avatar, niente lavoro in scena</small></span></div>
@@ -215,7 +215,7 @@
     <div class="item"><input type="checkbox" data-k="m4" checked><span><b>Canvas responsive</b><small>ScaleWithScreenSize 1440×3088 — adatto a tutti i telefoni</small></span></div>
     <div class="item"><input type="checkbox" data-k="m5" checked><span><b>Materiali personaggi veri</b><small>diffuse+normal, luci studio a 3 punti sull'anteprima</small></span></div>
     <div class="item"><input type="checkbox" data-k="m6" checked><span><b>Grafica 3 livelli</b><small>Basso/Medio/Alto: ombre, cascades, AA, render scale</small></span></div>
-    <div class="item"><input type="checkbox" data-k="m7" checked><span><b>Fix UI vari</b><small>leaderboard pulita al primo render, avviso ranked dentro schermo, banner benvenuto 1 volta sola, badge char spento correttamente</small></span></div>
+    <div class="item"><input type="checkbox" data-k="m7" checked><span><b>Fix UI vari</b><small>leaderboard pulita al primo render, avviso ranked dentro schermo, banner benvenuto 1 volta sola, badge char spento correttamente — ricompense fine match con icone (stella-guantone XP + moneta PNG, righe player/nemico posizionate a mano 118px, numeri oro 72, x2 ads aggiorna)</small></span></div>
     <div class="item"><input type="checkbox" data-k="cl1" checked><span><b>Crash report mini</b><small>CrashLog.cs → exception/error su users/{uid}/crash — leggibili in Firebase Console (vedi Ops)</small></span></div>
   </div>
   <div class="card"><h3>Build & Store</h3>
