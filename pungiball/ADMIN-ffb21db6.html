@@ -75,12 +75,14 @@
       <div class="st"><b id="nBan">–</b><span>BAN</span></div>
       <div class="st"><b id="nRep">–</b><span>REPORT</span></div>
       <div class="st"><b id="nMsg">–</b><span>MSG SYS</span></div>
+      <div class="st"><b id="nPl">–</b><span>PLAYER</span></div>
     </div>
     <div class="tabs">
       <button class="on" data-t="tk" onclick="tab('tk',this)">TICKET</button>
       <button data-t="bc" onclick="tab('bc',this)">BROADCAST</button>
       <button data-t="bn" onclick="tab('bn',this)">BAN</button>
       <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
+      <button data-t="pl" onclick="tab('pl',this)">PLAYER</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
@@ -118,7 +120,9 @@
       <h4>Banna giocatore (uid)</h4>
       <input id="bnUid" placeholder="uid del giocatore">
       <input id="bnMot" placeholder="motivo (lo vede il giocatore)">
-      <button class="red" onclick="doBan()" style="width:100%">BANNA</button>
+      <div class="lbl">Giorni sospensione (0 = ban permanente)</div>
+      <input id="bnGg" type="number" value="0" min="0">
+      <button class="red" onclick="doBan()" style="width:100%">BANNA / SOSPENDI</button>
       <h4 style="margin-top:14px">Bannati</h4>
       <div id="bnList"></div>
     </div>
@@ -127,6 +131,18 @@
     <div class="card" id="t-rp" style="display:none">
       <h4>Cheat report automatici</h4>
       <div id="rpList"></div>
+    </div>
+
+    <!-- PLAYER -->
+    <div class="card" id="t-pl" style="display:none">
+      <h4>Giocatori registrati</h4>
+      <select id="plSort" onchange="renderPlList()">
+        <option value="liv">ordina: livello</option>
+        <option value="monete">ordina: monete</option>
+        <option value="exp">ordina: exp</option>
+      </select>
+      <div id="plList"></div>
+      <div class="card det" id="plDet" style="display:none"></div>
     </div>
   </div>
 </div>
@@ -207,13 +223,16 @@ async function refresh() {
       db("/reports", "GET").catch(() => null),
       db("/system", "GET").catch(() => null)]);
     renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy);
+    if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
   } catch (e) { toast(e.message, true); }
 }
+let tabOn = "tk";
 function tab(t, el) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
-  el.classList.add("on");
-  ["tk", "bc", "bn", "rp"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
+  el.classList.add("on"); tabOn = t;
+  ["tk", "bc", "bn", "rp", "pl"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
   document.getElementById("tkDet").style.display = "none";
+  if (t === "pl" && !plLoaded) loadPl();
 }
 function oggi() {
   const d = new Date();
@@ -306,18 +325,30 @@ async function delBc(k) {
 function renderBn(j) {
   const ks = j ? Object.keys(j) : [];
   document.getElementById("nBan").textContent = ks.length;
+  const now = Math.floor(Date.now() / 1000);
   document.getElementById("bnList").innerHTML = ks.length
-    ? ks.map(k => `<div class="list-item"><div class="v">${esc(k)}<br>
-        <span style="color:#ff9a9a">${esc((j[k] && j[k].m) || "")}</span></div>
-        <button class="green" onclick="unBan('${k}')">SBANNA</button></div>`).join("")
+    ? ks.map(k => {
+        const v = j[k] || {}, mot = v.m || "", un = +v.until || 0;
+        const scaduto = un > 0 && now > un;
+        const quando = un > 0
+          ? (scaduto ? "SCADUTO il " : "sospeso fino al ") + new Date(un * 1000).toLocaleDateString("it-IT")
+          : "PERMANENTE";
+        return `<div class="list-item"><div class="v">${esc(k)}<br>
+          <span style="color:#ff9a9a">${esc(mot)}</span><br>
+          <span style="color:${scaduto ? "#7d8bc9" : "#ffb64d"}">${quando}</span></div>
+          <button class="green" onclick="unBan('${k}')">SBANNA</button></div>`;
+      }).join("")
     : "<div class='sub'>nessun ban</div>";
 }
 async function doBan() {
   const u = document.getElementById("bnUid").value.trim();
   if (!u) { toast("serve l'uid", true); return; }
-  if (!confirm("Bannare " + u + "?")) return;
   const m = document.getElementById("bnMot").value.trim();
-  try { await db("/bans/" + u, "PUT", m ? { m } : true); toast("bannato"); refresh(); }
+  const gg = Math.max(0, parseInt(document.getElementById("bnGg").value) || 0);
+  const body = { m };
+  if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
+  if (!confirm(gg > 0 ? `Sospendere ${u} per ${gg} giorni?` : "BAN PERMANENTE per " + u + "?")) return;
+  try { await db("/bans/" + u, "PUT", body); toast(gg > 0 ? "sospeso " + gg + " giorni" : "bannato"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 async function unBan(u) {
@@ -355,17 +386,113 @@ function renderRp(j) {
   document.getElementById("rpList").innerHTML = html || "<div class='sub'>nessun report</div>";
 }
 async function banRp(u, rep) {
+  const g = prompt("Giorni sospensione (0 = ban permanente):", "0");
+  if (g === null) return;
   const m = prompt("Motivo ban (lo vede il giocatore bannato):", "cheating rilevato");
   if (m === null) return;
+  const body = { m };
+  const gg = Math.max(0, parseInt(g) || 0);
+  if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
   try {
-    await db("/bans/" + u, "PUT", { m });
+    await db("/bans/" + u, "PUT", body);
     await db(`/reports/${u}/${rep}`, "DELETE");
-    toast("bannato — report chiuso"); refresh();
+    toast((gg > 0 ? "sospeso " + gg + "g" : "bannato") + " — report chiuso"); refresh();
   } catch (e) { toast(e.message, true); }
 }
 async function delRp(u, r) {
   try { await db(`/reports/${u}/${r}`, "DELETE"); toast("eliminato"); refresh(); }
   catch (e) { toast(e.message, true); }
+}
+
+// ---------------- PLAYER ----------------
+// users/{uid}: name, liv, exp, monete + char_{nome}="owned:lv:f:fo:r"
+// personaggio top = quello con lv*100 + stat piu' alto (i non posseduti non contano)
+let players = [], plLoaded = false;
+async function loadPl() {
+  const el = document.getElementById("plList");
+  el.innerHTML = "<div class='sub'>caricamento…</div>";
+  // fetch diretto (non db()): un 403 su /users NON deve sloggare — c'e' il fallback
+  let j = null;
+  try {
+    const r = await fetch(RTDB + "/users.json?auth=" + tok);
+    if (r.ok) j = await r.json();
+  } catch (e) {}
+  if (!j) {
+    // fallback se la read su /users non e' ancora pubblicata nelle regole:
+    // uid da /leaderboard (read auth) + fetch /users/{uid} (admin puo' leggerli)
+    const lb = await db("/leaderboard", "GET").catch(() => null);
+    j = {};
+    if (lb) for (const u of Object.keys(lb)) {
+      try {
+        const x = await db("/users/" + u, "GET");
+        if (x) { if (!x.name) x.name = lb[u].n; j[u] = x; }
+      } catch (e) {}
+    }
+  }
+  players = [];
+  if (j) for (const u in j) {
+    const p = j[u] || {};
+    let best = "", bs = -1;
+    for (const k in p) {
+      if (!k.startsWith("char_")) continue;
+      const v = String(p[k]).split(":");
+      if (!(+v[0])) continue;                      // owned=0: salta
+      const lv = +v[1] || 1, f = +v[2] || 0, fo = +v[3] || 0, r = +v[4] || 0;
+      const sc = lv * 100 + f + fo + r;
+      if (sc > bs) { bs = sc; best = k.slice(5) + " LV" + lv + " · F" + f + " Fo" + fo + " R" + r; }
+    }
+    players.push({ uid: u, n: p.name || "(guest)", liv: +p.liv || 1,
+                   exp: +p.exp || 0, monete: +p.monete || 0, best });
+  }
+  document.getElementById("nPl").textContent = players.length;
+  plLoaded = true;
+  renderPlList();
+}
+function renderPlList() {
+  const k = document.getElementById("plSort").value;
+  const l = [...players].sort((a, b) => b[k] - a[k] || a.n.localeCompare(b.n));
+  document.getElementById("plList").innerHTML = l.length
+    ? l.map((p, i) => `<div class="list-item tk" onclick="apriPl(${players.indexOf(p)})"><div class="v">
+        <b>${esc(p.n)}</b> <span style="color:#7d8bc9;font-size:11px">${esc(p.uid.slice(0, 10))}…</span><br>
+        <span style="color:#ffd54a">💰 ${p.monete.toLocaleString("it-IT")}</span>
+        <span style="color:#8effa0"> · LV ${p.liv}</span>
+        <span style="color:#9fb3ff"> · EXP ${p.exp.toLocaleString("it-IT")}</span>
+        ${p.best ? `<br><span style="color:#ffb64d">🥊 ${esc(p.best)}</span>` : ""}</div></div>`).join("")
+    : "<div class='sub'>nessun giocatore</div>";
+}
+// click su un player: dettaglio + SOSPENDI (giorni) / BAN permanente
+function apriPl(i) {
+  const p = players[i];
+  const d = document.getElementById("plDet");
+  d.style.display = "block";
+  d.innerHTML = `<div class="meta"><b>${esc(p.n)}</b><br>${esc(p.uid)}<br>
+      💰 ${p.monete.toLocaleString("it-IT")} · LV ${p.liv} · EXP ${p.exp.toLocaleString("it-IT")}${p.best ? " · 🥊 " + esc(p.best) : ""}</div>
+    <input id="plMot" placeholder="motivo (lo vede il giocatore)">
+    <div class="row">
+      <div><div class="lbl">Giorni sospensione</div><input id="plGg" type="number" value="7" min="1"></div>
+    </div>
+    <div class="row">
+      <button class="ghost" onclick="banPl(${i}, true)">SOSPENDI</button>
+      <button class="red" onclick="banPl(${i}, false)">BAN PERMANENTE</button>
+      <button class="ghost" onclick="document.getElementById('plDet').style.display='none'">✕</button>
+    </div>`;
+  d.scrollIntoView({ behavior: "smooth" });
+}
+async function banPl(i, temp) {
+  const p = players[i];
+  const m = document.getElementById("plMot").value.trim();
+  const gg = Math.max(1, parseInt(document.getElementById("plGg").value) || 7);
+  const body = { m };
+  let msg = "bannato";
+  if (temp) {
+    if (!confirm(`Sospendere ${p.n} per ${gg} giorni?`)) return;
+    body.until = Math.floor(Date.now() / 1000) + gg * 86400;
+    msg = "sospeso " + gg + " giorni";
+  } else if (!confirm(`BAN PERMANENTE per ${p.n}?`)) return;
+  try {
+    await db("/bans/" + p.uid, "PUT", body);
+    toast(p.n + " " + msg); refresh();
+  } catch (e) { toast(e.message, true); }
 }
 
 // auto-login se sessione viva (anche solo refresh token) + i ticket arrivano da soli ogni 30s
