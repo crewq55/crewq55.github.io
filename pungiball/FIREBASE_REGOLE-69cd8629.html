@@ -124,8 +124,41 @@
         "primo": {
           ".validate": "newData.isNumber() &amp;&amp; (newData.val() == 0 || newData.val() == 1) &amp;&amp; !data.exists()"
         },
+        "rnd": {
+          ".validate": "newData.isNumber() &amp;&amp; (newData.val() == 3 || newData.val() == 5 || newData.val() == 7) &amp;&amp; !data.exists()"
+        },
+        "mlo": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 1 &amp;&amp; newData.val() &lt;= 9 &amp;&amp; !data.exists()"
+        },
+        "mhi": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 1 &amp;&amp; newData.val() &lt;= 9 &amp;&amp; !data.exists()"
+        },
+        "pa3": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pa4": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pa5": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pa6": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pb3": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pb4": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pb5": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
+        "pb6": {
+          ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 0 &amp;&amp; newData.val() &lt;= 2009 &amp;&amp; !data.exists()"
+        },
         "ts": {
-          ".validate": "newData.isNumber() &amp;&amp; (newData.parent().child('pa0').val() != data.parent().child('pa0').val() || newData.parent().child('pa1').val() != data.parent().child('pa1').val() || newData.parent().child('pa2').val() != data.parent().child('pa2').val() || newData.parent().child('pb0').val() != data.parent().child('pb0').val() || newData.parent().child('pb1').val() != data.parent().child('pb1').val() || newData.parent().child('pb2').val() != data.parent().child('pb2').val() || newData.parent().child('st').val() != data.parent().child('st').val() || newData.parent().child('okA').val() != data.parent().child('okA').val() || newData.parent().child('okB').val() != data.parent().child('okB').val() || newData.parent().child('rdyA').val() != data.parent().child('rdyA').val() || newData.parent().child('rdyB').val() != data.parent().child('rdyB').val() || newData.parent().child('go').exists() != data.parent().child('go').exists() || newData.parent().child('primo').val() != data.parent().child('primo').val())"
+          ".validate": "newData.isNumber() &amp;&amp; (newData.parent().child('pa0').val() != data.parent().child('pa0').val() || newData.parent().child('pa1').val() != data.parent().child('pa1').val() || newData.parent().child('pa2').val() != data.parent().child('pa2').val() || newData.parent().child('pa3').val() != data.parent().child('pa3').val() || newData.parent().child('pa4').val() != data.parent().child('pa4').val() || newData.parent().child('pa5').val() != data.parent().child('pa5').val() || newData.parent().child('pa6').val() != data.parent().child('pa6').val() || newData.parent().child('pb0').val() != data.parent().child('pb0').val() || newData.parent().child('pb1').val() != data.parent().child('pb1').val() || newData.parent().child('pb2').val() != data.parent().child('pb2').val() || newData.parent().child('pb3').val() != data.parent().child('pb3').val() || newData.parent().child('pb4').val() != data.parent().child('pb4').val() || newData.parent().child('pb5').val() != data.parent().child('pb5').val() || newData.parent().child('pb6').val() != data.parent().child('pb6').val() || newData.parent().child('st').val() != data.parent().child('st').val() || newData.parent().child('okA').val() != data.parent().child('okA').val() || newData.parent().child('okB').val() != data.parent().child('okB').val() || newData.parent().child('rdyA').val() != data.parent().child('rdyA').val() || newData.parent().child('rdyB').val() != data.parent().child('rdyB').val() || newData.parent().child('go').exists() != data.parent().child('go').exists() || newData.parent().child('primo').val() != data.parent().child('primo').val() || newData.parent().child('rnd').val() != data.parent().child('rnd').val() || newData.parent().child('mlo').val() != data.parent().child('mlo').val() || newData.parent().child('mhi').val() != data.parent().child('mhi').val())"
         },
         "ea": {
           ".validate": "newData.isNumber() &amp;&amp; newData.val() &gt;= 1 &amp;&amp; newData.val() &lt;= 30 &amp;&amp; auth.uid == newData.parent().child('a').val()"
@@ -166,7 +199,7 @@
     <p><code>system</code><span class="tag">lettura</span> — annunci/messaggi di sistema: li gestisci da console.</p>
     <p><code>queue/{uid}</code><span class="tag">pubblica lettura</span> — coda matchmaking PvP: chi cerca scrive <code>n</code> nome, <code>av/avv</code> avatar, <code>ch/lv</code> personaggio+livello, <code>rk</code> punti rank, <code>ts</code> timestamp. Ognuno scrive solo la SUA entry.</p>
     <p><code>matchbox/{uid}</code><span class="tag">invito</span> — id del match per quel giocatore. Lo scrive SOLO il creatore <code>a</code> del match, SOLO nel box di <code>b</code> — niente inviti spam.</p>
-    <p><code>match/{a_b}</code><span class="tag">partita live</span> — stanza PvP: <code>pa0..2</code>/<code>pb0..2</code> punteggi (-1 non tirato, 0 miss, &gt;0 punti — immutabili una volta scritti), <code>st</code> play/done, <code>okA/okB</code>, <code>primo</code> chi tira per primo (0=A 1=B, casuale alla creazione, write-once), <code>rdyA/rdyB</code> flag "scena caricata" (write-once, intro sincronizzata), <code>go</code> timestamp vero inizio partita (write-once, scritto a fine intro — il cronometro del primo turno parte da qui), <code>ts</code> orologio condiviso dei turni (scrivibile SOLO assieme a un cambiamento reale — anti-stallo), <code>ea/eb</code> emoji fine partita (1-10, scrive solo il proprio lato). Leggono e scrivono SOLO i due partecipanti.</p>
+    <p><code>match/{a_b}</code><span class="tag">partita live</span> — stanza PvP: <code>pa0..2</code>/<code>pb0..2</code> punteggi (-1 non tirato, 0 miss, &gt;0 punti — immutabili una volta scritti), <code>rnd</code>/<code>mlo</code>/<code>mhi</code> e <code>pa3..6</code>/<code>pb3..6</code> per le sfide amici a 5/7 round con livello macchina scelto dal creator (write-once, senza validazione turno lato server: le alternanze le garantisce il client), <code>st</code> play/done, <code>okA/okB</code>, <code>primo</code> chi tira per primo (0=A 1=B, casuale alla creazione, write-once), <code>rdyA/rdyB</code> flag "scena caricata" (write-once, intro sincronizzata), <code>go</code> timestamp vero inizio partita (write-once, scritto a fine intro — il cronometro del primo turno parte da qui), <code>ts</code> orologio condiviso dei turni (scrivibile SOLO assieme a un cambiamento reale — anti-stallo), <code>ea/eb</code> emoji fine partita (1-10, scrive solo il proprio lato). Leggono e scrivono SOLO i due partecipanti.</p>
     <p><code>bans/{uid}</code><span class="tag">solo console</span> — <code>{m: "motivo"}</code>. Lo scrivi TU da Console → banna l'utente: schermo nero nel gioco, niente queue/match/sync, match in corso perso a tavolino. Il bannato vede solo il tasto <code>SCRIVI ALL'ASSISTENZA</code> → ticket con motivo "ban" in <code>supportMessages</code> (l'unico nodo che può ancora scrivere, per chiedere lo sban).</p>
     <p><code>reports/{suoUid}/{mioUid}</code><span class="tag">solo console</span> — segnalazioni cheat automatiche dal client avversario (<code>m</code> motivo, <code>mid</code> match, <code>ts</code>). Le leggi in Console e poi banni scrivendo in <code>bans</code>.</p>
     <p>Tutto il resto: <b>negato</b> (deny-all di default).</p>
