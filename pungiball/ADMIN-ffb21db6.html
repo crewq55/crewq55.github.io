@@ -86,6 +86,7 @@
       <button data-t="pl" onclick="tab('pl',this)">PLAYER</button>
       <button data-t="gf" onclick="tab('gf',this)">GIFT</button>
       <button data-t="st" onclick="tab('st',this)">SEASON</button>
+      <button data-t="sp" onclick="tab('sp',this)">SOSPETTI</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
@@ -173,6 +174,19 @@
       <button class="red" onclick="delStag()" style="width:100%;margin-top:6px">RIMUOVI (torna settimanale)</button>
       <div class="lbl" style="margin-top:10px">con stagione attiva: classifica RANKED, countdown SHOP e CHALLENGE puntano tutti alla stessa data (es. 14gg di beta = 1 sola classifica). Torneo e missioni restano settimanali. Alla scadenza tutto torna automatico.</div>
     </div>
+
+    <!-- SOSPETTI / anti-cheat scan -->
+    <div class="card" id="t-sp" style="display:none">
+      <h4>Scanner anti-cheat</h4>
+      <div class="sub" style="margin-bottom:8px">in beta nessuno puo' legittimamente superare queste soglie — chi le supera = cheat certo</div>
+      <div class="row">
+        <div><div class="lbl">Monete &gt;</div><input id="spM" type="number" value="30000"></div>
+        <div><div class="lbl">Livello &gt;</div><input id="spL" type="number" value="30"></div>
+        <div><div class="lbl">Migliore &gt;</div><input id="spB" type="number" value="2100"></div>
+      </div>
+      <button onclick="scanSp()" style="width:100%;margin-top:8px">SCANSIONA</button>
+      <div id="spList" style="margin-top:10px"></div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -253,13 +267,14 @@ async function refresh() {
       db("/system", "GET").catch(() => null)]);
     renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy); renderSt(sy);
     if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
+    else if (tabOn === "sp") { plLoaded = false; scanSp(); }
   } catch (e) { toast(e.message, true); }
 }
 let tabOn = "tk";
 function tab(t, el) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
   el.classList.add("on"); tabOn = t;
-  ["tk", "bc", "bn", "rp", "pl", "gf"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
+  ["tk", "bc", "bn", "rp", "pl", "gf", "st", "sp"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
   document.getElementById("tkDet").style.display = "none";
   if (t === "pl" && !plLoaded) loadPl();
 }
@@ -528,17 +543,19 @@ async function loadPl() {
   players = [];
   if (j) for (const u in j) {
     const p = j[u] || {};
-    let best = "", bs = -1;
+    let best = "", bs = -1, charLv = 0;
     for (const k in p) {
       if (!k.startsWith("char_")) continue;
       const v = String(p[k]).split(":");
       if (!(+v[0])) continue;                      // owned=0: salta
       const lv = +v[1] || 1, f = +v[2] || 0, fo = +v[3] || 0, r = +v[4] || 0;
+      if (lv > charLv) charLv = lv;
       const sc = lv * 100 + f + fo + r;
       if (sc > bs) { bs = sc; best = k.slice(5) + " LV" + lv + " · F" + f + " Fo" + fo + " R" + r; }
     }
     players.push({ uid: u, n: p.name || "(guest)", liv: +p.liv || 1,
-                   exp: +p.exp || 0, monete: +p.monete || 0, best });
+                   exp: +p.exp || 0, monete: +p.monete || 0, best,
+                   migliore: +p.migliore || 0, charLv });
   }
   document.getElementById("nPl").textContent = players.length;
   plLoaded = true;
@@ -569,26 +586,63 @@ function apriPl(i) {
     </div>
     <div class="row">
       <button class="ghost" onclick="banPl(${i}, true)">SOSPENDI</button>
+    </div>
+    <div class="row">
       <button class="red" onclick="banPl(${i}, false)">BAN PERMANENTE</button>
       <button class="ghost" onclick="document.getElementById('plDet').style.display='none'">✕</button>
     </div>`;
   d.scrollIntoView({ behavior: "smooth" });
 }
-async function banPl(i, temp) {
+async function banPl(i, soloGg) {
   const p = players[i];
   const m = document.getElementById("plMot").value.trim();
-  const gg = Math.max(1, parseInt(document.getElementById("plGg").value) || 7);
+  const gg = soloGg ? Math.max(1, parseInt(document.getElementById("plGg").value) || 7) : 0;
+  if (!confirm(gg > 0 ? `Sospendere ${p.n} per ${gg} giorni?` : "BAN PERMANENTE per " + p.n + "?")) return;
+  const body = { m: m || "cheating" };
+  if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
+  try { await db("/bans/" + p.uid, "PUT", body); toast(gg > 0 ? "sospeso " + gg + "g" : "bannato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------- SOSPETTI (scanner anti-cheat) ----------------
+// in beta i totali legittimi sono chiusi: sopra le soglie = cheat certo.
+// NB: rileva chi PUSHa valori impossibili su users/{uid} — chi cheat-a
+// "basso" (sblocca solo flag locali senza gonfiare le stat) resta invisibile.
+async function scanSp() {
+  const el = document.getElementById("spList");
+  el.innerHTML = "<div class='sub'>scansione…</div>";
+  try { await loadPl(); } catch (e) {}
+  const tM = +document.getElementById("spM").value || 30000;
+  const tL = +document.getElementById("spL").value || 30;
+  const tB = +document.getElementById("spB").value || 2100;
+  const sosp = [];
+  for (const p of players) {
+    const why = [];
+    if (p.monete > tM) why.push("💰 " + p.monete.toLocaleString("it-IT"));
+    if (p.liv > tL) why.push("LV " + p.liv);
+    if (p.migliore > tB) why.push("🥊 " + p.migliore);
+    if (p.charLv > 20) why.push("char LV" + p.charLv);
+    if (why.length) sosp.push({ p, why });
+  }
+  sosp.sort((a, b) => b.why.length - a.why.length);
+  el.innerHTML = sosp.length
+    ? `<div class='sub' style='margin-bottom:6px'>${sosp.length} sospetti su ${players.length} giocatori</div>` +
+      sosp.map(s => `<div class="list-item"><div class="v">
+        <b style="color:#ff5b5b">${esc(s.p.n)}</b> <span style="color:#7d8bc9;font-size:11px">${esc(s.p.uid)}</span><br>
+        <span style="color:#ffb64d">${s.why.join(" · ")}</span></div>
+        <button class="red" onclick="banSp('${s.p.uid}')">BAN</button></div>`).join("")
+    : `<div class='sub' style='color:#69f0ae'>✓ nessun valore impossibile su ${players.length} giocatori</div>`;
+}
+async function banSp(u) {
+  const g = prompt("Giorni sospensione (0 = ban permanente):", "0");
+  if (g === null) return;
+  const m = prompt("Motivo ban (lo vede il giocatore):", "cheating: statistiche impossibili");
+  if (m === null) return;
   const body = { m };
-  let msg = "bannato";
-  if (temp) {
-    if (!confirm(`Sospendere ${p.n} per ${gg} giorni?`)) return;
-    body.until = Math.floor(Date.now() / 1000) + gg * 86400;
-    msg = "sospeso " + gg + " giorni";
-  } else if (!confirm(`BAN PERMANENTE per ${p.n}?`)) return;
-  try {
-    await db("/bans/" + p.uid, "PUT", body);
-    toast(p.n + " " + msg); refresh();
-  } catch (e) { toast(e.message, true); }
+  const gg = Math.max(0, parseInt(g) || 0);
+  if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
+  try { await db("/bans/" + u, "PUT", body); toast((gg > 0 ? "sospeso " + gg + "g" : "bannato")); scanSp(); }
+  catch (e) { toast(e.message, true); }
 }
 
 // auto-login se sessione viva (anche solo refresh token) + i ticket arrivano da soli ogni 30s
