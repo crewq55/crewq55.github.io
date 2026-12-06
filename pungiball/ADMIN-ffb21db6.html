@@ -153,6 +153,7 @@
       <div class="row">
         <div><div class="lbl">Codice</div><input id="gfC" placeholder="BETA500" style="text-transform:uppercase"></div>
         <div><div class="lbl">Monete</div><input id="gfM" type="number" placeholder="500" min="1" max="999999"></div>
+        <div><div class="lbl">Durata (giorni)</div><input id="gfD" type="number" placeholder="0 = sempre" min="0" max="3650"></div>
       </div>
       <button class="green" onclick="addGift()" style="width:100%;margin-top:8px">CREA CODICE</button>
       <div class="lbl" style="margin-top:10px">in gioco: PanelFriendadd → GIFT → il giocatore inserisce il codice e prende le monete (1 volta per account)</div>
@@ -345,8 +346,13 @@ function renderGf(j) {
   document.getElementById("nGif").textContent = ks.length;
   document.getElementById("gfList").innerHTML = ks.length
     ? ks.sort().map(k => {
-        const v = typeof g[k] === "number" ? g[k] : (g[k] && g[k].m) || 0;
-        return `<div class="list-item"><div class="v"><b>${esc(k)}</b><br><span style="color:#ffd54a">+${v} monete</span></div>
+        const o = typeof g[k] === "number" ? { m: g[k] } : (g[k] || {});
+        const v = o.m || 0, x = +o.x || 0, now = Math.floor(Date.now() / 1000);
+        const sc = x > 0
+          ? (x <= now ? `<br><span style="color:#ff5252">SCADUTO ${new Date(x * 1000).toLocaleDateString()}</span>`
+                      : `<br><span style="color:#90caf9">scade ${new Date(x * 1000).toLocaleDateString()}</span>`)
+          : "";
+        return `<div class="list-item"><div class="v"><b>${esc(k)}</b><br><span style="color:#ffd54a">+${v} monete</span>${sc}</div>
           <button class="red" onclick="delGift('${esc(k)}')">X</button></div>`;
       }).join("")
     : "<div class='sub'>nessun codice — creane uno (es. BETA500)</div>";
@@ -354,12 +360,15 @@ function renderGf(j) {
 async function addGift() {
   const c = document.getElementById("gfC").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
   const m = parseInt(document.getElementById("gfM").value);
+  const d = parseInt(document.getElementById("gfD").value) || 0;
   if (c.length < 3) { toast("codice troppo corto (min 3 caratteri)", true); return; }
   if (!(m > 0 && m <= 999999)) { toast("monete non valide", true); return; }
+  // durata>0 -> {"m":monete,"x":scadenza unix}; 0 -> numero puro (sempre valido)
+  const val = d > 0 ? { m: m, x: Math.floor(Date.now() / 1000) + d * 86400 } : m;
   try {
-    await db("/system/gift/" + c, "PUT", m);
-    toast("codice " + c + " attivo: +" + m + " monete");
-    document.getElementById("gfC").value = ""; document.getElementById("gfM").value = "";
+    await db("/system/gift/" + c, "PUT", val);
+    toast("codice " + c + " attivo: +" + m + " monete" + (d > 0 ? " (scade tra " + d + "gg)" : ""));
+    document.getElementById("gfC").value = ""; document.getElementById("gfM").value = ""; document.getElementById("gfD").value = "";
     refresh();
   } catch (e) { toast(e.message, true); }
 }
