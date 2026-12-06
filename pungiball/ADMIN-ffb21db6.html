@@ -87,6 +87,7 @@
       <button data-t="gf" onclick="tab('gf',this)">GIFT</button>
       <button data-t="st" onclick="tab('st',this)">SEASON</button>
       <button data-t="sp" onclick="tab('sp',this)">SOSPETTI</button>
+      <button data-t="cr" onclick="tab('cr',this)">CRASH</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
@@ -187,6 +188,13 @@
       <button onclick="scanSp()" style="width:100%;margin-top:8px">SCANSIONA</button>
       <div id="spList" style="margin-top:10px"></div>
     </div>
+
+    <!-- CRASH -->
+    <div class="card" id="t-cr" style="display:none">
+      <h4>Crash report (users/{uid}/crash)</h4>
+      <div class="sub" style="margin-bottom:8px">ultimi errori/exception catturati dal gioco sui device dei tester</div>
+      <div id="crList"></div>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -268,15 +276,17 @@ async function refresh() {
     renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy); renderSt(sy);
     if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
     else if (tabOn === "sp") { plLoaded = false; scanSp(); }
+    else if (tabOn === "cr") { plLoaded = false; apriCrash(); }
   } catch (e) { toast(e.message, true); }
 }
 let tabOn = "tk";
 function tab(t, el) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
   el.classList.add("on"); tabOn = t;
-  ["tk", "bc", "bn", "rp", "pl", "gf", "st", "sp"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
+  ["tk", "bc", "bn", "rp", "pl", "gf", "st", "sp", "cr"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
   document.getElementById("tkDet").style.display = "none";
   if (t === "pl" && !plLoaded) loadPl();
+  if (t === "cr") apriCrash();
 }
 function oggi() {
   const d = new Date();
@@ -555,7 +565,7 @@ async function loadPl() {
     }
     players.push({ uid: u, n: p.name || "(guest)", liv: +p.liv || 1,
                    exp: +p.exp || 0, monete: +p.monete || 0, best,
-                   migliore: +p.migliore || 0, charLv });
+                   migliore: +p.migliore || 0, charLv, crash: p.crash || null });
   }
   document.getElementById("nPl").textContent = players.length;
   plLoaded = true;
@@ -643,6 +653,35 @@ async function banSp(u) {
   if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
   try { await db("/bans/" + u, "PUT", body); toast((gg > 0 ? "sospeso " + gg + "g" : "bannato")); scanSp(); }
   catch (e) { toast(e.message, true); }
+}
+
+// ---------------- CRASH ----------------
+// users/{uid}/crash = { n: totale_visti, "0..5": {t,y,v,d,o,m,s} } — CrashLog.cs
+async function apriCrash() {
+  document.getElementById("crList").innerHTML = "<div class='sub'>caricamento…</div>";
+  if (!plLoaded) { try { await loadPl(); } catch (e) {} }
+  renderCr();
+}
+function renderCr() {
+  const list = [];
+  for (const p of players) {
+    const c = p.crash; if (!c) continue;
+    for (const k in c) {
+      if (k === "n" || typeof c[k] !== "object" || c[k] === null) continue;
+      list.push({ p, ...c[k] });
+    }
+  }
+  list.sort((a, b) => (b.t || 0) - (a.t || 0));
+  const tipo = y => y === "x" ? "EXCEPTION" : y === "a" ? "ASSERT" : "ERROR";
+  document.getElementById("crList").innerHTML = list.length
+    ? `<div class='sub' style='margin-bottom:6px'>${list.length} crash recenti</div>` +
+      list.map(x => `<div class="list-item"><div class="v">
+        <b style="color:${x.y === "x" ? "#ff5b5b" : "#ffb64d"}">${tipo(x.y)}</b>
+        <span style="color:#aab2d8"> ${esc(x.m || "?")}</span><br>
+        <span style="color:#7d8bc9;font-size:11px"><b>${esc(x.p.n)}</b> · v${esc(x.v || "?")} · ${esc(x.d || "?")} · ${esc(x.o || "?")} · ${x.t ? new Date(x.t).toLocaleString("it-IT") : "?"}</span>
+        ${x.s ? `<details style="margin-top:4px"><summary style="color:#9fb3ff;font-size:11px;cursor:pointer">stack</summary><pre style="font-size:10px;color:#aab2d8;white-space:pre-wrap;word-break:break-all;margin-top:4px">${esc(x.s)}</pre></details>` : ""}
+        </div></div>`).join("")
+    : "<div class='sub' style='color:#69f0ae'>✓ nessun crash riportato</div>";
 }
 
 // auto-login se sessione viva (anche solo refresh token) + i ticket arrivano da soli ogni 30s
