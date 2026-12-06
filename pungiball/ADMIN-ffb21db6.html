@@ -85,6 +85,7 @@
       <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
       <button data-t="pl" onclick="tab('pl',this)">PLAYER</button>
       <button data-t="gf" onclick="tab('gf',this)">GIFT</button>
+      <button data-t="st" onclick="tab('st',this)">SEASON</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
@@ -159,6 +160,18 @@
       <div class="lbl" style="margin-top:10px">in gioco: PanelFriendadd → GIFT → il giocatore inserisce il codice e prende le monete (1 volta per account)</div>
       <h4 style="margin-top:14px">Codici attivi</h4>
       <div id="gfList"></div>
+    </div>
+
+    <!-- SEASON / BETA -->
+    <div class="card" id="t-st" style="display:none">
+      <h4>Stagione unica / beta (system/stagRk)</h4>
+      <div id="stStatus" class="sub" style="margin-bottom:8px">–</div>
+      <div class="row">
+        <div><div class="lbl">Durata (giorni)</div><input id="stD" type="number" placeholder="14" min="1" max="365"></div>
+      </div>
+      <button class="green" onclick="setStag()" style="width:100%;margin-top:8px">IMPOSTA FINE STAGIONE</button>
+      <button class="red" onclick="delStag()" style="width:100%;margin-top:6px">RIMUOVI (torna settimanale)</button>
+      <div class="lbl" style="margin-top:10px">con stagione attiva: classifica RANKED, countdown SHOP e CHALLENGE puntano tutti alla stessa data (es. 14gg di beta = 1 sola classifica). Torneo e missioni restano settimanali. Alla scadenza tutto torna automatico.</div>
     </div>
   </div>
 </div>
@@ -238,7 +251,7 @@ async function refresh() {
       db("/bans", "GET").catch(() => null),
       db("/reports", "GET").catch(() => null),
       db("/system", "GET").catch(() => null)]);
-    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy);
+    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy); renderSt(sy);
     if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
   } catch (e) { toast(e.message, true); }
 }
@@ -309,7 +322,9 @@ async function cancella(i) {
 
 // ---------------- BROADCAST ----------------
 function renderSy(j) {
-  const ks = j ? Object.keys(j).filter(k => k !== "gift") : [];   // gift non e' un broadcast
+  // solo i broadcast (oggetti {titolo,testo,data}): gift, stagRk/stagTr, appver
+  // sono altre chiavi di system, non messaggi
+  const ks = j ? Object.keys(j).filter(k => j[k] && typeof j[k] === "object" && k !== "gift") : [];
   document.getElementById("nMsg").textContent = ks.length;
   document.getElementById("bcList").innerHTML = ks.length
     ? ks.sort().reverse().map(k => `<div class="list-item"><div class="v"><b>${esc(j[k].titolo || k)}</b><br><span style="color:#7d8bc9">${esc(k)} · ${esc(j[k].data || "")}</span></div>
@@ -375,6 +390,30 @@ async function addGift() {
 async function delGift(k) {
   if (!confirm("Eliminare il codice " + k + "? Chi non l'ha riscattato non potra' piu'.")) return;
   try { await db("/system/gift/" + k, "DELETE"); toast("codice eliminato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------- SEASON / BETA (system/stagRk) ----------------
+// stagRk futuro = stagione UNICA condivisa da ranked/shop/challenge;
+// scaduto o assente = reset settimanale automatico (lunedi' 00:00 UTC)
+function renderSt(j) {
+  const sr = j && j.stagRk || 0, now = Math.floor(Date.now() / 1000);
+  document.getElementById("stStatus").innerHTML = sr > now
+    ? `<b style="color:#69f0ae">ATTIVA</b> — finisce il ${new Date(sr * 1000).toLocaleString()} (tra ${((sr - now) / 86400).toFixed(1)} giorni)`
+    : sr > 0 ? `<span style="color:#ffab91">scaduta</span> il ${new Date(sr * 1000).toLocaleString()} — gia' tornata settimanale, puoi rimuoverla`
+    : "non impostata — reset settimanale ogni lunedi' 00:00 UTC";
+}
+async function setStag() {
+  const d = parseInt(document.getElementById("stD").value);
+  if (!(d > 0 && d <= 365)) { toast("giorni non validi (1-365)", true); return; }
+  try {
+    await db("/system/stagRk", "PUT", Math.floor(Date.now() / 1000) + d * 86400);
+    toast("stagione unica attiva: " + d + " giorni"); refresh();
+  } catch (e) { toast(e.message, true); }
+}
+async function delStag() {
+  if (!confirm("Rimuovere la stagione unica? Classifica/shop/challenge tornano subito al reset settimanale.")) return;
+  try { await db("/system/stagRk", "DELETE"); toast("stagione rimossa — settimanale"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 
