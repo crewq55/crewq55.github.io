@@ -76,6 +76,7 @@
       <div class="st"><b id="nRep">–</b><span>REPORT</span></div>
       <div class="st"><b id="nMsg">–</b><span>MSG SYS</span></div>
       <div class="st"><b id="nPl">–</b><span>PLAYER</span></div>
+      <div class="st"><b id="nGif">–</b><span>GIFT</span></div>
     </div>
     <div class="tabs">
       <button class="on" data-t="tk" onclick="tab('tk',this)">TICKET</button>
@@ -83,6 +84,7 @@
       <button data-t="bn" onclick="tab('bn',this)">BAN</button>
       <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
       <button data-t="pl" onclick="tab('pl',this)">PLAYER</button>
+      <button data-t="gf" onclick="tab('gf',this)">GIFT</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
@@ -143,6 +145,19 @@
       </select>
       <div id="plList"></div>
       <div class="card det" id="plDet" style="display:none"></div>
+    </div>
+
+    <!-- GIFT CODE -->
+    <div class="card" id="t-gf" style="display:none">
+      <h4>Nuovo codice regalo (system/gift)</h4>
+      <div class="row">
+        <div><div class="lbl">Codice</div><input id="gfC" placeholder="BETA500" style="text-transform:uppercase"></div>
+        <div><div class="lbl">Monete</div><input id="gfM" type="number" placeholder="500" min="1" max="999999"></div>
+      </div>
+      <button class="green" onclick="addGift()" style="width:100%;margin-top:8px">CREA CODICE</button>
+      <div class="lbl" style="margin-top:10px">in gioco: PanelFriendadd → GIFT → il giocatore inserisce il codice e prende le monete (1 volta per account)</div>
+      <h4 style="margin-top:14px">Codici attivi</h4>
+      <div id="gfList"></div>
     </div>
   </div>
 </div>
@@ -222,7 +237,7 @@ async function refresh() {
       db("/bans", "GET").catch(() => null),
       db("/reports", "GET").catch(() => null),
       db("/system", "GET").catch(() => null)]);
-    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy);
+    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy);
     if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
   } catch (e) { toast(e.message, true); }
 }
@@ -230,7 +245,7 @@ let tabOn = "tk";
 function tab(t, el) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
   el.classList.add("on"); tabOn = t;
-  ["tk", "bc", "bn", "rp", "pl"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
+  ["tk", "bc", "bn", "rp", "pl", "gf"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
   document.getElementById("tkDet").style.display = "none";
   if (t === "pl" && !plLoaded) loadPl();
 }
@@ -293,7 +308,7 @@ async function cancella(i) {
 
 // ---------------- BROADCAST ----------------
 function renderSy(j) {
-  const ks = j ? Object.keys(j) : [];
+  const ks = j ? Object.keys(j).filter(k => k !== "gift") : [];   // gift non e' un broadcast
   document.getElementById("nMsg").textContent = ks.length;
   document.getElementById("bcList").innerHTML = ks.length
     ? ks.sort().reverse().map(k => `<div class="list-item"><div class="v"><b>${esc(j[k].titolo || k)}</b><br><span style="color:#7d8bc9">${esc(k)} · ${esc(j[k].data || "")}</span></div>
@@ -318,6 +333,39 @@ async function sendBc() {
 async function delBc(k) {
   if (!confirm("Eliminare " + k + "?")) return;
   try { await db("/system/" + k, "DELETE"); toast("eliminato"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------- GIFT CODE ----------------
+// system/gift/{CODE} = monete (numero). In gioco: GiftCode legge il codice,
+// accredita le monete 1 volta per account (users/{uid}/gc_{CODE}).
+function renderGf(j) {
+  const g = j && j.gift ? j.gift : {};
+  const ks = Object.keys(g);
+  document.getElementById("nGif").textContent = ks.length;
+  document.getElementById("gfList").innerHTML = ks.length
+    ? ks.sort().map(k => {
+        const v = typeof g[k] === "number" ? g[k] : (g[k] && g[k].m) || 0;
+        return `<div class="list-item"><div class="v"><b>${esc(k)}</b><br><span style="color:#ffd54a">+${v} monete</span></div>
+          <button class="red" onclick="delGift('${esc(k)}')">X</button></div>`;
+      }).join("")
+    : "<div class='sub'>nessun codice — creane uno (es. BETA500)</div>";
+}
+async function addGift() {
+  const c = document.getElementById("gfC").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  const m = parseInt(document.getElementById("gfM").value);
+  if (c.length < 3) { toast("codice troppo corto (min 3 caratteri)", true); return; }
+  if (!(m > 0 && m <= 999999)) { toast("monete non valide", true); return; }
+  try {
+    await db("/system/gift/" + c, "PUT", m);
+    toast("codice " + c + " attivo: +" + m + " monete");
+    document.getElementById("gfC").value = ""; document.getElementById("gfM").value = "";
+    refresh();
+  } catch (e) { toast(e.message, true); }
+}
+async function delGift(k) {
+  if (!confirm("Eliminare il codice " + k + "? Chi non l'ha riscattato non potra' piu'.")) return;
+  try { await db("/system/gift/" + k, "DELETE"); toast("codice eliminato"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 
