@@ -174,6 +174,15 @@
       <button class="green" onclick="setStag()" style="width:100%;margin-top:8px">IMPOSTA FINE STAGIONE</button>
       <button class="red" onclick="delStag()" style="width:100%;margin-top:6px">RIMUOVI (torna settimanale)</button>
       <div class="lbl" style="margin-top:10px">con stagione attiva: classifica RANKED, countdown SHOP e CHALLENGE puntano tutti alla stessa data (es. 14gg di beta = 1 sola classifica). Torneo e missioni restano settimanali. Alla scadenza tutto torna automatico.</div>
+
+      <h4 style="margin-top:18px">Versione minima app — force update (system/minVer)</h4>
+      <div id="mvStatus" class="sub" style="margin-bottom:8px">–</div>
+      <div class="row">
+        <div><div class="lbl">Versione live sullo store</div><input id="mvV" placeholder="0.1.1"></div>
+      </div>
+      <button class="green" onclick="setMinVer()" style="width:100%;margin-top:8px">IMPOSTA FORCE UPDATE</button>
+      <button class="red" onclick="delMinVer()" style="width:100%;margin-top:6px">RIMUOVI BLOCCO</button>
+      <div class="lbl" style="margin-top:10px">chi apre il gioco con versione PIU' VECCHIA di questa vede il pannello bloccante AGGIORNAMENTO → Play Store. REGOLA FERREA: metti solo la versione che è GIA' live sullo store (se la metti piu' alta blocchi tutti in un vicolo cieco). Si aggiorna a OGNI release.</div>
     </div>
 
     <!-- SOSPETTI / anti-cheat scan -->
@@ -273,7 +282,7 @@ async function refresh() {
       db("/bans", "GET").catch(() => null),
       db("/reports", "GET").catch(() => null),
       db("/system", "GET").catch(() => null)]);
-    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy); renderSt(sy);
+    renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy); renderSt(sy); renderMv(sy);
     if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
     else if (tabOn === "sp") { plLoaded = false; scanSp(); }
     else if (tabOn === "cr") { plLoaded = false; apriCrash(); }
@@ -439,6 +448,28 @@ async function setStag() {
 async function delStag() {
   if (!confirm("Rimuovere la stagione unica? Classifica/shop/challenge tornano subito al reset settimanale.")) return;
   try { await db("/system/stagRk", "DELETE"); toast("stagione rimossa — settimanale"); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+
+// ---------------- MIN VER / FORCE UPDATE (system/minVer) ----------------
+// minVer = stringa "0.1.1": in gioco SystemMessages.ControllaMinVer blocca
+// le build piu' vecchie col pannello AGGIORNAMENTO -> Play Store.
+function renderMv(j) {
+  const v = j && j.minVer || "";
+  document.getElementById("mvStatus").innerHTML = v
+    ? `blocco attivo: versione minima <b style="color:#69f0ae">${v}</b> — le build piu' vecchie vengono fermate`
+    : `non impostata — nessun blocco, tutti entrano`;
+}
+async function setMinVer() {
+  const v = document.getElementById("mvV").value.trim();
+  if (!/^\d+\.\d+\.\d+$/.test(v)) { toast("formato non valido — usa tipo 0.1.1", true); return; }
+  if (!confirm("Bloccare tutte le build piu' vecchie di " + v + "? Assicurati che " + v + " sia GIA' live sullo store.")) return;
+  try { await db("/system/minVer", "PUT", v); toast("force update attivo: min " + v); refresh(); }
+  catch (e) { toast(e.message, true); }
+}
+async function delMinVer() {
+  if (!confirm("Rimuovere il blocco versione? Tutte le build tornano ad entrare.")) return;
+  try { await db("/system/minVer", "DELETE"); toast("blocco rimosso"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 
