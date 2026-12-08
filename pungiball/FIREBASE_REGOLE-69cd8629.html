@@ -84,6 +84,7 @@
     },
     "system": {
       ".read": "auth != null",
+      "minVer": { ".read": true },
       ".write": "auth != null &amp;&amp; root.child('admins').child(auth.uid).exists()"
     },
     "queue": {
