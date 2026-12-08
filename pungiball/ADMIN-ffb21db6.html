@@ -3,221 +3,460 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PKA — Admin</title>
+<title>PunchKing — Admin Console</title>
 <style>
+  :root { --bg:#060913; --p1:#0c1222; --p2:#111a2e; --p3:#17223b; --ln:#1d2843; --ln2:#2a3757;
+          --tx:#e7ecf8; --mu:#8a96b6; --mu2:#5d6987; --gold:#ffc53d; --or:#ff8a1f; --gr:#22c55e;
+          --rd:#f04848; --bl:#3b9eff; --pu:#a78bfa; --r:14px; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:#0a0f2e; color:#dfe6ff; font-family:'Segoe UI',Arial,sans-serif; min-height:100vh; }
-  .wrap { max-width:640px; margin:0 auto; padding:14px; }
-  h1 { color:#ffd54a; font-size:22px; letter-spacing:2px; text-align:center; margin:12px 0 4px; text-shadow:0 0 18px #ff8f0066; }
-  .sub { text-align:center; color:#7d8bc9; font-size:12px; margin-bottom:14px; }
-  .card { background:#131a3d; border:1px solid #2a3a7a; border-radius:14px; padding:14px; margin-bottom:12px; }
-  input, textarea, select { width:100%; background:#0d1330; border:1px solid #2a3a7a; color:#fff;
-    border-radius:10px; padding:11px; font-size:15px; margin-bottom:8px; }
-  textarea { min-height:80px; resize:vertical; }
-  button { background:linear-gradient(180deg,#ffb300,#ff8f00); color:#241500; font-weight:bold;
-    border:0; border-radius:10px; padding:11px 16px; font-size:14px; cursor:pointer; }
-  button.ghost { background:#2a3a7a; color:#dfe6ff; }
-  button.red { background:#a3232e; color:#fff; }
-  button.green { background:#1d8a4a; color:#fff; }
-  button:disabled { opacity:.4; }
-  .tabs { display:flex; gap:6px; margin-bottom:12px; }
-  .tabs button { flex:1; padding:10px 4px; font-size:12px; background:#1a2450; color:#9fb3ff; border-radius:10px; }
-  .tabs button.on { background:linear-gradient(180deg,#ffb300,#ff8f00); color:#241500; }
-  .row { display:flex; gap:8px; }
-  .row>* { flex:1; }
-  .tk { background:#0d1330; border:1px solid #2a3a7a; border-radius:10px; padding:10px; margin-bottom:8px; cursor:pointer; }
-  .tk.unread { border-color:#ffd54a; }
-  .tk .h { display:flex; justify-content:space-between; font-size:12px; color:#9fb3ff; }
-  .tk .p { font-weight:bold; color:#fff; }
-  .tk .t { color:#b9c4f0; font-size:13px; margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tk .tag { font-size:10px; padding:2px 7px; border-radius:8px; background:#2a3a7a; }
-  .tk .tag.new { background:#ffd54a; color:#241500; }
-  .tk .tag.done { background:#1d8a4a; color:#fff; }
-  .det .meta { font-size:12px; color:#9fb3ff; margin-bottom:6px; word-break:break-all; }
-  .det .msg { background:#0d1330; border-radius:10px; padding:11px; font-size:14px; margin-bottom:10px; white-space:pre-wrap; }
-  .det .rep { background:#0f2b1a; border:1px solid #1d8a4a; border-radius:10px; padding:11px; font-size:14px; margin-bottom:10px; white-space:pre-wrap; }
-  .stats { display:flex; gap:8px; margin-bottom:12px; }
-  .st { flex:1; background:#131a3d; border:1px solid #2a3a7a; border-radius:12px; padding:10px 4px; text-align:center; }
-  .st b { display:block; font-size:20px; color:#ffd54a; }
-  .st span { font-size:10px; color:#9fb3ff; }
-  .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); background:#1d8a4a; color:#fff;
-    padding:10px 22px; border-radius:12px; font-size:14px; display:none; z-index:9; }
-  .toast.err { background:#a3232e; }
-  .uidbox { font-size:11px; color:#7d8bc9; word-break:break-all; text-align:center; margin-bottom:10px; }
-  .list-item { background:#0d1330; border-radius:10px; padding:10px; margin-bottom:8px; font-size:13px;
-    display:flex; justify-content:space-between; align-items:center; gap:8px; }
-  .list-item .v { word-break:break-all; }
-  .list-item button { flex-shrink:0; padding:7px 12px; font-size:12px; }
-  .lbl { font-size:11px; color:#9fb3ff; margin:8px 0 3px; text-transform:uppercase; letter-spacing:1px; }
-  #login { max-width:340px; margin:12vh auto 0; }
-  h4 { color:#9fb3ff; font-size:12px; letter-spacing:1px; margin-bottom:8px; }
+  body { background:var(--bg); color:var(--tx); font:14px/1.5 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+         -webkit-font-smoothing:antialiased; min-height:100vh; }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+         background:radial-gradient(900px 500px at 85% -10%,rgba(255,138,31,.09),transparent 60%),
+                    radial-gradient(700px 500px at -10% 110%,rgba(59,158,255,.07),transparent 60%); }
+  ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-thumb { background:#243150; border-radius:8px; }
+  button { font:inherit; }
+  .mu { color:var(--mu); } .mu2 { color:var(--mu2); } .sm { font-size:12.5px; } .xs { font-size:11px; }
+  .right { margin-left:auto; } .grow { flex:1; min-width:0; }
+
+  /* ---------- login ---------- */
+  .login { min-height:100vh; display:grid; place-items:center; padding:20px; }
+  .login-c { width:min(380px,100%); background:var(--p1); border:1px solid var(--ln); border-radius:20px; padding:32px 28px;
+             box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  .logo-big { width:58px; height:58px; border-radius:16px; margin:0 auto 14px; display:grid; place-items:center; font-size:28px;
+              background:linear-gradient(135deg,var(--gold),var(--or)); box-shadow:0 10px 30px rgba(255,138,31,.35); }
+  .login h1 { text-align:center; font-size:20px; letter-spacing:.5px; }
+  .login p { text-align:center; color:var(--mu); font-size:13px; margin:4px 0 22px; }
+  .login .err { color:#ff8585; text-align:center; font-size:12.5px; margin-top:10px; min-height:18px; }
+
+  /* ---------- layout ---------- */
+  .app { display:grid; grid-template-columns:236px 1fr; min-height:100vh; }
+  .side { position:sticky; top:0; height:100vh; background:linear-gradient(180deg,#0a1020,#070b16);
+          border-right:1px solid var(--ln); display:flex; flex-direction:column; padding:18px 12px; }
+  .brand { display:flex; align-items:center; gap:10px; padding:2px 8px 16px; }
+  .brand .lg { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font-size:18px;
+               background:linear-gradient(135deg,var(--gold),var(--or)); }
+  .brand b { font-size:14px; letter-spacing:.4px; display:block; } .brand small { color:var(--mu); font-size:11px; }
+  .nav { display:flex; flex-direction:column; gap:2px; flex:1; overflow:auto; }
+  .nav .sec { font-size:10px; color:var(--mu2); letter-spacing:1.3px; text-transform:uppercase; padding:14px 10px 5px; font-weight:600; }
+  .nav button { all:unset; cursor:pointer; display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px;
+                color:#aeb9d6; font-size:13.5px; font-weight:500; transition:.12s; }
+  .nav button:hover { background:var(--p2); color:#fff; }
+  .nav button.on { background:linear-gradient(90deg,rgba(255,197,61,.15),rgba(255,197,61,.02)); color:var(--gold);
+                   box-shadow:inset 2px 0 0 var(--gold); }
+  .nav .ic { width:20px; text-align:center; font-size:15px; }
+  .nav .cnt { margin-left:auto; font-size:11px; background:var(--p3); color:var(--mu); padding:0 8px; border-radius:20px; line-height:19px; }
+  .nav .cnt.hot { background:var(--rd); color:#fff; font-weight:700; }
+  .side-foot { border-top:1px solid var(--ln); padding:12px 8px 0; font-size:11px; color:var(--mu2); word-break:break-all; }
+  .side-foot .btn { width:100%; margin-top:8px; }
+  main { min-width:0; padding:0 30px 80px; }
+  .top { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:20px 0 16px;
+         background:linear-gradient(var(--bg) 78%,transparent); }
+  .top h2 { font-size:21px; font-weight:700; letter-spacing:.2px; }
+  .top .desc { color:var(--mu); font-size:12.5px; }
+  .live { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; color:var(--mu); }
+  .live i { width:7px; height:7px; border-radius:50%; background:var(--gr); box-shadow:0 0 0 3px rgba(34,197,94,.18); animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 6px rgba(34,197,94,0); } }
+  .page { display:none; animation:fade .2s; } .page.on { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } }
+
+  /* ---------- components ---------- */
+  .card { background:var(--p1); border:1px solid var(--ln); border-radius:var(--r); padding:18px 20px; margin-bottom:16px; }
+  .card > h3 { font-size:12px; color:var(--mu); text-transform:uppercase; letter-spacing:1.1px; margin-bottom:14px; font-weight:600;
+               display:flex; align-items:center; gap:8px; }
+  .card > h3 .right { text-transform:none; letter-spacing:0; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:16px; }
+  .grid2 > .card { margin-bottom:0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--p1); border:1px solid var(--ln); border-radius:var(--r); padding:15px 16px; cursor:pointer; transition:.15s; position:relative; overflow:hidden; }
+  .kpi:hover { border-color:var(--ln2); transform:translateY(-2px); }
+  .kpi .k-ic { position:absolute; right:12px; top:12px; font-size:18px; opacity:.5; }
+  .kpi b { display:block; font-size:28px; font-weight:800; letter-spacing:-.5px; line-height:1.15; }
+  .kpi span { color:var(--mu); font-size:12px; }
+  .kpi.hot { border-color:rgba(240,72,72,.45); background:linear-gradient(180deg,rgba(240,72,72,.09),var(--p1)); }
+  .kpi.hot b { color:#ff6b6b; }
+  .kpi.gd b { color:var(--gold); }
+
+  input, textarea, select { width:100%; background:#080d1b; border:1px solid var(--ln2); color:var(--tx); border-radius:10px;
+         padding:10px 12px; font:inherit; font-size:14px; outline:none; transition:.15s; }
+  input:focus, textarea:focus, select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,197,61,.12); }
+  textarea { min-height:90px; resize:vertical; }
+  label.f { display:block; font-size:11px; color:var(--mu); text-transform:uppercase; letter-spacing:.8px; margin:0 0 5px; font-weight:600; }
+  .fg { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:12px; }
+  .fg > div > input, .fg > div > select { margin:0; }
+  .stack > * + * { margin-top:10px; }
+  .help { font-size:12.5px; color:var(--mu); line-height:1.55; background:var(--p2); border:1px solid var(--ln); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .help b { color:var(--tx); }
+
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; border-radius:10px; padding:10px 16px;
+         font-size:13.5px; font-weight:700; cursor:pointer; transition:.12s; white-space:nowrap;
+         background:linear-gradient(180deg,#ffc53d,#ff9a1f); color:#231400; }
+  .btn:hover { filter:brightness(1.08); } .btn:active { transform:scale(.98); }
+  .btn.g { background:var(--p3); color:var(--tx); border:1px solid var(--ln2); }
+  .btn.g:hover { background:#1d2a47; }
+  .btn.red { background:#b92a35; color:#fff; } .btn.green { background:#178a45; color:#fff; }
+  .btn.sm { padding:6px 11px; font-size:12px; border-radius:8px; }
+  .btn.wide { width:100%; }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  .toolbar input, .toolbar select { width:auto; flex:1; min-width:150px; padding:8px 12px; font-size:13px; }
+  .toolbar label.ck { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--mu); cursor:pointer; white-space:nowrap; }
+  .toolbar label.ck input { width:16px; height:16px; flex:none; min-width:0; padding:0; accent-color:var(--gold); }
+
+  .pill { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:6px; letter-spacing:.4px; white-space:nowrap; }
+  .pill.rd { background:rgba(240,72,72,.15); color:#ff7a7a; } .pill.or { background:rgba(255,138,31,.15); color:#ffab5e; }
+  .pill.gd { background:rgba(255,197,61,.16); color:var(--gold); } .pill.gr { background:rgba(34,197,94,.14); color:#4ade80; }
+  .pill.bl { background:rgba(59,158,255,.15); color:#7cc0ff; } .pill.pu { background:rgba(167,139,250,.16); color:#c4b5fd; }
+  .pill.mu { background:var(--p3); color:var(--mu); }
+  .chip { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; background:var(--p3); border:1px solid var(--ln2);
+          color:#c6d0ea; padding:1px 8px; border-radius:20px; white-space:nowrap; }
+  .chip.mu { color:var(--mu); }
+
+  .li { display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:11px; border:1px solid transparent; cursor:pointer; transition:.12s; }
+  .li + .li { margin-top:4px; }
+  .li:hover { background:var(--p2); border-color:var(--ln); }
+  .li.unread { background:linear-gradient(90deg,rgba(255,197,61,.07),transparent 60%); border-color:rgba(255,197,61,.25); }
+  .av { width:36px; height:36px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; font-weight:800; font-size:14px;
+        background:linear-gradient(135deg,#2b3c6b,#1a2546); color:#cfe0ff; }
+  .l1 { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .l1 b { font-size:14px; }
+  .l2 { color:var(--mu); font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .stat-line { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--mu); }
+  .stat-line b { color:var(--tx); }
+  .empty { text-align:center; color:var(--mu); padding:34px 10px; font-size:13px; }
+  .empty .e-ic { font-size:30px; display:block; margin-bottom:6px; }
+  .empty.ok { color:#4ade80; }
+  .cp { all:unset; cursor:pointer; font-size:11px; color:var(--bl); padding:1px 6px; border-radius:6px; border:1px solid rgba(59,158,255,.3); }
+  .cp:hover { background:rgba(59,158,255,.12); }
+  .status { display:flex; gap:12px; align-items:flex-start; }
+  .status .dot { width:10px; height:10px; border-radius:50%; margin-top:6px; flex-shrink:0; background:var(--mu2); }
+  .status .dot.on { background:var(--gr); box-shadow:0 0 0 4px rgba(34,197,94,.15); }
+  .status .dot.warn { background:var(--or); box-shadow:0 0 0 4px rgba(255,138,31,.15); }
+  .links { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .links a { display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:10px; background:var(--p2); border:1px solid var(--ln);
+             color:var(--tx); text-decoration:none; font-size:13px; font-weight:600; transition:.12s; }
+  .links a:hover { border-color:var(--gold); color:var(--gold); }
+
+  /* ---------- crash ---------- */
+  .cstats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px; }
+  .cstats div { background:var(--p2); border:1px solid var(--ln); border-radius:11px; padding:10px 14px; }
+  .cstats b { font-size:20px; display:block; } .cstats span { font-size:11.5px; color:var(--mu); }
+  .cg { background:var(--p1); border:1px solid var(--ln); border-left:3px solid var(--rd); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  .cg.y-e { border-left-color:var(--or); } .cg.y-a { border-left-color:var(--pu); }
+  .cg.ok { opacity:.55; border-left-color:var(--gr); }
+  .cg-h { display:flex; gap:12px; align-items:flex-start; padding:14px 16px 6px; cursor:pointer; }
+  .cg-m { flex:1; min-width:0; font-family:Consolas,"SF Mono",monospace; font-size:13px; color:#f1f4fb; word-break:break-word; line-height:1.45; }
+  .cg-n { text-align:center; flex-shrink:0; }
+  .cg-n b { display:block; font-size:20px; line-height:1; } .cg-n span { font-size:10px; color:var(--mu); text-transform:uppercase; }
+  .cg-meta { display:flex; gap:6px; flex-wrap:wrap; align-items:center; padding:0 16px 12px; font-size:12px; color:var(--mu); }
+  .cg-meta > span:not(.chip) { margin-right:6px; }
+  .cg-b { display:none; border-top:1px solid var(--ln); background:#090e1c; padding:14px 16px; }
+  .cg.open .cg-b { display:block; }
+  .cg .arw { transition:.2s; color:var(--mu); } .cg.open .arw { transform:rotate(90deg); }
+  pre.stk { background:#050811; border:1px solid var(--ln); border-radius:10px; padding:12px; font:11.5px/1.55 Consolas,"SF Mono",monospace;
+            color:#b8c4e4; white-space:pre-wrap; word-break:break-all; max-height:300px; overflow:auto; margin:10px 0 12px; }
+  table.occ { width:100%; border-collapse:collapse; font-size:12px; }
+  table.occ th { text-align:left; color:var(--mu2); font-weight:600; font-size:10.5px; text-transform:uppercase; letter-spacing:.6px; padding:6px 8px; border-bottom:1px solid var(--ln); }
+  table.occ td { padding:7px 8px; border-bottom:1px solid #141d33; vertical-align:top; }
+  .tw { overflow-x:auto; }
+
+  /* ---------- drawer + toast ---------- */
+  .dw { position:fixed; inset:0; background:rgba(3,6,14,.62); backdrop-filter:blur(3px); display:none; z-index:50; }
+  .dw.on { display:flex; justify-content:flex-end; }
+  .dw-in { width:min(540px,100%); height:100%; background:var(--p1); border-left:1px solid var(--ln); padding:22px 22px 40px; overflow:auto; animation:sl .2s ease-out; }
+  @keyframes sl { from { transform:translateX(30px); opacity:0; } }
+  .dw-h { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .dw-h h3 { font-size:17px; flex:1; }
+  .dw .x { all:unset; cursor:pointer; width:32px; height:32px; border-radius:8px; display:grid; place-items:center; background:var(--p3); color:var(--mu); font-size:16px; }
+  .meta-grid { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px; margin-bottom:14px; }
+  .meta-grid span:nth-child(odd) { color:var(--mu); font-size:12px; }
+  .meta-grid span { word-break:break-all; }
+  .bubble { background:var(--p2); border:1px solid var(--ln); border-radius:12px; padding:12px 14px; white-space:pre-wrap; margin-bottom:12px; font-size:14px; }
+  .bubble.me { background:rgba(34,197,94,.08); border-color:rgba(34,197,94,.3); }
+  .bubble.warn { background:rgba(142,255,160,.06); border-color:rgba(142,255,160,.35); color:#b9f5c4; font-size:13px; }
+  .bubble .bh { font-size:11px; color:var(--mu); margin-bottom:4px; text-transform:uppercase; letter-spacing:.6px; font-weight:600; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none;
+           background:#16a34a; color:#fff; padding:10px 20px; border-radius:12px; font-size:13.5px; font-weight:600; z-index:99;
+           transition:.2s; box-shadow:0 12px 30px rgba(0,0,0,.45); max-width:90vw; }
+  .toast.on { opacity:1; transform:translateX(-50%); }
+  .toast.err { background:#b92a35; }
+
+  .nav button.mob-out { display:none; }
+  @media (max-width:880px) {
+    .app { grid-template-columns:minmax(0,1fr); }
+    .side { position:sticky; top:0; z-index:20; height:auto; min-width:0; flex-direction:row; padding:8px; border-right:0; border-bottom:1px solid var(--ln); }
+    .brand, .side-foot, .nav .sec { display:none; }
+    .nav { flex-direction:row; overflow-x:auto; gap:4px; }
+    .nav button { white-space:nowrap; padding:8px 10px; font-size:13px; }
+    .nav button.on { box-shadow:inset 0 -2px 0 var(--gold); }
+    main { padding:0 14px 70px; }
+    .top { position:static; padding:16px 0 12px; flex-wrap:wrap; }
+    .grid2 { grid-template-columns:1fr; }
+    .nav button.mob-out { display:flex; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- LOGIN -->
-  <div class="card" id="login">
-    <h1>PUNCHKING ADMIN</h1>
-    <div class="sub">pannello controllo gioco</div>
-    <input id="em" type="email" placeholder="email admin" autocomplete="username">
-    <input id="pw" type="password" placeholder="password" autocomplete="current-password">
-    <button onclick="login()" style="width:100%">ENTRA</button>
-    <div class="sub" id="lerr" style="margin-top:8px;color:#ff7a7a"></div>
-  </div>
-
-  <!-- PANNELLO -->
-  <div id="panel" style="display:none">
-    <h1>PUNCHKING ADMIN</h1>
-    <div class="uidbox" id="uidbox"></div>
-    <div class="stats">
-      <div class="st"><b id="nTk">–</b><span>TICKET</span></div>
-      <div class="st"><b id="nBan">–</b><span>BAN</span></div>
-      <div class="st"><b id="nRep">–</b><span>REPORT</span></div>
-      <div class="st"><b id="nMsg">–</b><span>MSG SYS</span></div>
-      <div class="st"><b id="nPl">–</b><span>PLAYER</span></div>
-      <div class="st"><b id="nGif">–</b><span>GIFT</span></div>
+<!-- ================= LOGIN ================= -->
+<div class="login" id="login">
+  <div class="login-c">
+    <div class="logo-big">👑</div>
+    <h1>PunchKing Admin</h1>
+    <p>console di controllo — accesso riservato</p>
+    <div class="stack">
+      <input id="em" type="email" placeholder="email admin" autocomplete="username">
+      <input id="pw" type="password" placeholder="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+      <button class="btn wide" onclick="login()">Entra</button>
     </div>
-    <div class="tabs">
-      <button class="on" data-t="tk" onclick="tab('tk',this)">TICKET</button>
-      <button data-t="bc" onclick="tab('bc',this)">BROADCAST</button>
-      <button data-t="bn" onclick="tab('bn',this)">BAN</button>
-      <button data-t="rp" onclick="tab('rp',this)">REPORT</button>
-      <button data-t="pl" onclick="tab('pl',this)">PLAYER</button>
-      <button data-t="gf" onclick="tab('gf',this)">GIFT</button>
-      <button data-t="st" onclick="tab('st',this)">SEASON</button>
-      <button data-t="sp" onclick="tab('sp',this)">SOSPETTI</button>
-      <button data-t="cr" onclick="tab('cr',this)">CRASH</button>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:12px">
-      <button class="ghost" onclick="refresh()" style="flex:1">⟳ RICARICA</button>
-      <button class="red" onclick="esci()">ESCI</button>
-    </div>
-
-    <!-- TICKET -->
-    <div id="t-tk"></div>
-    <div class="card det" id="tkDet" style="display:none"></div>
-
-    <!-- BROADCAST -->
-    <div class="card" id="t-bc" style="display:none">
-      <h4>Nuovo messaggio di sistema</h4>
-      <div class="lbl">Titolo</div><input id="bcT" placeholder="MAINTENANCE / EVENTO...">
-      <div class="lbl">Testo</div><textarea id="bcX" placeholder="testo del messaggio"></textarea>
-      <div class="row">
-        <div><div class="lbl">Tipo</div><select id="bcTy"><option value="all">all (banner+msg)</option><option value="msg">msg (solo inbox)</option><option value="banner">banner (solo striscione)</option></select></div>
-        <div><div class="lbl">Giorni validità</div><input id="bcG" type="number" placeholder="es. 3"></div>
-      </div>
-      <div class="row">
-        <div><div class="lbl">Data (oggi vuoto)</div><input id="bcD" placeholder="2026-02-21"></div>
-        <div><div class="lbl">Ora</div><input id="bcO" placeholder="18:00"></div>
-      </div>
-      <div class="row">
-        <div><div class="lbl">Ricompensa monete (opt)</div><input id="bcR" type="number" placeholder="0"></div>
-        <div><div class="lbl">Una volta sola</div><select id="bcU"><option value="">no</option><option value="true">sì</option></select></div>
-      </div>
-      <button onclick="sendBc()" style="width:100%;margin-top:8px">PUBBLICA</button>
-      <h4 style="margin-top:14px">Messaggi attivi</h4>
-      <div id="bcList"></div>
-    </div>
-
-    <!-- BAN -->
-    <div class="card" id="t-bn" style="display:none">
-      <h4>Banna giocatore (uid)</h4>
-      <input id="bnUid" placeholder="uid del giocatore">
-      <input id="bnMot" placeholder="motivo (lo vede il giocatore)">
-      <div class="lbl">Giorni sospensione (0 = ban permanente)</div>
-      <input id="bnGg" type="number" value="0" min="0">
-      <button class="red" onclick="doBan()" style="width:100%">BANNA / SOSPENDI</button>
-      <h4 style="margin-top:14px">Bannati</h4>
-      <div id="bnList"></div>
-    </div>
-
-    <!-- REPORT -->
-    <div class="card" id="t-rp" style="display:none">
-      <h4>Cheat report automatici</h4>
-      <div id="rpList"></div>
-    </div>
-
-    <!-- PLAYER -->
-    <div class="card" id="t-pl" style="display:none">
-      <h4>Giocatori registrati</h4>
-      <select id="plSort" onchange="renderPlList()">
-        <option value="liv">ordina: livello</option>
-        <option value="monete">ordina: monete</option>
-        <option value="exp">ordina: exp</option>
-      </select>
-      <div id="plList"></div>
-      <div class="card det" id="plDet" style="display:none"></div>
-    </div>
-
-    <!-- GIFT CODE -->
-    <div class="card" id="t-gf" style="display:none">
-      <h4>Nuovo codice regalo (system/gift)</h4>
-      <div class="row">
-        <div><div class="lbl">Codice</div><input id="gfC" placeholder="BETA500" style="text-transform:uppercase"></div>
-        <div><div class="lbl">Monete</div><input id="gfM" type="number" placeholder="500" min="1" max="999999"></div>
-        <div><div class="lbl">Durata (giorni)</div><input id="gfD" type="number" placeholder="0 = sempre" min="0" max="3650"></div>
-      </div>
-      <button class="green" onclick="addGift()" style="width:100%;margin-top:8px">CREA CODICE</button>
-      <div class="lbl" style="margin-top:10px">in gioco: PanelFriendadd → GIFT → il giocatore inserisce il codice e prende le monete (1 volta per account)</div>
-      <h4 style="margin-top:14px">Codici attivi</h4>
-      <div id="gfList"></div>
-    </div>
-
-    <!-- SEASON / BETA -->
-    <div class="card" id="t-st" style="display:none">
-      <h4>Stagione unica / beta (system/stagRk)</h4>
-      <div id="stStatus" class="sub" style="margin-bottom:8px">–</div>
-      <div class="row">
-        <div><div class="lbl">Durata (giorni)</div><input id="stD" type="number" placeholder="14" min="1" max="365"></div>
-      </div>
-      <button class="green" onclick="setStag()" style="width:100%;margin-top:8px">IMPOSTA FINE STAGIONE</button>
-      <button class="red" onclick="delStag()" style="width:100%;margin-top:6px">RIMUOVI (torna settimanale)</button>
-      <div class="lbl" style="margin-top:10px">con stagione attiva: classifica RANKED, countdown SHOP e CHALLENGE puntano tutti alla stessa data (es. 14gg di beta = 1 sola classifica). Torneo e missioni restano settimanali. Alla scadenza tutto torna automatico.</div>
-
-      <h4 style="margin-top:18px">Versione minima app — force update (system/minVer)</h4>
-      <div id="mvStatus" class="sub" style="margin-bottom:8px">–</div>
-      <div class="row">
-        <div><div class="lbl">Versione live sullo store</div><input id="mvV" placeholder="0.1.1"></div>
-      </div>
-      <button class="green" onclick="setMinVer()" style="width:100%;margin-top:8px">IMPOSTA FORCE UPDATE</button>
-      <button class="red" onclick="delMinVer()" style="width:100%;margin-top:6px">RIMUOVI BLOCCO</button>
-      <div class="lbl" style="margin-top:10px">chi apre il gioco con versione PIU' VECCHIA di questa vede il pannello bloccante AGGIORNAMENTO → Play Store. REGOLA FERREA: metti solo la versione che è GIA' live sullo store (se la metti piu' alta blocchi tutti in un vicolo cieco). Si aggiorna a OGNI release.</div>
-    </div>
-
-    <!-- SOSPETTI / anti-cheat scan -->
-    <div class="card" id="t-sp" style="display:none">
-      <h4>Scanner anti-cheat</h4>
-      <div class="sub" style="margin-bottom:8px">in beta nessuno puo' legittimamente superare queste soglie — chi le supera = cheat certo</div>
-      <div class="row">
-        <div><div class="lbl">Monete &gt;</div><input id="spM" type="number" value="30000"></div>
-        <div><div class="lbl">Livello &gt;</div><input id="spL" type="number" value="30"></div>
-        <div><div class="lbl">Migliore &gt;</div><input id="spB" type="number" value="2100"></div>
-      </div>
-      <button onclick="scanSp()" style="width:100%;margin-top:8px">SCANSIONA</button>
-      <div id="spList" style="margin-top:10px"></div>
-    </div>
-
-    <!-- CRASH -->
-    <div class="card" id="t-cr" style="display:none">
-      <h4>Crash report (users/{uid}/crash)</h4>
-      <div class="sub" style="margin-bottom:8px">ultimi errori/exception catturati dal gioco sui device dei tester</div>
-      <div id="crList"></div>
-    </div>
+    <div class="err" id="lerr"></div>
   </div>
 </div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="panel" style="display:none">
+  <aside class="side">
+    <div class="brand"><div class="lg">👑</div><div><b>PunchKing Admin</b><small>console di controllo</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-t="db" class="on"><span class="ic">📊</span>Dashboard</button>
+      <div class="sec">Community</div>
+      <button data-t="tk"><span class="ic">💬</span>Ticket<span class="cnt" data-n="tk">–</span></button>
+      <button data-t="pl"><span class="ic">👥</span>Giocatori<span class="cnt" data-n="pl">–</span></button>
+      <button data-t="bc"><span class="ic">📣</span>Broadcast<span class="cnt" data-n="msg">–</span></button>
+      <button data-t="gf"><span class="ic">🎁</span>Gift code<span class="cnt" data-n="gf">–</span></button>
+      <div class="sec">Qualità</div>
+      <button data-t="cr"><span class="ic">💥</span>Crash<span class="cnt" data-n="cr">–</span></button>
+      <div class="sec">Sicurezza</div>
+      <button data-t="rp"><span class="ic">🚩</span>Report<span class="cnt" data-n="rp">–</span></button>
+      <button data-t="sp"><span class="ic">🕵️</span>Anti-cheat</button>
+      <button data-t="bn"><span class="ic">⛔</span>Ban<span class="cnt" data-n="bn">–</span></button>
+      <div class="sec">Live ops</div>
+      <button data-t="st"><span class="ic">⚙️</span>Stagione & versione</button>
+      <button class="mob-out" onclick="esci()"><span class="ic">⎋</span>Esci</button>
+    </nav>
+    <div class="side-foot">
+      <div id="uidbox"></div>
+      <button class="btn g sm" onclick="esci()">Esci</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div class="grow"><h2 id="pgT">Dashboard</h2><div class="desc" id="pgD"></div></div>
+      <span class="live"><i></i><span id="lastUp">live</span></span>
+      <button class="btn g sm" onclick="refresh(true)">⟳ Ricarica</button>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="page on" id="t-db">
+      <div class="kpis">
+        <div class="kpi" data-go="tk" id="k-tk"><span class="k-ic">💬</span><b data-n="tk">–</b><span>ticket da gestire</span></div>
+        <div class="kpi" data-go="cr" id="k-cr"><span class="k-ic">💥</span><b data-n="cr">–</b><span>crash aperti</span></div>
+        <div class="kpi" data-go="cr"><span class="k-ic">⏱️</span><b data-n="cr24">–</b><span>crash ultime 24h</span></div>
+        <div class="kpi gd" data-go="pl"><span class="k-ic">👥</span><b data-n="pl">–</b><span>giocatori</span></div>
+        <div class="kpi" data-go="rp" id="k-rp"><span class="k-ic">🚩</span><b data-n="rp">–</b><span>report cheat</span></div>
+        <div class="kpi" data-go="bn"><span class="k-ic">⛔</span><b data-n="bn">–</b><span>ban attivi</span></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>⚙️ Stato live</h3>
+          <div class="stack">
+            <div class="status"><div class="dot" id="dbStD"></div><div><b>Stagione</b><div class="sm mu" id="dbSt">–</div></div></div>
+            <div class="status"><div class="dot" id="dbMvD"></div><div><b>Force update (minVer)</b><div class="sm mu" id="dbMv">–</div></div></div>
+            <div class="status"><div class="dot on"></div><div><b>Messaggi di sistema</b><div class="sm mu"><span data-n="msg">–</span> attivi · <span data-n="gf">–</span> gift code</div></div></div>
+          </div>
+          <button class="btn g sm" style="margin-top:14px" onclick="go('st')">Gestisci stagione & versione →</button>
+        </div>
+        <div class="card"><h3>💬 Ticket in attesa <a class="right cp" onclick="go('tk')">vedi tutti</a></h3><div id="dbTk"></div></div>
+        <div class="card"><h3>💥 Crash da guardare <a class="right cp" onclick="go('cr')">centro crash</a></h3><div id="dbCr"><div class="empty">caricamento…</div></div></div>
+        <div class="card"><h3>🔗 Link rapidi</h3>
+          <div class="links">
+            <a href="https://play.google.com/console" target="_blank">🏪 Play Console</a>
+            <a href="https://console.firebase.google.com/project/punchballarcade/database" target="_blank">🔥 Firebase DB</a>
+            <a href="https://admob.google.com" target="_blank">💰 AdMob</a>
+            <a href="BETA_CHECKLIST.html" target="_blank">✅ Checklist</a>
+            <a href="ECONOMIA.html" target="_blank">📈 Economia</a>
+            <a href="FIREBASE_REGOLE.html" target="_blank">🛡️ Regole</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TICKET ===== -->
+    <section class="page" id="t-tk">
+      <div class="card">
+        <div class="toolbar">
+          <input id="tkQ" placeholder="🔍 cerca nome, testo, email, uid…" oninput="renderTkList()">
+          <select id="tkF" onchange="renderTkList()"><option value="new">da gestire</option><option value="all">tutti</option><option value="done">gestiti</option></select>
+        </div>
+        <div id="tkList"></div>
+      </div>
+    </section>
+
+    <!-- ===== BROADCAST ===== -->
+    <section class="page" id="t-bc">
+      <div class="grid2">
+        <div class="card"><h3>📣 Nuovo messaggio di sistema</h3>
+          <div class="stack">
+            <div><label class="f">Titolo</label><input id="bcT" placeholder="MAINTENANCE / EVENTO…"></div>
+            <div><label class="f">Testo</label><textarea id="bcX" placeholder="testo del messaggio"></textarea></div>
+          </div>
+          <div class="fg" style="margin-top:12px">
+            <div><label class="f">Tipo</label><select id="bcTy"><option value="all">all — striscione + posta</option><option value="msg">msg — solo posta</option><option value="banner">banner — solo striscione</option></select></div>
+            <div><label class="f">Giorni validità</label><input id="bcG" type="number" placeholder="es. 3"></div>
+            <div><label class="f">Data (vuoto = oggi)</label><input id="bcD" placeholder="2026-12-08"></div>
+            <div><label class="f">Ora</label><input id="bcO" placeholder="18:00"></div>
+            <div><label class="f">Regalo monete</label><input id="bcR" type="number" placeholder="0"></div>
+            <div><label class="f">Una volta sola</label><select id="bcU"><option value="">no</option><option value="true">sì</option></select></div>
+            <div><label class="f">vermax (solo build ≤)</label><input id="bcV" placeholder="es. 0.1.1"></div>
+          </div>
+          <button class="btn wide" onclick="sendBc()">Pubblica messaggio</button>
+          <div class="help"><b>vermax</b>: il messaggio lo vede solo chi ha versione ≤ a quella (funziona dalla 0.1.2 in poi) — perfetto per "aggiorna l'app". Le build più vecchie ignorano il campo.</div>
+        </div>
+        <div class="card"><h3>📬 Messaggi attivi</h3><div id="bcList"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== PLAYER ===== -->
+    <section class="page" id="t-pl">
+      <div class="card">
+        <div class="toolbar">
+          <input id="plQ" placeholder="🔍 cerca nome o uid…" oninput="renderPlList()">
+          <select id="plSort" onchange="renderPlList()">
+            <option value="liv">ordina: livello</option><option value="monete">ordina: monete</option>
+            <option value="exp">ordina: exp</option><option value="migliore">ordina: miglior colpo</option><option value="nCr">ordina: crash</option>
+          </select>
+        </div>
+        <div id="plList"></div>
+      </div>
+    </section>
+
+    <!-- ===== CRASH ===== -->
+    <section class="page" id="t-cr">
+      <div class="cstats" id="crStats"></div>
+      <div class="card">
+        <div class="toolbar">
+          <input id="crQ" placeholder="🔍 cerca messaggio, stack, giocatore, device…" oninput="renderCrList()">
+          <select id="crY" onchange="renderCrList()"><option value="all">tutti i tipi</option><option value="x">exception</option><option value="e">error</option><option value="a">assert</option></select>
+          <select id="crV" onchange="renderCrList()"><option value="all">tutte le versioni</option></select>
+          <select id="crP" onchange="renderCrList()"><option value="0">sempre</option><option value="86400000">ultime 24h</option><option value="604800000">ultimi 7 giorni</option></select>
+          <label class="ck"><input type="checkbox" id="crOkV" onchange="renderCrList()"> mostra risolti</label>
+        </div>
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn sm" onclick="cpAll()">📋 Copia report di tutti i crash visibili</button>
+          <span class="sm mu">→ incollalo a Devin: contiene messaggio, stack, versioni, device e giocatori</span>
+        </div>
+        <div id="crList"><div class="empty">caricamento…</div></div>
+      </div>
+      <div class="help">Il gioco salva gli ultimi <b>6 errori per giocatore</b> (exception / error / assert) su <code>users/{uid}/crash</code>. Qui sono <b>raggruppati per firma</b> (stesso messaggio + stessa riga di stack). <b>Segna risolto</b> li nasconde: se lo stesso crash ritorna dopo, riappare come <b>REGRESSIONE</b>. Lo stato "risolto" è salvato in questo browser.</div>
+    </section>
+
+    <!-- ===== REPORT ===== -->
+    <section class="page" id="t-rp">
+      <div class="card"><h3>🚩 Cheat report automatici</h3><div id="rpList"></div>
+        <div class="help">Generati dal gioco per punteggi impossibili (≥2000). <b>BAN</b> banna e chiude il report, <b>✓</b> archivia.</div></div>
+    </section>
+
+    <!-- ===== SOSPETTI ===== -->
+    <section class="page" id="t-sp">
+      <div class="card"><h3>🕵️ Scanner anti-cheat</h3>
+        <div class="fg">
+          <div><label class="f">Monete &gt;</label><input id="spM" type="number" value="30000"></div>
+          <div><label class="f">Livello &gt;</label><input id="spL" type="number" value="30"></div>
+          <div><label class="f">Miglior colpo &gt;</label><input id="spB" type="number" value="2100"></div>
+        </div>
+        <button class="btn wide" onclick="scanSp()">Scansiona tutti i giocatori</button>
+        <div id="spList" style="margin-top:14px"></div>
+        <div class="help">In beta nessuno può legittimamente superare queste soglie. Rileva chi spinge valori impossibili su <code>users/{uid}</code> — chi bara "basso" senza gonfiare le stat resta invisibile.</div>
+      </div>
+    </section>
+
+    <!-- ===== BAN ===== -->
+    <section class="page" id="t-bn">
+      <div class="grid2">
+        <div class="card"><h3>⛔ Banna / sospendi</h3>
+          <div class="stack">
+            <div><label class="f">UID giocatore</label><input id="bnUid" placeholder="uid del giocatore"></div>
+            <div><label class="f">Motivo (lo vede il giocatore)</label><input id="bnMot" placeholder="es. cheating rilevato"></div>
+            <div><label class="f">Giorni sospensione (0 = permanente)</label><input id="bnGg" type="number" value="0" min="0"></div>
+            <button class="btn red wide" onclick="doBan()">Banna / sospendi</button>
+          </div>
+        </div>
+        <div class="card"><h3>📋 Bannati</h3><div id="bnList"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== GIFT ===== -->
+    <section class="page" id="t-gf">
+      <div class="grid2">
+        <div class="card"><h3>🎁 Nuovo codice regalo</h3>
+          <div class="fg">
+            <div><label class="f">Codice</label><input id="gfC" placeholder="BETA500" style="text-transform:uppercase"></div>
+            <div><label class="f">Monete</label><input id="gfM" type="number" placeholder="500" min="1" max="999999"></div>
+            <div><label class="f">Durata (giorni)</label><input id="gfD" type="number" placeholder="0 = sempre" min="0" max="3650"></div>
+          </div>
+          <button class="btn green wide" onclick="addGift()">Crea codice</button>
+          <div class="help">In gioco: PanelFriendadd → <b>GIFT</b> → il giocatore inserisce il codice e prende le monete (1 volta per account). Scrive <code>system/gift/{CODICE}</code>.</div>
+        </div>
+        <div class="card"><h3>🎟️ Codici attivi</h3><div id="gfList"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== STAGIONE / VERSIONE ===== -->
+    <section class="page" id="t-st">
+      <div class="grid2">
+        <div class="card"><h3>🏆 Stagione unica (system/stagRk)</h3>
+          <div class="status" style="margin-bottom:14px"><div class="dot" id="stD"></div><div class="sm" id="stStatus">–</div></div>
+          <label class="f">Durata (giorni)</label><input id="stD2" type="number" placeholder="14" min="1" max="365">
+          <div class="row" style="margin-top:10px">
+            <button class="btn green grow" onclick="setStag()">Imposta fine stagione</button>
+            <button class="btn red grow" onclick="delStag()">Rimuovi (settimanale)</button>
+          </div>
+          <div class="help">Con stagione attiva classifica RANKED, countdown SHOP e CHALLENGE puntano alla stessa data. Torneo e missioni restano settimanali. Alla scadenza torna tutto automatico.</div>
+        </div>
+        <div class="card"><h3>🚫 Force update (system/minVer)</h3>
+          <div class="status" style="margin-bottom:14px"><div class="dot" id="mvD"></div><div class="sm" id="mvStatus">–</div></div>
+          <label class="f">Versione già live sullo store</label><input id="mvV" placeholder="0.1.2">
+          <div class="row" style="margin-top:10px">
+            <button class="btn green grow" onclick="setMinVer()">Imposta force update</button>
+            <button class="btn red grow" onclick="delMinVer()">Rimuovi blocco</button>
+          </div>
+          <div class="help">Chi apre il gioco con versione <b>più vecchia</b> vede il pannello bloccante AGGIORNAMENTO → Play Store.<br>
+            <b style="color:#ff8585">REGOLA FERREA</b>: metti solo una versione <b>già "Disponibile per tester"</b> sullo store — se la metti più alta blocchi tutti in un vicolo cieco. Si alza a <b>ogni release</b>.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="dw" id="dw" onclick="if(event.target===this)chiudiDw()"><div class="dw-in" id="dwIn"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const API = "AIzaSyA5fBqtyRelzgo3TvOhLA2gOukbdLjD4NY";
 const RTDB = "https://punchballarcade-default-rtdb.europe-west1.firebasedatabase.app";
 let tok = sessionStorage.pkaTok || "", uid = sessionStorage.pkaUid || "";
+const $ = id => document.getElementById(id);
 
+let toastT;
 function toast(m, err) {
-  const t = document.getElementById("toast");
-  t.textContent = m; t.className = "toast" + (err ? " err" : "");
-  t.style.display = "block"; setTimeout(() => t.style.display = "none", 2600);
+  const t = $("toast");
+  t.textContent = m; t.className = "toast on" + (err ? " err" : "");
+  clearTimeout(toastT); toastT = setTimeout(() => t.className = "toast" + (err ? " err" : ""), 2600);
 }
+async function copia(txt, msg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) { const a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); }
+  toast(msg || "copiato ✓");
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-c]"); if (c) { e.stopPropagation(); copia(c.dataset.c); return; }
+  const g = e.target.closest("[data-go]"); if (g) go(g.dataset.go);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") chiudiDw(); });
+function setN(k, v) { document.querySelectorAll(`[data-n="${k}"]`).forEach(el => el.textContent = v); }
+function hot(k, on) { document.querySelectorAll(`.cnt[data-n="${k}"]`).forEach(el => el.classList.toggle("hot", !!on)); }
+
 async function db(path, method, body, retry = true) {
   const r = await fetch(RTDB + path + ".json?auth=" + tok,
     method === "GET" ? {} : { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -246,12 +485,12 @@ async function rinnova() {
 function esci(msg) {
   delete sessionStorage.pkaTok; delete sessionStorage.pkaUid; delete sessionStorage.pkaRef;
   tok = uid = "";
-  document.getElementById("panel").style.display = "none";
-  document.getElementById("login").style.display = "block";
-  if (msg) document.getElementById("lerr").textContent = msg;
+  $("panel").style.display = "none";
+  $("login").style.display = "grid";
+  if (msg) $("lerr").textContent = msg;
 }
 async function login() {
-  const em = document.getElementById("em").value.trim(), pw = document.getElementById("pw").value;
+  const em = $("em").value.trim(), pw = $("pw").value;
   try {
     const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API,
       { method: "POST", headers: { "Content-Type": "application/json" },
@@ -264,45 +503,101 @@ async function login() {
     entra();
   } catch (e) {
     const m = e.message || "";
-    document.getElementById("lerr").textContent =
+    $("lerr").textContent =
       /CREDENTIAL|PASSWORD|EMAIL/i.test(m) ? "email o password sbagliate (serve l'account Firebase, non il codice del sito)" : m;
   }
 }
 async function entra() {
-  document.getElementById("login").style.display = "none";
-  document.getElementById("panel").style.display = "block";
-  document.getElementById("uidbox").textContent = "uid: " + uid + " — se 403: aggiungi admins/" + uid + " = true in console";
+  $("login").style.display = "none";
+  $("panel").style.display = "grid";
+  $("uidbox").innerHTML = `admin uid<br><span style="color:var(--mu)">${esc(uid)}</span> <button class="cp" data-c="${esc(uid)}">copia</button><br>se 403: aggiungi admins/{uid} = true`;
+  const h = location.hash.slice(1); if (PAGES[h]) go(h);
   await rinnova();
-  await refresh();
+  await refresh(true);
 }
-async function refresh() {
+
+let sys = null;
+async function refresh(force) {
   try {
     const [tk, bn, rp, sy] = await Promise.all([
       db("/supportMessages", "GET").catch(() => null),
       db("/bans", "GET").catch(() => null),
       db("/reports", "GET").catch(() => null),
       db("/system", "GET").catch(() => null)]);
+    sys = sy;
     renderTk(tk); renderBn(bn); renderRp(rp); renderSy(sy); renderGf(sy); renderSt(sy); renderMv(sy);
-    if (tabOn === "pl") loadPl();   // PLAYER: dati freschi se il tab e' aperto
-    else if (tabOn === "sp") { plLoaded = false; scanSp(); }
-    else if (tabOn === "cr") { plLoaded = false; apriCrash(); }
+    // giocatori/crash: /users e' pesante -> solo su ricarica manuale o se vecchio di 2 min
+    if (force || Date.now() - plTs > 120000) await loadPl();
+    renderDb();
+    $("lastUp").textContent = "aggiornato " + new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
   } catch (e) { toast(e.message, true); }
 }
-let tabOn = "tk";
-function tab(t, el) {
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("on"));
-  el.classList.add("on"); tabOn = t;
-  ["tk", "bc", "bn", "rp", "pl", "gf", "st", "sp", "cr"].forEach(x => document.getElementById("t-" + x).style.display = x === t ? "block" : "none");
-  document.getElementById("tkDet").style.display = "none";
-  if (t === "pl" && !plLoaded) loadPl();
-  if (t === "cr") apriCrash();
+
+// ---------------- NAV ----------------
+const PAGES = {
+  db: ["Dashboard", "panoramica in tempo reale del gioco"],
+  tk: ["Ticket assistenza", "messaggi dei giocatori — la risposta arriva in-game in MESSAGGI (verde, 48h)"],
+  pl: ["Giocatori", "tutti gli account registrati — clicca per dettagli, crash e sanzioni"],
+  bc: ["Broadcast", "messaggi di sistema: striscione, posta, regali — scrive system/{id}"],
+  gf: ["Gift code", "codici regalo monete riscattabili in gioco"],
+  cr: ["Centro crash", "errori catturati sui telefoni dei tester, raggruppati e pronti da copiare"],
+  rp: ["Report cheat", "segnalazioni automatiche di punteggi impossibili"],
+  sp: ["Anti-cheat", "scansione statistiche impossibili"],
+  bn: ["Ban", "giocatori bannati o sospesi"],
+  st: ["Stagione & versione", "durata stagione unica e blocco versioni vecchie"]
+};
+let tabOn = "db";
+function go(t) {
+  if (!PAGES[t]) return;
+  tabOn = t;
+  document.querySelectorAll("#nav button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "t-" + t));
+  $("pgT").textContent = PAGES[t][0]; $("pgD").textContent = PAGES[t][1];
+  history.replaceState(null, "", "#" + t);
+  window.scrollTo({ top: 0 });
+  if ((t === "pl" || t === "cr") && !plLoaded) loadPl();
 }
+document.querySelectorAll("#nav button[data-t]").forEach(b => b.onclick = () => go(b.dataset.t));
+
 function oggi() {
   const d = new Date();
   return d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
 }
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const motCol = m => ({ ban: "#ff5b5b", email_persa: "#ffb64d", password: "#ffb64d", problema: "#ffe14d", altro: "#9fb3ff", sito: "#8effa0" })[m] || "#7df";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const motCol = m => ({ ban: "#ff5b5b", email_persa: "#ffb64d", password: "#ffb64d", problema: "#ffe14d", altro: "#9fb3ff", sito: "#8effa0" })[m] || "#7dd3fc";
+const fmt = t => t ? new Date(t).toLocaleString("it-IT", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "?";
+function ago(t) {
+  if (!t) return "?";
+  const s = (Date.now() - t) / 1000;
+  return s < 60 ? "adesso" : s < 3600 ? Math.floor(s / 60) + " min fa" : s < 86400 ? Math.floor(s / 3600) + " ore fa" : Math.floor(s / 86400) + " giorni fa";
+}
+const empty = (txt, ic, ok) => `<div class="empty${ok ? " ok" : ""}"><span class="e-ic">${ic || "📭"}</span>${txt}</div>`;
+const ini = n => esc(String(n || "?").trim().charAt(0).toUpperCase() || "?");
+function apriDw(title, html) {
+  $("dwIn").innerHTML = `<div class="dw-h"><h3>${title}</h3><button class="x" onclick="chiudiDw()">✕</button></div>` + html;
+  $("dw").classList.add("on");
+}
+function chiudiDw() { $("dw").classList.remove("on"); }
+
+// ---------------- DASHBOARD ----------------
+function renderDb() {
+  const unread = tickets.filter(t => !t.letto);
+  $("k-tk").classList.toggle("hot", unread.length > 0);
+  $("dbTk").innerHTML = unread.length
+    ? unread.slice(0, 4).map(t => tkRow(t, tickets.indexOf(t))).join("")
+    : empty("nessun ticket in attesa — tutto gestito", "✅", true);
+  const aperti = crGroups.filter(g => g.stato !== "ok");
+  const c24 = crAll.filter(x => Date.now() - (x.t || 0) < 864e5).length;
+  setN("cr", aperti.length); setN("cr24", c24); hot("cr", aperti.length);
+  $("k-cr").classList.toggle("hot", aperti.length > 0);
+  $("dbCr").innerHTML = !plLoaded ? empty("caricamento…", "⏳")
+    : aperti.length ? aperti.slice(0, 4).map(g => `<div class="li" onclick="vaiCrash('${g.id}')">
+        <span class="pill ${TIPO[g.y][1]}">${TIPO[g.y][0]}</span>
+        <div class="grow"><div class="l2" style="color:var(--tx);font-family:Consolas,monospace">${esc(g.m)}</div>
+        <div class="xs mu">${g.items.length}× · ${g.pl.length} giocatori · ${ago(g.last)}</div></div>
+        ${g.stato === "regr" ? '<span class="pill rd">REGR</span>' : ""}</div>`).join("")
+    : empty("nessun crash aperto", "🛡️", true);
+}
 
 // ---------------- TICKET ----------------
 let tickets = [];
@@ -311,38 +606,57 @@ function renderTk(j) {
   if (j) for (const u in j) for (const ts in j[u])
     tickets.push({ uid: u, ts, ...j[u][ts] });
   tickets.sort((a, b) => (a.letto ? 1 : 0) - (b.letto ? 1 : 0) || b.ts - a.ts);
-  document.getElementById("nTk").textContent = tickets.filter(t => !t.letto).length;
-  document.getElementById("t-tk").innerHTML = tickets.length
-    ? tickets.map((t, i) => `<div class="tk${t.letto ? "" : " unread"}" onclick="apri(${i})">
-        <div class="h"><span class="p">${esc(t.player || "?")}</span>
-        <span class="tag ${t.letto ? "done" : "new"}">${t.letto ? "GESTITO" : "NUOVO"}</span>${t.motivo === "sito" ? '<span class="tag" style="background:#8effa0;color:#06210f;margin-left:6px">EMAIL</span>' : ""}</div>
-        <div class="h"><span><b style="color:${motCol(t.motivo)}">${esc(t.motivo)}</b> · ${esc(t.lingua || "?")}</span><span>${esc(t.data)}</span></div>
-        <div class="t">${esc(t.testo)}</div></div>`).join("")
-    : "<div class='sub'>nessun ticket</div>";
+  const n = tickets.filter(t => !t.letto).length;
+  setN("tk", n); hot("tk", n);
+  renderTkList();
+}
+function tkRow(t, i) {
+  const c = motCol(t.motivo);
+  return `<div class="li${t.letto ? "" : " unread"}" onclick="apri(${i})">
+    <div class="av">${ini(t.player)}</div>
+    <div class="grow"><div class="l1"><b>${esc(t.player || "?")}</b>
+      <span class="pill" style="color:${c};background:${c}22">${esc(t.motivo || "?")}</span>
+      ${t.motivo === "sito" ? '<span class="pill gr">EMAIL</span>' : ""}
+      <span class="xs mu right">${esc(t.lingua || "")} · ${esc(t.data || "")}</span></div>
+    <div class="l2">${esc(t.testo)}</div></div>
+    <span class="pill ${t.letto ? "gr" : "gd"}">${t.letto ? "GESTITO" : "NUOVO"}</span></div>`;
+}
+function renderTkList() {
+  const f = $("tkF").value, q = $("tkQ").value.trim().toLowerCase();
+  const l = tickets.map((t, i) => [t, i]).filter(([t]) =>
+    (f === "all" || (f === "new" ? !t.letto : t.letto)) &&
+    (!q || [t.player, t.testo, t.email, t.uid, t.motivo].join(" ").toLowerCase().includes(q)));
+  $("tkList").innerHTML = l.length ? l.map(([t, i]) => tkRow(t, i)).join("")
+    : empty(f === "new" && !q ? "nessun ticket da gestire" : "nessun ticket", f === "new" ? "✅" : "📭", f === "new");
 }
 function apri(i) {
   const t = tickets[i];
-  const d = document.getElementById("tkDet");
-  d.style.display = "block";
-  d.innerHTML = `<div class="meta"><b>${esc(t.player || "?")}</b> · ${esc(t.email || "no email")} · ${esc(t.lingua || "?")}<br>${esc(t.uid)} / ${t.ts}</div>
-    <div class="msg">${esc(t.testo)}</div>
-    ${t.risposta ? `<div class="rep"><b>TUA RISPOSTA (${esc(t.rispostaData || "?")}):</b><br>${esc(t.risposta)}</div>` : ""}
-    ${t.motivo === "sito" ? `<div class="rep" style="border-color:#8effa0"><b style="color:#8effa0">⚠ TICKET DAL SITO:</b> questo utente potrebbe NON avere il gioco — rispondi via email a <b>${esc(t.email)}</b>, non da qui.</div>` : ""}
-    <textarea id="rpTxt" placeholder="scrivi la risposta — arriva in-game in MESSAGGI (verde, 48h)"></textarea>
-    <div class="row">
-      <button class="green" onclick="rispondi(${i})">INVIA RISPOSTA</button>
-      <button class="red" onclick="cancella(${i})">ELIMINA</button>
-    </div>`;
-  d.scrollIntoView({ behavior: "smooth" });
+  apriDw(`💬 ${esc(t.player || "?")}`, `
+    <div class="meta-grid">
+      <span>Email</span><span>${esc(t.email || "—")} ${t.email ? `<button class="cp" data-c="${esc(t.email)}">copia</button>` : ""}</span>
+      <span>UID</span><span>${esc(t.uid)} <button class="cp" data-c="${esc(t.uid)}">copia</button></span>
+      <span>Motivo</span><span>${esc(t.motivo || "?")} · lingua ${esc(t.lingua || "?")}</span>
+      <span>Data</span><span>${esc(t.data || "?")} · id ${esc(t.ts)}</span>
+    </div>
+    <div class="bubble"><div class="bh">Messaggio del giocatore</div>${esc(t.testo)}</div>
+    ${t.risposta ? `<div class="bubble me"><div class="bh">Tua risposta · ${esc(t.rispostaData || "?")}</div>${esc(t.risposta)}</div>` : ""}
+    ${t.motivo === "sito" ? `<div class="bubble warn"><b>⚠ Ticket dal sito</b> — questo utente potrebbe NON avere il gioco: rispondi via email a <b>${esc(t.email)}</b>, non da qui.</div>` : ""}
+    <label class="f">${t.risposta ? "Nuova risposta" : "Risposta"}</label>
+    <textarea id="rpTxt" placeholder="arriva in-game in MESSAGGI (verde, 48h)"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn green grow" onclick="rispondi(${i})">Invia risposta</button>
+      <button class="btn red" onclick="cancella(${i})">Elimina</button>
+      <button class="btn g" onclick="banDa('${esc(t.uid)}')">Banna</button>
+    </div>`);
 }
 async function rispondi(i) {
-  const t = tickets[i], r = document.getElementById("rpTxt").value.trim();
+  const t = tickets[i], r = $("rpTxt").value.trim();
   if (r.length < 2) { toast("risposta troppo corta", true); return; }
   try {
     await db(`/supportMessages/${t.uid}/${t.ts}`, "PATCH",
       { risposta: r, rispostaData: oggi(), letto: true });
     toast("risposta inviata — il giocatore la vede in MESSAGGI");
-    refresh();
+    chiudiDw(); refresh();
   } catch (e) { toast(e.message, true); }
 }
 async function cancella(i) {
@@ -350,34 +664,44 @@ async function cancella(i) {
   if (!confirm("Eliminare il ticket di " + (t.player || t.uid) + "?")) return;
   try {
     await db(`/supportMessages/${t.uid}/${t.ts}`, "DELETE");
-    toast("ticket eliminato"); refresh();
+    toast("ticket eliminato"); chiudiDw(); refresh();
   } catch (e) { toast(e.message, true); }
 }
+function banDa(u) { chiudiDw(); go("bn"); $("bnUid").value = u; $("bnMot").focus(); }
 
 // ---------------- BROADCAST ----------------
 function renderSy(j) {
-  // solo i broadcast (oggetti {titolo,testo,data}): gift, stagRk/stagTr, appver
+  // solo i broadcast (oggetti {titolo,testo,data}): gift, stagRk/stagTr, minVer
   // sono altre chiavi di system, non messaggi
   const ks = j ? Object.keys(j).filter(k => j[k] && typeof j[k] === "object" && k !== "gift") : [];
-  document.getElementById("nMsg").textContent = ks.length;
-  document.getElementById("bcList").innerHTML = ks.length
-    ? ks.sort().reverse().map(k => `<div class="list-item"><div class="v"><b>${esc(j[k].titolo || k)}</b><br><span style="color:#7d8bc9">${esc(k)} · ${esc(j[k].data || "")}</span></div>
-        <button class="red" onclick="delBc('${k}')">X</button></div>`).join("")
-    : "<div class='sub'>nessun messaggio</div>";
+  setN("msg", ks.length);
+  $("bcList").innerHTML = ks.length
+    ? ks.sort().reverse().map(k => {
+        const m = j[k], ty = m.tipo || "all";
+        return `<div class="li" style="cursor:default"><div class="grow">
+          <div class="l1"><b>${esc(m.titolo || k)}</b><span class="pill ${ty === "banner" ? "or" : ty === "msg" ? "bl" : "pu"}">${esc(ty)}</span>
+          ${m.ricompensa ? `<span class="pill gd">+${m.ricompensa} 🪙</span>` : ""}${m.vermax ? `<span class="pill mu">≤ v${esc(m.vermax)}</span>` : ""}</div>
+          <div class="l2">${esc(m.testo || "")}</div>
+          <div class="xs mu2">${esc(k)} · ${esc(m.data || m.datastart || "")}${m.datafine ? " → " + esc(m.datafine) : ""}</div></div>
+          <button class="btn red sm" onclick="delBc('${esc(k)}')">Elimina</button></div>`;
+      }).join("")
+    : empty("nessun messaggio attivo");
 }
 async function sendBc() {
-  const t = document.getElementById("bcT").value.trim(), x = document.getElementById("bcX").value.trim();
+  const t = $("bcT").value.trim(), x = $("bcX").value.trim();
   if (!t || !x) { toast("titolo e testo obbligatori", true); return; }
   const id = "msg_" + Date.now();
-  const m = { titolo: t, testo: x, tipo: document.getElementById("bcTy").value,
-              data: document.getElementById("bcD").value.trim() || oggi(),
-              ora: document.getElementById("bcO").value.trim() || "12:00" };
-  const g = parseInt(document.getElementById("bcG").value); if (g > 0) m.giorni = g;
-  const r = parseInt(document.getElementById("bcR").value); if (r > 0) m.ricompensa = r;
-  if (document.getElementById("bcU").value) m.una = true;
+  const m = { titolo: t, testo: x, tipo: $("bcTy").value,
+              data: $("bcD").value.trim() || oggi(),
+              ora: $("bcO").value.trim() || "12:00" };
+  const g = parseInt($("bcG").value); if (g > 0) m.giorni = g;
+  const r = parseInt($("bcR").value); if (r > 0) m.ricompensa = r;
+  if ($("bcU").value) m.una = true;
+  const vm = $("bcV").value.trim();
+  if (vm) { if (!/^\d+\.\d+\.\d+$/.test(vm)) { toast("vermax non valido — usa tipo 0.1.1", true); return; } m.vermax = vm; }
   try {
     await db("/system/" + id, "PUT", m);
-    toast("messaggio pubblicato"); refresh();
+    toast("messaggio pubblicato"); ["bcT", "bcX", "bcG", "bcR", "bcV"].forEach(k => $(k).value = ""); refresh();
   } catch (e) { toast(e.message, true); }
 }
 async function delBc(k) {
@@ -392,24 +716,26 @@ async function delBc(k) {
 function renderGf(j) {
   const g = j && j.gift ? j.gift : {};
   const ks = Object.keys(g);
-  document.getElementById("nGif").textContent = ks.length;
-  document.getElementById("gfList").innerHTML = ks.length
+  setN("gf", ks.length);
+  $("gfList").innerHTML = ks.length
     ? ks.sort().map(k => {
         const o = typeof g[k] === "number" ? { m: g[k] } : (g[k] || {});
         const v = o.m || 0, x = +o.x || 0, now = Math.floor(Date.now() / 1000);
         const sc = x > 0
-          ? (x <= now ? `<br><span style="color:#ff5252">SCADUTO ${new Date(x * 1000).toLocaleDateString()}</span>`
-                      : `<br><span style="color:#90caf9">scade ${new Date(x * 1000).toLocaleDateString()}</span>`)
-          : "";
-        return `<div class="list-item"><div class="v"><b>${esc(k)}</b><br><span style="color:#ffd54a">+${v} monete</span>${sc}</div>
-          <button class="red" onclick="delGift('${esc(k)}')">X</button></div>`;
+          ? (x <= now ? `<span class="pill rd">SCADUTO ${new Date(x * 1000).toLocaleDateString("it-IT")}</span>`
+                      : `<span class="pill bl">scade ${new Date(x * 1000).toLocaleDateString("it-IT")}</span>`)
+          : `<span class="pill gr">sempre valido</span>`;
+        return `<div class="li" style="cursor:default"><div class="grow"><div class="l1">
+          <b style="font-family:Consolas,monospace;letter-spacing:1px">${esc(k)}</b><button class="cp" data-c="${esc(k)}">copia</button></div>
+          <div class="l1"><span class="pill gd">+${v} monete</span>${sc}</div></div>
+          <button class="btn red sm" onclick="delGift('${esc(k)}')">Elimina</button></div>`;
       }).join("")
-    : "<div class='sub'>nessun codice — creane uno (es. BETA500)</div>";
+    : empty("nessun codice — creane uno (es. BETA500)", "🎟️");
 }
 async function addGift() {
-  const c = document.getElementById("gfC").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-  const m = parseInt(document.getElementById("gfM").value);
-  const d = parseInt(document.getElementById("gfD").value) || 0;
+  const c = $("gfC").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  const m = parseInt($("gfM").value);
+  const d = parseInt($("gfD").value) || 0;
   if (c.length < 3) { toast("codice troppo corto (min 3 caratteri)", true); return; }
   if (!(m > 0 && m <= 999999)) { toast("monete non valide", true); return; }
   // durata>0 -> {"m":monete,"x":scadenza unix}; 0 -> numero puro (sempre valido)
@@ -417,7 +743,7 @@ async function addGift() {
   try {
     await db("/system/gift/" + c, "PUT", val);
     toast("codice " + c + " attivo: +" + m + " monete" + (d > 0 ? " (scade tra " + d + "gg)" : ""));
-    document.getElementById("gfC").value = ""; document.getElementById("gfM").value = ""; document.getElementById("gfD").value = "";
+    $("gfC").value = ""; $("gfM").value = ""; $("gfD").value = "";
     refresh();
   } catch (e) { toast(e.message, true); }
 }
@@ -432,13 +758,15 @@ async function delGift(k) {
 // scaduto o assente = reset settimanale automatico (lunedi' 00:00 UTC)
 function renderSt(j) {
   const sr = j && j.stagRk || 0, now = Math.floor(Date.now() / 1000);
-  document.getElementById("stStatus").innerHTML = sr > now
-    ? `<b style="color:#69f0ae">ATTIVA</b> — finisce il ${new Date(sr * 1000).toLocaleString()} (tra ${((sr - now) / 86400).toFixed(1)} giorni)`
-    : sr > 0 ? `<span style="color:#ffab91">scaduta</span> il ${new Date(sr * 1000).toLocaleString()} — gia' tornata settimanale, puoi rimuoverla`
-    : "non impostata — reset settimanale ogni lunedi' 00:00 UTC";
+  const html = sr > now
+    ? `<b style="color:#4ade80">ATTIVA</b> — finisce il ${new Date(sr * 1000).toLocaleString("it-IT")} (tra ${((sr - now) / 86400).toFixed(1)} giorni)`
+    : sr > 0 ? `<b style="color:#ffab5e">scaduta</b> il ${new Date(sr * 1000).toLocaleString("it-IT")} — già tornata settimanale, puoi rimuoverla`
+    : "non impostata — reset settimanale ogni lunedì 00:00 UTC";
+  $("stStatus").innerHTML = html; $("dbSt").innerHTML = html;
+  ["stD", "dbStD"].forEach(k => $(k).className = "dot" + (sr > now ? " on" : sr > 0 ? " warn" : ""));
 }
 async function setStag() {
-  const d = parseInt(document.getElementById("stD").value);
+  const d = parseInt($("stD2").value);
   if (!(d > 0 && d <= 365)) { toast("giorni non validi (1-365)", true); return; }
   try {
     await db("/system/stagRk", "PUT", Math.floor(Date.now() / 1000) + d * 86400);
@@ -456,12 +784,14 @@ async function delStag() {
 // le build piu' vecchie col pannello AGGIORNAMENTO -> Play Store.
 function renderMv(j) {
   const v = j && j.minVer || "";
-  document.getElementById("mvStatus").innerHTML = v
-    ? `blocco attivo: versione minima <b style="color:#69f0ae">${v}</b> — le build piu' vecchie vengono fermate`
+  const html = v
+    ? `blocco attivo: versione minima <b style="color:#4ade80">${esc(v)}</b> — le build più vecchie vengono fermate`
     : `non impostata — nessun blocco, tutti entrano`;
+  $("mvStatus").innerHTML = html; $("dbMv").innerHTML = html;
+  ["mvD", "dbMvD"].forEach(k => $(k).className = "dot" + (v ? " on" : " warn"));
 }
 async function setMinVer() {
-  const v = document.getElementById("mvV").value.trim();
+  const v = $("mvV").value.trim();
   if (!/^\d+\.\d+\.\d+$/.test(v)) { toast("formato non valido — usa tipo 0.1.1", true); return; }
   if (!confirm("Bloccare tutte le build piu' vecchie di " + v + "? Assicurati che " + v + " sia GIA' live sullo store.")) return;
   try { await db("/system/minVer", "PUT", v); toast("force update attivo: min " + v); refresh(); }
@@ -476,27 +806,29 @@ async function delMinVer() {
 // ---------------- BAN ----------------
 function renderBn(j) {
   const ks = j ? Object.keys(j) : [];
-  document.getElementById("nBan").textContent = ks.length;
+  setN("bn", ks.length);
   const now = Math.floor(Date.now() / 1000);
-  document.getElementById("bnList").innerHTML = ks.length
+  $("bnList").innerHTML = ks.length
     ? ks.map(k => {
         const v = j[k] || {}, mot = v.m || "", un = +v.until || 0;
         const scaduto = un > 0 && now > un;
         const quando = un > 0
           ? (scaduto ? "SCADUTO il " : "sospeso fino al ") + new Date(un * 1000).toLocaleDateString("it-IT")
           : "PERMANENTE";
-        return `<div class="list-item"><div class="v">${esc(k)}<br>
-          <span style="color:#ff9a9a">${esc(mot)}</span><br>
-          <span style="color:${scaduto ? "#7d8bc9" : "#ffb64d"}">${quando}</span></div>
-          <button class="green" onclick="unBan('${k}')">SBANNA</button></div>`;
+        const n = players.find(p => p.uid === k);
+        return `<div class="li" style="cursor:default"><div class="av">⛔</div><div class="grow">
+          <div class="l1"><b>${esc(n ? n.n : k.slice(0, 12) + "…")}</b><span class="pill ${scaduto ? "mu" : un > 0 ? "or" : "rd"}">${quando}</span></div>
+          <div class="l2">${esc(mot || "nessun motivo")}</div>
+          <div class="xs mu2">${esc(k)} <button class="cp" data-c="${esc(k)}">copia</button></div></div>
+          <button class="btn green sm" onclick="unBan('${esc(k)}')">Sbanna</button></div>`;
       }).join("")
-    : "<div class='sub'>nessun ban</div>";
+    : empty("nessun ban", "🕊️", true);
 }
 async function doBan() {
-  const u = document.getElementById("bnUid").value.trim();
+  const u = $("bnUid").value.trim();
   if (!u) { toast("serve l'uid", true); return; }
-  const m = document.getElementById("bnMot").value.trim();
-  const gg = Math.max(0, parseInt(document.getElementById("bnGg").value) || 0);
+  const m = $("bnMot").value.trim();
+  const gg = Math.max(0, parseInt($("bnGg").value) || 0);
   const body = { m };
   if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
   if (!confirm(gg > 0 ? `Sospendere ${u} per ${gg} giorni?` : "BAN PERMANENTE per " + u + "?")) return;
@@ -504,6 +836,7 @@ async function doBan() {
   catch (e) { toast(e.message, true); }
 }
 async function unBan(u) {
+  if (!confirm("Sbannare " + u + "?")) return;
   try { await db("/bans/" + u, "DELETE"); toast("sbannato"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
@@ -517,7 +850,7 @@ async function nome(uid, elId) {
     try { nomi[uid] = await db("/leaderboard/" + uid + "/n", "GET") || null; } catch (e) {}
     if (!nomi[uid]) try { nomi[uid] = await db("/users/" + uid + "/name", "GET") || null; } catch (e) {}
   }
-  const el = document.getElementById(elId);
+  const el = $(elId);
   if (el && nomi[uid]) el.textContent = nomi[uid] + " · " + uid.slice(0, 8) + "…";
 }
 function renderRp(j) {
@@ -525,17 +858,17 @@ function renderRp(j) {
   if (j) for (const u in j) for (const rep in j[u]) {
     n++;
     const r = j[u][rep], tag = (u + "_" + rep).replace(/[^a-zA-Z0-9_]/g, "");
-    html += `<div class="list-item"><div class="v">
-      <b style="color:#ff5b5b">${esc(r.m || "")}</b><br>
-      <span style="color:#7d8bc9">segnalato: <span id="rs_${tag}">${esc(u)}</span><br>
-      da: <span id="rd_${tag}">${esc(rep)}</span>${r.mid ? " · match " + esc(r.mid) : ""}<br>
-      ${r.ts ? new Date(r.ts).toLocaleString("it-IT") : ""}</span></div>
-      <div><button class="red" onclick="banRp('${u}','${rep}')">BAN</button>
-      <button class="green" onclick="delRp('${u}','${rep}')">✓</button></div></div>`;
+    html += `<div class="li" style="cursor:default"><div class="av">🚩</div><div class="grow">
+      <div class="l1"><b style="color:#ff7a7a">${esc(r.m || "")}</b></div>
+      <div class="sm">segnalato: <b id="rs_${tag}">${esc(u)}</b></div>
+      <div class="xs mu">da: <span id="rd_${tag}">${esc(rep)}</span>${r.mid ? " · match " + esc(r.mid) : ""}${r.ts ? " · " + fmt(r.ts) : ""}</div></div>
+      <button class="btn red sm" onclick="banRp('${esc(u)}','${esc(rep)}')">Ban</button>
+      <button class="btn g sm" onclick="delRp('${esc(u)}','${esc(rep)}')">✓</button></div>`;
     nome(u, "rs_" + tag); nome(rep, "rd_" + tag);
   }
-  document.getElementById("nRep").textContent = n;
-  document.getElementById("rpList").innerHTML = html || "<div class='sub'>nessun report</div>";
+  setN("rp", n); hot("rp", n);
+  $("k-rp").classList.toggle("hot", n > 0);
+  $("rpList").innerHTML = html || empty("nessun report", "✅", true);
 }
 async function banRp(u, rep) {
   const g = prompt("Giorni sospensione (0 = ban permanente):", "0");
@@ -552,17 +885,16 @@ async function banRp(u, rep) {
   } catch (e) { toast(e.message, true); }
 }
 async function delRp(u, r) {
-  try { await db(`/reports/${u}/${r}`, "DELETE"); toast("eliminato"); refresh(); }
+  try { await db(`/reports/${u}/${r}`, "DELETE"); toast("archiviato"); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 
 // ---------------- PLAYER ----------------
 // users/{uid}: name, liv, exp, monete + char_{nome}="owned:lv:f:fo:r"
 // personaggio top = quello con lv*100 + stat piu' alto (i non posseduti non contano)
-let players = [], plLoaded = false;
+let players = [], plLoaded = false, plTs = 0;
 async function loadPl() {
-  const el = document.getElementById("plList");
-  el.innerHTML = "<div class='sub'>caricamento…</div>";
+  if (!plLoaded) $("plList").innerHTML = empty("caricamento giocatori…", "⏳");
   // fetch diretto (non db()): un 403 su /users NON deve sloggare — c'e' il fallback
   let j = null;
   try {
@@ -594,54 +926,63 @@ async function loadPl() {
       const sc = lv * 100 + f + fo + r;
       if (sc > bs) { bs = sc; best = k.slice(5) + " LV" + lv + " · F" + f + " Fo" + fo + " R" + r; }
     }
+    const crash = p.crash || null;
+    const nCr = crash ? Object.keys(crash).filter(k => k !== "n" && crash[k] && typeof crash[k] === "object").length : 0;
     players.push({ uid: u, n: p.name || "(guest)", liv: +p.liv || 1,
                    exp: +p.exp || 0, monete: +p.monete || 0, best,
-                   migliore: +p.migliore || 0, charLv, crash: p.crash || null });
+                   migliore: +p.migliore || 0, charLv, crash, nCr, crTot: crash && +crash.n || 0 });
   }
-  document.getElementById("nPl").textContent = players.length;
-  plLoaded = true;
-  renderPlList();
+  setN("pl", players.length);
+  plLoaded = true; plTs = Date.now();
+  buildCr();
+  renderPlList(); renderCrList(); renderDb();
 }
 function renderPlList() {
-  const k = document.getElementById("plSort").value;
-  const l = [...players].sort((a, b) => b[k] - a[k] || a.n.localeCompare(b.n));
-  document.getElementById("plList").innerHTML = l.length
-    ? l.map((p, i) => `<div class="list-item tk" onclick="apriPl(${players.indexOf(p)})"><div class="v">
-        <b>${esc(p.n)}</b> <span style="color:#7d8bc9;font-size:11px">${esc(p.uid.slice(0, 10))}…</span><br>
-        <span style="color:#ffd54a">💰 ${p.monete.toLocaleString("it-IT")}</span>
-        <span style="color:#8effa0"> · LV ${p.liv}</span>
-        <span style="color:#9fb3ff"> · EXP ${p.exp.toLocaleString("it-IT")}</span>
-        ${p.best ? `<br><span style="color:#ffb64d">🥊 ${esc(p.best)}</span>` : ""}</div></div>`).join("")
-    : "<div class='sub'>nessun giocatore</div>";
+  const k = $("plSort").value, q = $("plQ").value.trim().toLowerCase();
+  const l = players.filter(p => !q || (p.n + " " + p.uid).toLowerCase().includes(q))
+                   .sort((a, b) => b[k] - a[k] || a.n.localeCompare(b.n));
+  $("plList").innerHTML = l.length
+    ? l.map(p => `<div class="li" onclick="apriPl(${players.indexOf(p)})">
+        <div class="av">${ini(p.n)}</div>
+        <div class="grow"><div class="l1"><b>${esc(p.n)}</b><span class="xs mu2">${esc(p.uid.slice(0, 10))}…</span>
+          ${p.nCr ? `<span class="pill rd">💥 ${p.nCr}</span>` : ""}</div>
+        <div class="stat-line"><span>🪙 <b>${p.monete.toLocaleString("it-IT")}</b></span><span>LV <b>${p.liv}</b></span>
+          <span>EXP <b>${p.exp.toLocaleString("it-IT")}</b></span>${p.migliore ? `<span>🥊 <b>${p.migliore}</b></span>` : ""}
+          ${p.best ? `<span class="mu">${esc(p.best)}</span>` : ""}</div></div></div>`).join("")
+    : empty(q ? "nessun giocatore trovato" : "nessun giocatore", "👥");
 }
 // click su un player: dettaglio + SOSPENDI (giorni) / BAN permanente
 function apriPl(i) {
   const p = players[i];
-  const d = document.getElementById("plDet");
-  d.style.display = "block";
-  d.innerHTML = `<div class="meta"><b>${esc(p.n)}</b><br>${esc(p.uid)}<br>
-      💰 ${p.monete.toLocaleString("it-IT")} · LV ${p.liv} · EXP ${p.exp.toLocaleString("it-IT")}${p.best ? " · 🥊 " + esc(p.best) : ""}</div>
-    <input id="plMot" placeholder="motivo (lo vede il giocatore)">
-    <div class="row">
-      <div><div class="lbl">Giorni sospensione</div><input id="plGg" type="number" value="7" min="1"></div>
+  apriDw(`👤 ${esc(p.n)}`, `
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="kpi gd" style="cursor:default"><b>${p.monete.toLocaleString("it-IT")}</b><span>monete</span></div>
+      <div class="kpi" style="cursor:default"><b>${p.liv}</b><span>livello</span></div>
+      <div class="kpi" style="cursor:default"><b>${p.migliore || "–"}</b><span>miglior colpo</span></div>
     </div>
-    <div class="row">
-      <button class="ghost" onclick="banPl(${i}, true)">SOSPENDI</button>
+    <div class="meta-grid">
+      <span>UID</span><span>${esc(p.uid)} <button class="cp" data-c="${esc(p.uid)}">copia</button></span>
+      <span>EXP</span><span>${p.exp.toLocaleString("it-IT")}</span>
+      <span>Char top</span><span>${esc(p.best || "—")}</span>
+      <span>Crash</span><span>${p.nCr ? `${p.nCr} salvati (${p.crTot} totali visti) <button class="cp" onclick="vaiCrashPl(${i})">vedi crash →</button>` : "nessuno"}</span>
     </div>
-    <div class="row">
-      <button class="red" onclick="banPl(${i}, false)">BAN PERMANENTE</button>
-      <button class="ghost" onclick="document.getElementById('plDet').style.display='none'">✕</button>
-    </div>`;
-  d.scrollIntoView({ behavior: "smooth" });
+    <label class="f">Motivo sanzione (lo vede il giocatore)</label>
+    <input id="plMot" placeholder="es. cheating">
+    <label class="f" style="margin-top:10px">Giorni sospensione</label>
+    <input id="plGg" type="number" value="7" min="1">
+    <div class="row" style="margin-top:12px">
+      <button class="btn g grow" onclick="banPl(${i}, true)">Sospendi</button>
+      <button class="btn red grow" onclick="banPl(${i}, false)">Ban permanente</button>
+    </div>`);
 }
 async function banPl(i, soloGg) {
   const p = players[i];
-  const m = document.getElementById("plMot").value.trim();
-  const gg = soloGg ? Math.max(1, parseInt(document.getElementById("plGg").value) || 7) : 0;
+  const m = $("plMot").value.trim();
+  const gg = soloGg ? Math.max(1, parseInt($("plGg").value) || 7) : 0;
   if (!confirm(gg > 0 ? `Sospendere ${p.n} per ${gg} giorni?` : "BAN PERMANENTE per " + p.n + "?")) return;
   const body = { m: m || "cheating" };
   if (gg > 0) body.until = Math.floor(Date.now() / 1000) + gg * 86400;
-  try { await db("/bans/" + p.uid, "PUT", body); toast(gg > 0 ? "sospeso " + gg + "g" : "bannato"); refresh(); }
+  try { await db("/bans/" + p.uid, "PUT", body); toast(gg > 0 ? "sospeso " + gg + "g" : "bannato"); chiudiDw(); refresh(); }
   catch (e) { toast(e.message, true); }
 }
 
@@ -650,16 +991,16 @@ async function banPl(i, soloGg) {
 // NB: rileva chi PUSHa valori impossibili su users/{uid} — chi cheat-a
 // "basso" (sblocca solo flag locali senza gonfiare le stat) resta invisibile.
 async function scanSp() {
-  const el = document.getElementById("spList");
-  el.innerHTML = "<div class='sub'>scansione…</div>";
+  const el = $("spList");
+  el.innerHTML = empty("scansione…", "⏳");
   try { await loadPl(); } catch (e) {}
-  const tM = +document.getElementById("spM").value || 30000;
-  const tL = +document.getElementById("spL").value || 30;
-  const tB = +document.getElementById("spB").value || 2100;
+  const tM = +$("spM").value || 30000;
+  const tL = +$("spL").value || 30;
+  const tB = +$("spB").value || 2100;
   const sosp = [];
   for (const p of players) {
     const why = [];
-    if (p.monete > tM) why.push("💰 " + p.monete.toLocaleString("it-IT"));
+    if (p.monete > tM) why.push("🪙 " + p.monete.toLocaleString("it-IT"));
     if (p.liv > tL) why.push("LV " + p.liv);
     if (p.migliore > tB) why.push("🥊 " + p.migliore);
     if (p.charLv > 20) why.push("char LV" + p.charLv);
@@ -667,12 +1008,12 @@ async function scanSp() {
   }
   sosp.sort((a, b) => b.why.length - a.why.length);
   el.innerHTML = sosp.length
-    ? `<div class='sub' style='margin-bottom:6px'>${sosp.length} sospetti su ${players.length} giocatori</div>` +
-      sosp.map(s => `<div class="list-item"><div class="v">
-        <b style="color:#ff5b5b">${esc(s.p.n)}</b> <span style="color:#7d8bc9;font-size:11px">${esc(s.p.uid)}</span><br>
-        <span style="color:#ffb64d">${s.why.join(" · ")}</span></div>
-        <button class="red" onclick="banSp('${s.p.uid}')">BAN</button></div>`).join("")
-    : `<div class='sub' style='color:#69f0ae'>✓ nessun valore impossibile su ${players.length} giocatori</div>`;
+    ? `<div class="sm mu" style="margin-bottom:8px">${sosp.length} sospetti su ${players.length} giocatori</div>` +
+      sosp.map(s => `<div class="li" style="cursor:default"><div class="av">🕵️</div><div class="grow">
+        <div class="l1"><b style="color:#ff7a7a">${esc(s.p.n)}</b><span class="xs mu2">${esc(s.p.uid)}</span></div>
+        <div class="l1">${s.why.map(w => `<span class="pill or">${esc(w)}</span>`).join("")}</div></div>
+        <button class="btn red sm" onclick="banSp('${esc(s.p.uid)}')">Ban</button></div>`).join("")
+    : empty(`nessun valore impossibile su ${players.length} giocatori`, "✅", true);
 }
 async function banSp(u) {
   const g = prompt("Giorni sospensione (0 = ban permanente):", "0");
@@ -688,36 +1029,137 @@ async function banSp(u) {
 
 // ---------------- CRASH ----------------
 // users/{uid}/crash = { n: totale_visti, "0..5": {t,y,v,d,o,m,s} } — CrashLog.cs
-async function apriCrash() {
-  document.getElementById("crList").innerHTML = "<div class='sub'>caricamento…</div>";
-  if (!plLoaded) { try { await loadPl(); } catch (e) {} }
-  renderCr();
+// raggruppati per firma (tipo + messaggio normalizzato + prima riga di stack);
+// "risolto" = localStorage pkaCrOk {firma: ts}: se ricapita dopo -> REGRESSIONE
+const TIPO = { x: ["EXCEPTION", "rd"], e: ["ERROR", "or"], a: ["ASSERT", "pu"] };
+let crAll = [], crGroups = [], crOpen = new Set();
+const crOk = JSON.parse(localStorage.pkaCrOk || "{}");
+function hsh(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+function primaRiga(s) { return (String(s || "").split("\n").find(l => l.trim()) || "").replace(/\s*\(at .*?\)\s*/g, "").replace(/\[0x[0-9a-f]+\]/gi, "").trim().slice(0, 140); }
+function firma(x) {
+  const m = String(x.m || "").split("\n")[0].replace(/0x[0-9a-f]+/gi, "#").replace(/\d+/g, "#").trim();
+  return (x.y || "e") + "|" + m + "|" + primaRiga(x.s);
 }
-function renderCr() {
-  const list = [];
+const conta = a => Object.entries(a.reduce((o, k) => (o[k] = (o[k] || 0) + 1, o), {})).sort((a, b) => b[1] - a[1]);
+function buildCr() {
+  crAll = [];
   for (const p of players) {
     const c = p.crash; if (!c) continue;
     for (const k in c) {
       if (k === "n" || typeof c[k] !== "object" || c[k] === null) continue;
-      list.push({ p, ...c[k] });
+      crAll.push({ p, ...c[k], y: TIPO[c[k].y] ? c[k].y : "e" });
     }
   }
-  list.sort((a, b) => (b.t || 0) - (a.t || 0));
-  const tipo = y => y === "x" ? "EXCEPTION" : y === "a" ? "ASSERT" : "ERROR";
-  document.getElementById("crList").innerHTML = list.length
-    ? `<div class='sub' style='margin-bottom:6px'>${list.length} crash recenti</div>` +
-      list.map(x => `<div class="list-item"><div class="v">
-        <b style="color:${x.y === "x" ? "#ff5b5b" : "#ffb64d"}">${tipo(x.y)}</b>
-        <span style="color:#aab2d8"> ${esc(x.m || "?")}</span><br>
-        <span style="color:#7d8bc9;font-size:11px"><b>${esc(x.p.n)}</b> · v${esc(x.v || "?")} · ${esc(x.d || "?")} · ${esc(x.o || "?")} · ${x.t ? new Date(x.t).toLocaleString("it-IT") : "?"}</span>
-        ${x.s ? `<details style="margin-top:4px"><summary style="color:#9fb3ff;font-size:11px;cursor:pointer">stack</summary><pre style="font-size:10px;color:#aab2d8;white-space:pre-wrap;word-break:break-all;margin-top:4px">${esc(x.s)}</pre></details>` : ""}
-        </div></div>`).join("")
-    : "<div class='sub' style='color:#69f0ae'>✓ nessun crash riportato</div>";
+  const g = {};
+  for (const x of crAll) {
+    const id = hsh(firma(x));
+    (g[id] = g[id] || { id, y: x.y, m: x.m || "?", s: "", items: [] }).items.push(x);
+  }
+  crGroups = Object.values(g).map(G => {
+    G.items.sort((a, b) => (b.t || 0) - (a.t || 0));
+    G.last = G.items[0].t || 0; G.first = G.items[G.items.length - 1].t || 0;
+    G.pl = [...new Set(G.items.map(i => i.p.n))];
+    G.vers = conta(G.items.map(i => i.v || "?"));
+    G.devs = conta(G.items.map(i => i.d || "?"));
+    const ws = G.items.find(i => i.s); if (ws) G.s = ws.s;
+    const ok = crOk[G.id];
+    G.stato = !ok ? "open" : G.last > ok ? "regr" : "ok";
+    return G;
+  }).sort((a, b) => (a.stato === "ok") - (b.stato === "ok") || (b.stato === "regr") - (a.stato === "regr") || b.last - a.last);
+  const vs = [...new Set(crAll.map(x => x.v || "?"))].sort().reverse(), sel = $("crV").value;
+  $("crV").innerHTML = `<option value="all">tutte le versioni</option>` + vs.map(v => `<option value="${esc(v)}">v${esc(v)}</option>`).join("");
+  if (vs.includes(sel)) $("crV").value = sel;
+}
+function crVisibili() {
+  const q = $("crQ").value.trim().toLowerCase(), y = $("crY").value, v = $("crV").value,
+        per = +$("crP").value, showOk = $("crOkV").checked, now = Date.now();
+  return crGroups.filter(G =>
+    (y === "all" || G.y === y) && (showOk || G.stato !== "ok") &&
+    G.items.some(i => (v === "all" || (i.v || "?") === v) && (!per || now - (i.t || 0) < per)) &&
+    (!q || [G.m, G.s, G.pl.join(" "), G.devs.map(d => d[0]).join(" ")].join(" ").toLowerCase().includes(q)));
+}
+function renderCrList() {
+  if (!plLoaded) return;
+  const now = Date.now(), aperti = crGroups.filter(g => g.stato !== "ok");
+  $("crStats").innerHTML = `
+    <div><b style="color:${aperti.length ? "#ff6b6b" : "#4ade80"}">${aperti.length}</b><span>crash aperti</span></div>
+    <div><b>${crGroups.filter(g => g.stato === "regr").length}</b><span>regressioni</span></div>
+    <div><b>${crAll.length}</b><span>eventi salvati</span></div>
+    <div><b>${crAll.filter(x => now - (x.t || 0) < 864e5).length}</b><span>ultime 24h</span></div>
+    <div><b>${new Set(crAll.map(x => x.p.uid)).size}</b><span>giocatori colpiti</span></div>`;
+  const l = crVisibili();
+  $("crList").innerHTML = l.length ? l.map(G => {
+    const t = TIPO[G.y];
+    return `<div class="cg y-${G.y} ${G.stato}${crOpen.has(G.id) ? " open" : ""}" id="cg-${G.id}">
+      <div class="cg-h" onclick="tgCg('${G.id}')">
+        <span class="arw">▶</span>
+        <div class="grow"><div class="l1" style="margin-bottom:5px"><span class="pill ${t[1]}">${t[0]}</span>
+          ${G.stato === "regr" ? '<span class="pill rd">⚠ REGRESSIONE</span>' : G.stato === "ok" ? '<span class="pill gr">✓ RISOLTO</span>' : ""}</div>
+          <div class="cg-m">${esc(G.m)}</div></div>
+        <div class="cg-n"><b>${G.items.length}</b><span>eventi</span></div>
+      </div>
+      <div class="cg-meta"><span>👤 ${G.pl.length} ${G.pl.length === 1 ? "giocatore" : "giocatori"}</span><span>🕒 ${ago(G.last)}</span>
+        ${G.vers.map(([k, n]) => `<span class="chip">v${esc(k)}${n > 1 ? " ×" + n : ""}</span>`).join("")}
+        ${G.devs.slice(0, 3).map(([k, n]) => `<span class="chip mu">📱 ${esc(k)}${n > 1 ? " ×" + n : ""}</span>`).join("")}</div>
+      <div class="cg-b">
+        <div class="row">
+          <button class="btn sm" onclick="cpCg('${G.id}')">📋 Copia report</button>
+          <button class="btn g sm" onclick="cpSt('${G.id}')">Copia solo stack</button>
+          <button class="btn sm ${G.stato === "ok" ? "g" : "green"}" onclick="okCg('${G.id}')">${G.stato === "ok" ? "↺ Riapri" : "✓ Segna risolto"}</button>
+          <span class="xs mu right">prima: ${fmt(G.first)} · ultima: ${fmt(G.last)}</span>
+        </div>
+        ${G.s ? `<pre class="stk">${esc(G.s)}</pre>` : `<div class="help">nessuno stack trace salvato per questo errore</div>`}
+        <div class="tw"><table class="occ"><tr><th>Giocatore</th><th>Versione</th><th>Device</th><th>OS</th><th>Quando</th><th></th></tr>
+        ${G.items.map((x, j) => `<tr><td><b>${esc(x.p.n)}</b><br><span class="xs mu2">${esc(x.p.uid.slice(0, 12))}…</span></td>
+          <td>v${esc(x.v || "?")}</td><td>${esc(x.d || "?")}</td><td class="xs mu">${esc(x.o || "?")}</td>
+          <td>${fmt(x.t)}<br><span class="xs mu2">${ago(x.t)}</span></td>
+          <td><button class="cp" onclick="cpOcc('${G.id}',${j})">copia</button></td></tr>`).join("")}
+        </table></div>
+      </div></div>`;
+  }).join("") : empty(crGroups.length ? "nessun crash con questi filtri" : "nessun crash riportato — il gioco è stabile", "🛡️", true);
+}
+const gById = id => crGroups.find(g => g.id === id);
+function tgCg(id) { crOpen.has(id) ? crOpen.delete(id) : crOpen.add(id); $("cg-" + id).classList.toggle("open"); }
+function vaiCrash(id) { go("cr"); crOpen.add(id); renderCrList(); setTimeout(() => { const e = $("cg-" + id); if (e) e.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60); }
+function vaiCrashPl(i) { chiudiDw(); go("cr"); $("crQ").value = players[i].n; $("crOkV").checked = true; renderCrList(); }
+function okCg(id) {
+  const G = gById(id); if (!G) return;
+  if (G.stato === "ok") delete crOk[id]; else crOk[id] = Date.now();
+  localStorage.pkaCrOk = JSON.stringify(crOk);
+  buildCr(); renderCrList(); renderDb();
+  toast(G.stato === "ok" ? "riaperto" : "segnato risolto — se ritorna lo vedrai come REGRESSIONE");
+}
+function repCg(G) {
+  return [
+    `### [${TIPO[G.y][0]}] ${String(G.m).split("\n")[0]}`,
+    `Stato: ${G.stato === "regr" ? "REGRESSIONE (era segnato risolto)" : G.stato === "ok" ? "risolto" : "aperto"}`,
+    `Occorrenze: ${G.items.length} · Giocatori: ${G.pl.length} (${G.pl.join(", ")})`,
+    `Versioni: ${G.vers.map(([k, n]) => k + " ×" + n).join(", ")}`,
+    `Device: ${G.devs.map(([k, n]) => k + " ×" + n).join(", ")}`,
+    `OS: ${[...new Set(G.items.map(i => i.o || "?"))].join(" | ")}`,
+    `Prima: ${fmt(G.first)} · Ultima: ${fmt(G.last)}`,
+    `Messaggio completo:`, String(G.m),
+    `Stack trace:`, "```", G.s || "(nessuno stack)", "```"
+  ].join("\n");
+}
+function cpCg(id) { const G = gById(id); if (G) copia(repCg(G), "report crash copiato ✓"); }
+function cpSt(id) { const G = gById(id); if (G) copia(G.s || G.m, "stack copiato ✓"); }
+function cpOcc(id, j) {
+  const G = gById(id), x = G && G.items[j]; if (!x) return;
+  copia([`[${TIPO[G.y][0]}] ${x.m || "?"}`, `Giocatore: ${x.p.n} (${x.p.uid})`, `Versione: ${x.v || "?"} · Device: ${x.d || "?"} · OS: ${x.o || "?"}`,
+         `Quando: ${fmt(x.t)}`, "Stack:", x.s || "(nessuno)"].join("\n"), "evento copiato ✓");
+}
+function cpAll() {
+  const l = crVisibili();
+  if (!l.length) { toast("nessun crash da copiare", true); return; }
+  copia(`# Crash report PunchKing Arcade — ${new Date().toLocaleString("it-IT")}\n` +
+        `${l.length} crash distinti · ${l.reduce((s, g) => s + g.items.length, 0)} eventi\n\n` +
+        l.map(repCg).join("\n\n---\n\n"), l.length + " crash copiati ✓");
 }
 
 // auto-login se sessione viva (anche solo refresh token) + i ticket arrivano da soli ogni 30s
 if (tok || sessionStorage.pkaRef) entra();
-setInterval(() => { if (tok && document.getElementById("panel").style.display !== "none") refresh(); }, 30000);
+setInterval(() => { if (tok && $("panel").style.display !== "none") refresh(); }, 30000);
 </script>
 </body>
 </html>

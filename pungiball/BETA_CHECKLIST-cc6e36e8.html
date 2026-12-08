@@ -3,168 +3,499 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PunchBall Arcade — Command Center</title>
+<title>PunchKing Arcade — Command Center</title>
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  :root { --gold:#ffd23e; --blue:#4dc3ff; --green:#2bd46f; --red:#ff8080; --purple:#d9a8ff; }
-  body { background: radial-gradient(ellipse at top, #141a35 0%, #0b0d16 60%); color: #e8ecf6;
-         font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  :root { --bg:#060913; --p1:#0c1222; --p2:#111a2e; --p3:#17223b; --ln:#1d2843; --ln2:#2a3757;
+          --tx:#e7ecf8; --mu:#8a96b6; --mu2:#5d6987; --gold:#ffc53d; --or:#ff8a1f; --gr:#22c55e;
+          --rd:#f04848; --bl:#3b9eff; --pu:#a78bfa; --r:14px;
+          --green:#22c55e; --red:#ff7a7a; --blue:#3b9eff; --purple:#c4b5fd; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-padding-top:90px; }
+  body { background:var(--bg); color:var(--tx); font:14px/1.55 -apple-system,"Segoe UI",Inter,Roboto,sans-serif;
+         -webkit-font-smoothing:antialiased; min-height:100vh; }
+  body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+         background:radial-gradient(900px 520px at 90% -10%,rgba(255,138,31,.10),transparent 60%),
+                    radial-gradient(700px 500px at -10% 110%,rgba(59,158,255,.07),transparent 60%); }
+  ::-webkit-scrollbar { width:8px; height:8px; } ::-webkit-scrollbar-thumb { background:#243150; border-radius:8px; }
+  button { font:inherit; }
+  a { color:var(--gold); }
+  .mu { color:var(--mu); } .sm { font-size:12.5px; } .xs { font-size:11px; } .grow { flex:1; min-width:0; }
 
-  header { text-align: center; padding: 18px 0 6px; }
-  header img.logo { height: 110px; filter: drop-shadow(0 0 18px rgba(255,190,40,.45)); }
-  h1 { font-size: 30px; letter-spacing: 3px; margin-top: 6px;
-       background: linear-gradient(90deg,#ffd23e,#ff7a2d,#ff4d6d); -webkit-background-clip: text; color: transparent; }
-  .sub { color: #7fa0c8; font-size: 14px; margin-bottom: 14px; }
-  .bar { background: #1a2036; border-radius: 12px; height: 22px; overflow: hidden; border: 1px solid #2a3560; }
-  .bar i { display: block; height: 100%; background: linear-gradient(90deg,#2bd46f,#1fa8ff); width: 0%; transition: width .5s; }
-  .bart { text-align: center; color: var(--green); font-weight: bold; margin: 8px 0 18px; font-size: 14px; }
+  /* ---------- layout ---------- */
+  .app { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+  .side { position:sticky; top:0; height:100vh; background:linear-gradient(180deg,#0a1020,#070b16);
+          border-right:1px solid var(--ln); display:flex; flex-direction:column; padding:18px 12px; }
+  .brand { display:flex; align-items:center; gap:10px; padding:2px 8px 16px; }
+  .brand img { width:38px; height:38px; object-fit:contain; filter:drop-shadow(0 0 10px rgba(255,190,40,.4)); }
+  .brand b { font-size:14px; letter-spacing:.3px; display:block; } .brand small { color:var(--mu); font-size:11px; }
+  .nav { display:flex; flex-direction:column; gap:2px; flex:1; overflow:auto; }
+  .nav .sec { font-size:10px; color:var(--mu2); letter-spacing:1.3px; text-transform:uppercase; padding:14px 10px 5px; font-weight:600; }
+  .nav button, .nav a { all:unset; cursor:pointer; display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px;
+                color:#aeb9d6; font-size:13.5px; font-weight:500; transition:.12s; }
+  .nav button:hover, .nav a:hover { background:var(--p2); color:#fff; }
+  .nav button.on { background:linear-gradient(90deg,rgba(255,197,61,.15),rgba(255,197,61,.02)); color:var(--gold); box-shadow:inset 2px 0 0 var(--gold); }
+  .nav .ic { width:20px; text-align:center; font-size:15px; }
+  .nav .cnt { margin-left:auto; font-size:11px; background:var(--p3); color:var(--mu); padding:0 8px; border-radius:20px; line-height:19px; }
+  .nav .cnt.hot { background:rgba(240,72,72,.2); color:#ff8a8a; font-weight:700; }
+  .nav .cnt.zero { background:rgba(34,197,94,.14); color:#4ade80; }
+  .side-foot { border-top:1px solid var(--ln); padding:12px 10px 0; font-size:11px; color:var(--mu2); line-height:1.6; }
+  main { min-width:0; padding:0 32px 80px; max-width:1180px; }
+  .top { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:14px; padding:18px 0 14px;
+         background:linear-gradient(var(--bg) 80%,transparent); }
+  .top h2 { font-size:21px; font-weight:700; letter-spacing:.2px; white-space:nowrap; }
+  .search { position:relative; flex:1; max-width:420px; margin-left:auto; }
+  .search input { width:100%; background:var(--p1); border:1px solid var(--ln2); color:var(--tx); border-radius:10px;
+                  padding:9px 12px 9px 34px; font:inherit; font-size:13.5px; outline:none; transition:.15s; }
+  .search input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,197,61,.12); }
+  .search::before { content:"🔍"; position:absolute; left:11px; top:50%; transform:translateY(-50%); font-size:13px; opacity:.6; }
+  .search kbd { position:absolute; right:9px; top:50%; transform:translateY(-50%); font:11px Consolas,monospace; color:var(--mu2);
+                border:1px solid var(--ln2); border-radius:5px; padding:0 5px; }
+  .tgl { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--mu); cursor:pointer; white-space:nowrap; user-select:none; }
+  .tgl input { appearance:none; width:32px; height:18px; border-radius:20px; background:var(--p3); border:1px solid var(--ln2); position:relative; cursor:pointer; transition:.15s; }
+  .tgl input::after { content:""; position:absolute; top:2px; left:2px; width:12px; height:12px; border-radius:50%; background:var(--mu); transition:.15s; }
+  .tgl input:checked { background:rgba(34,197,94,.25); border-color:var(--gr); }
+  .tgl input:checked::after { left:16px; background:var(--gr); }
+  .page { display:none; animation:fade .2s; } .page.on { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px); } }
+  .srch-info { display:none; color:var(--mu); font-size:13px; margin:0 0 14px; }
+  body.searching .srch-info { display:block; }
+  body.searching .page { display:block; animation:none; }
+  body.searching .page::before { content:attr(data-title); display:block; font-size:11px; text-transform:uppercase; letter-spacing:1.3px;
+                                 color:var(--gold); font-weight:700; margin:18px 0 8px; }
+  body.searching .page.nohit, body.searching .card.nohit, body.searching .item.nohit, body.searching .hide-srch { display:none !important; }
+  body.hide-done .item.done { display:none; }
 
-  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;
-        position: sticky; top: 0; z-index: 50; padding: 10px 0; background: linear-gradient(#0b0d16 70%, transparent); }
-  nav button { background: #131a30; color: #9fb4dd; border: 1px solid #2a3560; border-radius: 10px;
-               padding: 10px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
-  nav button:hover { border-color: var(--gold); color: var(--gold); }
-  nav button.on { background: linear-gradient(135deg,#2a3560,#1a2244); color: var(--gold); border-color: var(--gold);
-                  box-shadow: 0 0 14px rgba(255,210,62,.25); }
+  /* ---------- base components (anche per le sezioni storiche) ---------- */
+  .card { background:var(--p1); border:1px solid var(--ln); border-radius:var(--r); padding:18px 22px; margin-bottom:16px; }
+  .card h3 { font-size:15.5px; margin-bottom:10px; color:var(--tx); font-weight:700; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .card h4 { font-size:12px; margin:16px 0 8px; color:var(--gold); text-transform:uppercase; letter-spacing:.9px; font-weight:700; }
+  .card p, .card li { color:#b9c4e0; font-size:14px; line-height:1.6; }
+  .card ul, .card ol { padding-left:20px; }
+  .card li { margin-bottom:5px; }
+  .card li b, .card p b { color:var(--tx); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  .grid > .card { margin-bottom:0; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:16px; margin-bottom:16px; }
+  .grid2 > .card { margin-bottom:0; }
+  .stat { text-align:center; padding:14px; }
+  .stat .n { font-size:26px; font-weight:800; color:var(--gold); }
+  .stat .l { font-size:12px; color:var(--mu); text-transform:uppercase; letter-spacing:1px; }
+  .chars { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .char { width:78px; text-align:center; }
+  .char img { width:100%; border-radius:12px; border:2px solid var(--ln2); transition:.2s; }
+  .char:hover img { border-color:var(--gold); transform:translateY(-3px); }
+  .char span { font-size:12.5px; font-weight:600; color:#aeb9d6; }
+  .badge { display:inline-block; font-size:10.5px; font-weight:700; padding:2px 9px; border-radius:6px; letter-spacing:.4px; vertical-align:middle; }
+  .b-ok { background:rgba(34,197,94,.14); color:#4ade80; } .b-wip { background:rgba(255,197,61,.16); color:var(--gold); }
+  .b-next { background:rgba(59,158,255,.15); color:#7cc0ff; } .b-idea { background:rgba(167,139,250,.16); color:#c4b5fd; }
 
-  .page { display: none; } .page.on { display: block; animation: fade .25s; }
-  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+  .item { display:flex; gap:12px; align-items:flex-start; padding:11px 8px; border-bottom:1px solid #172038; border-radius:8px; transition:background .12s; }
+  .item:last-child { border-bottom:0; }
+  .item:hover { background:rgba(255,255,255,.02); }
+  .item input[type=checkbox] { appearance:none; flex-shrink:0; width:20px; height:20px; margin-top:1px; border:2px solid var(--ln2); border-radius:6px;
+                               cursor:pointer; transition:.15s; background:#080d1b; position:relative; }
+  .item input[type=checkbox]:hover { border-color:var(--gold); }
+  .item input[type=checkbox]:checked { background:var(--gr); border-color:var(--gr); }
+  .item input[type=checkbox]:checked::after { content:""; position:absolute; left:5px; top:1px; width:5px; height:10px; border:solid #04140a; border-width:0 2.5px 2.5px 0; transform:rotate(45deg); }
+  .item > span { flex:1; min-width:0; }
+  .item b { color:#fff; font-size:14.5px; font-weight:650; }
+  .item small { color:#97a4c6; display:block; font-size:13px; line-height:1.6; margin-top:2px; word-break:break-word; }
+  .item small b { font-size:13px; color:#dfe6f6; }
+  .item.done > span > b, .item.done > span > small { color:#5d6987; }
+  .item.done > span > b { text-decoration:line-through; text-decoration-color:rgba(93,105,135,.6); }
+  .item.flash { animation:flash 1.6s; }
+  @keyframes flash { 0%,40% { background:rgba(255,197,61,.18); } }
+  .note { background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.3); border-radius:12px; padding:12px 16px; color:#d7ccff; font-size:13.5px; margin-bottom:16px; line-height:1.6; }
+  .note.ok { background:rgba(34,197,94,.07); border-color:rgba(34,197,94,.3); color:#a7efc0; }
+  .note.warn { background:rgba(255,138,31,.07); border-color:rgba(255,138,31,.35); color:#ffd0a3; }
+  .hint { color:var(--gold); font-weight:bold; }
+  code { background:#080d1b; border:1px solid #1b2643; padding:0 6px; border-radius:5px; color:#7dd3fc; font:12.5px Consolas,"SF Mono",monospace; cursor:copy; transition:.12s; }
+  code:hover { border-color:#3b9eff; background:#0b1530; }
+  .prio { font-size:10.5px; color:#ff7a7a; font-weight:700; background:rgba(240,72,72,.13); padding:1px 7px; border-radius:6px; margin-left:6px; letter-spacing:.3px; }
+  .prio.y { color:var(--gold); background:rgba(255,197,61,.14); } .prio.g { color:#4ade80; background:rgba(34,197,94,.14); }
+  .road { border-left:2px solid var(--ln2); padding-left:20px; margin-left:8px; }
+  .road .card { position:relative; }
+  .road .card::before { content:''; position:absolute; left:-28px; top:22px; width:12px; height:12px; background:var(--gold); border-radius:50%; box-shadow:0 0 0 4px rgba(255,197,61,.18); }
+  .steps { counter-reset:st; padding-left:0 !important; list-style:none; }
+  .steps li { position:relative; padding:11px 14px 11px 54px; margin-bottom:8px; background:var(--p2); border:1px solid var(--ln); border-radius:11px; }
+  .steps li::before { counter-increment:st; content:counter(st); position:absolute; left:13px; top:50%; transform:translateY(-50%);
+                      width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--or)); color:#1a1000;
+                      font-weight:800; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  table.f { width:100%; border-collapse:collapse; font-size:13px; margin:8px 0; }
+  table.f th { text-align:left; color:var(--mu2); padding:7px 9px; border-bottom:1px solid var(--ln2); font-size:10.5px; text-transform:uppercase; letter-spacing:.7px; }
+  table.f td { padding:8px 9px; border-bottom:1px solid #151e35; color:#b9c4e0; vertical-align:top; }
+  table.f td:first-child { white-space:nowrap; }
+  pre.j { background:#050811; border:1px solid var(--ln); border-radius:11px; padding:14px 16px; overflow-x:auto; color:#a8e6a1;
+          font:12.5px/1.55 Consolas,"SF Mono",monospace; position:relative; margin:10px 0; }
+  .copy { position:absolute; top:8px; right:8px; background:var(--p3); color:#cfe0ff; border:1px solid var(--ln2); border-radius:7px; padding:4px 10px; font-size:11px; cursor:pointer; font-weight:600; }
+  .copy:hover { border-color:var(--gold); color:var(--gold); }
+  .frow { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:10px 0; }
+  .frow label { display:block; font-size:11px; color:var(--mu); text-transform:uppercase; letter-spacing:.7px; margin-bottom:5px; font-weight:600; }
+  .frow input, .frow select, .frow textarea { width:100%; background:#080d1b; border:1px solid var(--ln2); color:var(--tx); border-radius:9px;
+          padding:9px 11px; font:inherit; font-size:14px; outline:none; }
+  .frow input:focus, .frow select:focus, .frow textarea:focus { border-color:var(--gold); }
+  .frow textarea { resize:vertical; min-height:60px; }
+  .chk { display:flex; gap:16px; flex-wrap:wrap; margin:10px 0; }
+  .chk label { display:flex; gap:7px; align-items:center; font-size:13px; color:#b9c4e0; cursor:pointer; }
+  .chk input { accent-color:var(--gold); width:16px; height:16px; }
+  .gen, .btn { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(180deg,#ffc53d,#ff9a1f); border:0; color:#231400; font-weight:800;
+         padding:10px 22px; border-radius:10px; font-size:14px; cursor:pointer; margin:6px 0; transition:.12s; text-decoration:none; }
+  .gen:hover, .btn:hover { filter:brightness(1.08); }
+  .btn.sm { padding:5px 12px; font-size:12px; margin:0; border-radius:8px; }
+  .btn.g { background:var(--p3); color:var(--tx); border:1px solid var(--ln2); }
+  .tpl { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+  .tpl button { background:var(--p2); border:1px solid var(--ln); color:var(--tx); border-radius:11px; padding:13px; font-size:13.5px; font-weight:650; cursor:pointer; text-align:left; transition:.15s; }
+  .tpl button:hover { border-color:var(--gold); transform:translateY(-2px); }
+  .tpl button small { display:block; color:var(--mu); font-weight:400; margin-top:3px; font-size:12px; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:13.5px; margin-bottom:6px; }
+  .kv b { color:#7cc0ff; white-space:nowrap; font-weight:600; }
+  .kv span { color:#b9c4e0; }
 
-  .card { background: #10152a; border: 1px solid #253055; border-radius: 14px; padding: 16px 20px; margin-bottom: 14px; }
-  .card h3 { font-size: 17px; margin-bottom: 8px; color: var(--gold); }
-  .card h4 { font-size: 14px; margin: 12px 0 6px; color: var(--blue); }
-  .card p, .card li { color: #b9c4e0; font-size: 14px; line-height: 1.55; }
-  .card ul, .card ol { padding-left: 20px; }
-  .card li { margin-bottom: 4px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 12px; }
+  /* ---------- dashboard ---------- */
+  .hero { display:flex; gap:24px; align-items:center; background:linear-gradient(135deg,#121a33 0%,#0c1222 55%,#1a1424 100%);
+          border:1px solid var(--ln2); border-radius:20px; padding:26px 28px; margin-bottom:16px; position:relative; overflow:hidden; }
+  .hero::after { content:""; position:absolute; right:-80px; top:-80px; width:300px; height:300px; border-radius:50%;
+                 background:radial-gradient(circle,rgba(255,138,31,.18),transparent 70%); pointer-events:none; }
+  .hero img { width:96px; height:96px; object-fit:contain; filter:drop-shadow(0 0 22px rgba(255,190,40,.45)); flex-shrink:0; }
+  .eyebrow { font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:1.6px; font-weight:700; }
+  .hero h1 { font-size:30px; letter-spacing:.5px; margin:2px 0 10px; font-weight:800;
+             background:linear-gradient(90deg,#fff,#ffd98a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; padding:4px 11px; border-radius:20px;
+          background:var(--p3); border:1px solid var(--ln2); color:#c6d0ea; }
+  .chip.gr { background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.35); color:#4ade80; }
+  .chip.gd { background:rgba(255,197,61,.12); border-color:rgba(255,197,61,.35); color:var(--gold); }
+  .ring { position:relative; width:112px; height:112px; flex-shrink:0; z-index:1; }
+  .ring svg { transform:rotate(-90deg); }
+  .ring .rv { position:absolute; inset:0; display:grid; place-items:center; text-align:center; }
+  .ring .rv b { font-size:24px; font-weight:800; display:block; line-height:1; } .ring .rv span { font-size:10.5px; color:var(--mu); text-transform:uppercase; letter-spacing:.8px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--p1); border:1px solid var(--ln); border-radius:var(--r); padding:15px 17px; }
+  .kpi b { display:block; font-size:26px; font-weight:800; letter-spacing:-.4px; line-height:1.2; }
+  .kpi span { color:var(--mu); font-size:12px; }
+  .kpi.gd b { color:var(--gold); } .kpi.gr b { color:#4ade80; } .kpi.rd b { color:#ff7a7a; }
+  .card-h { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .card-h h3 { margin:0; }
+  .card-h .right { margin-left:auto; }
+  .pbar { height:6px; background:var(--p3); border-radius:6px; overflow:hidden; margin:2px 0 14px; }
+  .pbar i { display:block; height:100%; background:linear-gradient(90deg,var(--gr),var(--bl)); border-radius:6px; transition:width .4s; }
+  .pipe .item { border:1px solid var(--ln); border-radius:11px; margin-bottom:8px; padding:12px 14px; background:var(--p2); }
+  .pipe .item:last-child { border-bottom:1px solid var(--ln); }
+  .pipe .item.now { border-color:rgba(255,197,61,.55); box-shadow:0 0 0 3px rgba(255,197,61,.08); background:linear-gradient(90deg,rgba(255,197,61,.07),var(--p2) 60%); }
+  .pipe .item.now > span > b::after { content:"ADESSO"; font-size:10px; font-weight:800; letter-spacing:.6px; color:#231400; background:var(--gold); border-radius:5px; padding:1px 6px; margin-left:8px; vertical-align:2px; }
+  .pipe .item .stp { font:700 11px Consolas,monospace; color:var(--mu2); margin-right:4px; }
+  .nx { display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border-radius:10px; cursor:pointer; transition:.12s; }
+  .nx:hover { background:var(--p2); }
+  .nx .dot { width:8px; height:8px; border-radius:50%; background:var(--or); margin-top:7px; flex-shrink:0; box-shadow:0 0 0 3px rgba(255,138,31,.15); }
+  .nx b { font-size:13.5px; font-weight:600; display:block; }
+  .nx span { font-size:11.5px; color:var(--mu); }
+  .rules { list-style:none; padding:0 !important; counter-reset:r; }
+  .rules li { position:relative; padding:9px 0 9px 36px; border-bottom:1px solid #172038; font-size:13.5px !important; margin:0 !important; }
+  .rules li:last-child { border:0; }
+  .rules li::before { counter-increment:r; content:counter(r); position:absolute; left:0; top:9px; width:24px; height:24px; border-radius:7px;
+                      background:rgba(240,72,72,.13); color:#ff8a8a; font-weight:800; font-size:12px; display:grid; place-items:center; }
+  .links { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .links a { display:flex; align-items:center; gap:8px; padding:10px 12px; border-radius:10px; background:var(--p2); border:1px solid var(--ln);
+             color:var(--tx); text-decoration:none; font-size:13px; font-weight:600; transition:.12s; }
+  .links a:hover { border-color:var(--gold); color:var(--gold); }
 
-  .stat { text-align: center; padding: 14px; }
-  .stat .n { font-size: 26px; font-weight: 800; color: var(--gold); }
-  .stat .l { font-size: 12px; color: #7fa0c8; text-transform: uppercase; letter-spacing: 1px; }
+  /* ---------- release ---------- */
+  .rel { background:var(--p1); border:1px solid var(--ln); border-radius:16px; margin-bottom:18px; overflow:hidden; }
+  .rel-h { display:flex; align-items:center; gap:14px; padding:18px 22px; border-bottom:1px solid var(--ln); flex-wrap:wrap;
+           background:linear-gradient(90deg,rgba(255,255,255,.02),transparent); }
+  .rel-h .ver { font-size:22px; font-weight:800; letter-spacing:-.3px; }
+  .rel-h .meta { color:var(--mu); font-size:12.5px; }
+  .rel-b { padding:18px 22px; }
+  .rel.cur { border-color:rgba(255,197,61,.45); box-shadow:0 0 0 4px rgba(255,197,61,.05); }
+  .st { font-size:11px; font-weight:800; padding:3px 10px; border-radius:7px; letter-spacing:.5px; }
+  .st.live { background:rgba(34,197,94,.15); color:#4ade80; } .st.wip { background:rgba(255,197,61,.16); color:var(--gold); } .st.old { background:var(--p3); color:var(--mu); }
+  .fx { list-style:none; padding:0 !important; display:grid; gap:6px; }
+  .fx li { display:flex; gap:10px; background:var(--p2); border:1px solid #182240; border-radius:10px; padding:9px 12px; margin:0 !important; font-size:13.5px !important; }
+  .fx li::before { content:"✦"; color:var(--gold); flex-shrink:0; }
+  .fx li b { color:var(--tx); }
+  .cpbox { border:1px solid var(--ln2); border-radius:12px; overflow:hidden; margin:12px 0; background:#050811; }
+  .cpbox-h { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--p2); border-bottom:1px solid var(--ln); font-size:12px; color:var(--mu); font-weight:600; }
+  .cpbox-h .cc { margin-left:auto; font:11px Consolas,monospace; }
+  .cpbox-h .cc.over { color:#ff7a7a; font-weight:700; }
+  .cpbox pre { padding:13px 15px; font:12.5px/1.6 Consolas,"SF Mono",monospace; color:#d6def2; white-space:pre-wrap; word-break:break-word; margin:0; }
+  .proc { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+  .proc div { background:var(--p2); border:1px solid var(--ln); border-radius:12px; padding:14px; }
+  .proc > div > b { display:flex; align-items:center; gap:8px; font-size:14px; margin-bottom:5px; }
+  .proc > div > b i { font-style:normal; width:24px; height:24px; border-radius:7px; background:linear-gradient(135deg,var(--gold),var(--or)); color:#1a1000; display:grid; place-items:center; font-size:12px; font-weight:800; }
+  .proc div p { font-size:12.5px !important; color:var(--mu) !important; }
 
-  .chars { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .char { width: 105px; text-align: center; }
-  .char img { width: 100%; border-radius: 12px; border: 2px solid #2a3560; transition: .2s; }
-  .char:hover img { border-color: var(--gold); transform: translateY(-3px); }
-  .char span { font-size: 13px; font-weight: 600; color: #9fb4dd; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none; background:#16a34a; color:#fff;
+           padding:9px 18px; border-radius:11px; font-size:13px; font-weight:600; z-index:99; transition:.2s; box-shadow:0 12px 30px rgba(0,0,0,.45); }
+  .toast.on { opacity:1; transform:translateX(-50%); }
+  footer { color:var(--mu2); font-size:12px; margin-top:30px; line-height:2; text-align:center; }
 
-  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
-  .b-ok { background: #123a24; color: var(--green); }
-  .b-wip { background: #3a2f12; color: var(--gold); }
-  .b-next { background: #12283a; color: var(--blue); }
-  .b-idea { background: #2c1340; color: var(--purple); }
-
-  .item { display: flex; gap: 10px; align-items: flex-start; padding: 9px 4px; border-bottom: 1px dashed #223055; cursor: pointer; }
-  .item:last-child { border: 0; }
-  .item input { margin-top: 4px; transform: scale(1.35); accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
-  .item b { color: #fff; font-size: 15px; }
-  .item small { color: #8fa3cf; display: block; }
-  .done b, .done small { text-decoration: line-through; color: #5d6d94; }
-
-  .note { background: #1c1430; border: 1px solid #4a3560; border-radius: 12px; padding: 12px 16px; color: var(--purple); font-size: 13px; margin-bottom: 14px; }
-  .note.ok { background: #0f2418; border-color: #1e5c38; color: #9fe0b8; }
-  .note.warn { background: #2a1a10; border-color: #6b4423; color: #ffc890; }
-  .hint { color: var(--gold); font-weight: bold; }
-  code { background: #0b0f20; padding: 1px 6px; border-radius: 5px; color: #7fd4ff; font-size: 13px; }
-  .prio { font-size: 11px; color: var(--red); font-weight: 700; }
-  .prio.y { color: var(--gold); } .prio.g { color: var(--green); }
-
-  .road { border-left: 3px solid #2a3560; padding-left: 16px; margin-left: 6px; }
-  .road .card { position: relative; }
-  .road .card::before { content: ''; position: absolute; left: -25px; top: 22px; width: 12px; height: 12px;
-                        background: var(--gold); border-radius: 50%; box-shadow: 0 0 10px var(--gold); }
-
-  /* ---- OPS / builder ---- */
-  .steps { counter-reset: st; padding-left: 0; list-style: none; }
-  .steps li { position: relative; padding: 10px 12px 10px 52px; margin-bottom: 8px; background: #0d1126; border-radius: 10px; }
-  .steps li::before { counter-increment: st; content: counter(st); position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-                      width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#ffd23e,#ff7a2d);
-                      color: #1a1020; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-  table.f { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
-  table.f th { text-align: left; color: var(--gold); padding: 6px 8px; border-bottom: 2px solid #2a3560; font-size: 12px; text-transform: uppercase; }
-  table.f td { padding: 7px 8px; border-bottom: 1px solid #1d2748; color: #b9c4e0; vertical-align: top; }
-  table.f td:first-child { white-space: nowrap; }
-  pre.j { background: #070b18; border: 1px solid #253055; border-radius: 10px; padding: 12px 14px; overflow-x: auto;
-          color: #a8e6a1; font-size: 13px; line-height: 1.5; position: relative; margin: 8px 0; }
-  .copy { position: absolute; top: 8px; right: 8px; background: #22305a; color: #cfe0ff; border: 1px solid #3a4a80;
-          border-radius: 7px; padding: 4px 10px; font-size: 11px; cursor: pointer; }
-  .copy:hover { background: #2c3d70; }
-  .frow { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 10px; margin: 10px 0; }
-  .frow label { display: block; font-size: 11px; color: #7fa0c8; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
-  .frow input, .frow select, .frow textarea { width: 100%; background: #0b0f20; border: 1px solid #2a3560; color: #e8ecf6;
-          border-radius: 8px; padding: 8px 10px; font-size: 14px; font-family: inherit; }
-  .frow textarea { resize: vertical; min-height: 56px; }
-  .chk { display: flex; gap: 16px; flex-wrap: wrap; margin: 8px 0; }
-  .chk label { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #b9c4e0; cursor: pointer; }
-  .chk input { transform: scale(1.2); accent-color: var(--gold); }
-  .gen { background: linear-gradient(135deg,#ffd23e,#ff7a2d); border: 0; color: #1a1020; font-weight: 800;
-         padding: 11px 26px; border-radius: 10px; font-size: 15px; cursor: pointer; margin: 6px 0; }
-  .gen:hover { filter: brightness(1.1); }
-  .tpl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
-  .tpl button { background: #131a30; border: 1px solid #2a3560; color: #cfe0ff; border-radius: 10px; padding: 12px;
-                font-size: 13px; font-weight: 600; cursor: pointer; text-align: left; transition: .15s; }
-  .tpl button:hover { border-color: var(--gold); transform: translateY(-2px); }
-  .tpl button small { display: block; color: #7fa0c8; font-weight: 400; margin-top: 3px; }
-  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; }
-  .kv b { color: var(--blue); white-space: nowrap; }
-  footer { text-align: center; color: #45547a; font-size: 12px; margin-top: 30px; line-height: 2; }
-  footer a { color: #ffc531; }
+  @media (max-width:900px) {
+    .app { grid-template-columns:minmax(0,1fr); }
+    .side { position:sticky; top:0; z-index:20; height:auto; min-width:0; flex-direction:row; padding:8px; border-right:0; border-bottom:1px solid var(--ln); }
+    .brand, .side-foot, .nav .sec, .nav a { display:none; }
+    .nav { flex-direction:row; overflow-x:auto; gap:4px; }
+    .nav button { white-space:nowrap; padding:8px 10px; font-size:13px; }
+    .nav button.on { box-shadow:inset 0 -2px 0 var(--gold); }
+    main { padding:0 14px 70px; }
+    .top { position:static; flex-wrap:wrap; padding:14px 0 12px; }
+    .search { max-width:none; flex-basis:100%; order:3; } .search kbd { display:none; }
+    .hero { flex-direction:column; text-align:center; padding:22px; } .chips { justify-content:center; }
+    .card { padding:16px; } .rel-h, .rel-b { padding:16px; }
+    .kv { grid-template-columns:1fr; gap:2px; } .kv b { margin-top:6px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="app">
+  <aside class="side">
+    <div class="brand"><img src="img/logo.png" alt=""><div><b>PunchKing Arcade</b><small>Command Center</small></div></div>
+    <nav class="nav" id="nav">
+      <div class="sec">Panoramica</div>
+      <button data-p="dash" class="on"><span class="ic">🏠</span>Dashboard</button>
+      <button data-p="rel"><span class="ic">📦</span>Release<span class="cnt" data-c="rel"></span></button>
+      <div class="sec">Lavoro</div>
+      <button data-p="todo"><span class="ic">🔴</span>Da fare<span class="cnt" data-c="todo"></span></button>
+      <button data-p="done"><span class="ic">✅</span>Fatto<span class="cnt" data-c="done"></span></button>
+      <div class="sec">Operazioni</div>
+      <button data-p="ops"><span class="ic">🎛️</span>Firebase Ops</button>
+      <button data-p="play"><span class="ic">🏪</span>Lancio Play<span class="cnt" data-c="play"></span></button>
+      <div class="sec">Visione</div>
+      <button data-p="future"><span class="ic">🚀</span>Futuro</button>
+      <button data-p="ideas"><span class="ic">💡</span>Idee</button>
+      <button data-p="tech"><span class="ic">🔧</span>Tecnico</button>
+      <div class="sec">Altre pagine</div>
+      <a href="ADMIN.html" target="_blank"><span class="ic">👑</span>Admin console ↗</a>
+      <a href="ECONOMIA.html" target="_blank"><span class="ic">📈</span>Economia ↗</a>
+      <a href="IDEE.html" target="_blank"><span class="ic">🗂️</span>Bacheca idee ↗</a>
+      <a href="FIREBASE_REGOLE.html" target="_blank"><span class="ic">🛡️</span>Regole Firebase ↗</a>
+    </nav>
+    <div class="side-foot">spunte salvate in questo browser<br>clic su un <code>codice</code> = copia</div>
+  </aside>
 
-<header>
-  <img class="logo" src="img/logo.png" alt="PunchBall">
-  <h1>PUNCHBALL ARCADE</h1>
-  <div class="sub">Command Center — stato, operazioni Firebase, lancio e futuro</div>
-  <div class="bar"><i id="bar"></i></div>
-  <div class="bart" id="bart"></div>
-</header>
+  <main>
+    <div class="top">
+      <h2 id="pgT">Dashboard</h2>
+      <label class="tgl" title="nasconde le voci già spuntate"><input type="checkbox" id="hd"> solo da fare</label>
+      <div class="search"><input id="q" placeholder="Cerca in tutta la checklist…" autocomplete="off"><kbd>/</kbd></div>
+    </div>
+    <div class="srch-info" id="srchInfo"></div>
 
-<nav>
-  <button data-p="home" class="on">🏠 Panoramica</button>
-  <button data-p="done">✅ Fatto</button>
-  <button data-p="todo">🔴 Da fare</button>
-  <button data-p="ops">🎛️ Firebase Ops</button>
-  <button data-p="play">🏪 Lancio</button>
-  <button data-p="future">🚀 Futuro</button>
-  <button data-p="ideas">💡 Idee</button>
-  <button data-p="tech">🔧 Tecnico</button>
-</nav>
-
-<!-- ============ PANORAMICA ============ -->
-<div class="page on" id="p-home">
-  <div class="card"><h3>Cos'è</h3>
-    <p>Arcade mobile per Android: macchina della forza con pugni a turni, personaggi collezionabili, upgrade stat,
-    ranked stagionale + PvP online live, sfide tra amici, missioni, achievements e account cloud su Firebase.</p>
-  </div>
-  <div class="card"><h3>Roster</h3>
-    <div class="chars">
-      <div class="char"><img src="img/ronny.png"><span>Ronny</span></div>
-      <div class="char"><img src="img/kate.png"><span>Kate</span></div>
-      <div class="char"><img src="img/linda.png"><span>Linda</span></div>
-      <div class="char"><img src="img/young.png"><span>Young</span></div>
-      <div class="char"><img src="img/nyx.png"><span>Nyx 🏆</span></div>
-      <div class="char"><img src="img/soon.png"><span>???</span></div>
+<!-- ============ DASHBOARD ============ -->
+<section class="page on" id="p-dash" data-title="Dashboard">
+  <div class="hero">
+    <img src="img/logo.png" alt="PunchKing">
+    <div class="grow" style="z-index:1">
+      <div class="eyebrow">Command Center · closed beta Alpha</div>
+      <h1>PunchKing Arcade</h1>
+      <div class="chips">
+        <span class="chip gr">● v0.1.2 LIVE ai tester</span>
+        <span class="chip gd">◐ v0.1.3 in preparazione</span>
+        <span class="chip">Android · Unity 6 · Firebase</span>
+        <span class="chip">6 lingue</span>
+      </div>
+    </div>
+    <div class="ring">
+      <svg width="112" height="112"><circle cx="56" cy="56" r="48" stroke="#17223b" stroke-width="10" fill="none"/>
+        <circle id="ringC" cx="56" cy="56" r="48" stroke="url(#rg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset .6s"/>
+        <defs><linearGradient id="rg"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#3b9eff"/></linearGradient></defs></svg>
+      <div class="rv"><div><b id="ringT">–</b><span>completato</span></div></div>
     </div>
   </div>
-  <div class="grid">
-    <div class="card stat"><div class="n" id="st-done">-</div><div class="l">task completati</div></div>
-    <div class="card stat"><div class="n" id="st-todo">-</div><div class="l">da fare</div></div>
-    <div class="card stat"><div class="n">6</div><div class="l">lingue</div></div>
-    <div class="card stat"><div class="n">0.1.2</div><div class="l">versione attuale</div></div>
+
+  <div class="kpis">
+    <div class="kpi gr"><b id="st-done">–</b><span>task completati</span></div>
+    <div class="kpi rd"><b id="st-todo">–</b><span>ancora da fare</span></div>
+    <div class="kpi gd"><b>0.1.2</b><span>versione live · code 3</span></div>
+    <div class="kpi"><b>Alpha</b><span>canale test chiuso</span></div>
   </div>
-  <div class="note warn">🔑 <b>Keystore</b>: <code>PunchBallArcade.keystore</code> root progetto — alias <code>punchballarcade</code> — 30 anni.
-    <span class="hint">Hint password: MA</span> (promemoria, non la password). Backup su USB/cloud. MAI su Git.</div>
-  <div class="note ok">💡 <b>Vuoi pubblicare uno striscione, un regalo o un evento?</b>
-    Vai alla tab <b>🎛️ Firebase Ops</b>: c'è il generatore JSON — compili, copi, incolli su Firebase. 30 secondi.</div>
-</div>
+
+  <div class="card">
+    <div class="card-h"><h3>🚀 Rilascio v0.1.2 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="pbar"><i id="pipeB"></i></div>
+    <div class="pipe" id="pipe">
+      <div class="item"><input type="checkbox" data-k="r012_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.2</code> · <code>Bundle Version Code 3</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_2"><span><b><span class="stp">02</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.2OFF.aab</code> (stesso nome = sovrascrive)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_3"><span><b><span class="stp">03</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>3 (0.1.2)</b>. Se dice "codice di versione 2 già utilizzato" = step 01 non preso → rifai</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_4"><span><b><span class="stp">04</span>Nome + note di rilascio</b><small>Nome <code>3 (0.1.2)</code> · note en-US pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_5"><span><b><span class="stp">05</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_6"><span><b><span class="stp">06</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.2</b>. Solo allora step 07</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_7"><span><b><span class="stp">07</span>Force update → minVer 0.1.2</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.2</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.2 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA (successo 08/12). Se capita: rimetti subito la versione precedente</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r012_8"><span><b><span class="stp">08</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.1</code></small></span></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><div class="card-h"><h3>🎯 Prossime azioni</h3><span class="right xs mu">dalle sezioni Release · Da fare · Lancio</span></div><div id="nextList"></div></div>
+    <div class="card"><h3>⚖️ Regole d'oro</h3>
+      <ol class="rules">
+        <li><b>minVer</b> si alza <b>solo quando la nuova versione è installabile dallo store sul tuo telefono</b> (non basta "Disponibile" in console) — prima = tester bloccati in loop</li>
+        <li>Versione e code si cambiano <b>solo dentro Unity</b> — mai dal file con l'editor aperto</li>
+        <li>AAB per lo store: <b>Development Build OFF</b> + App Bundle ON — il code sale di +1 a ogni upload</li>
+        <li>Mai riusare un id in <code>system/</code> — chi l'ha già visto non lo rivede</li>
+        <li>Mai cancellare un file shop venduto → spostalo in <code>FolderShopOld</code></li>
+        <li>Keystore: backup USB/cloud, <b>mai su Git</b> — hint password: MA</li>
+        <li>AdMob "App di test" <b>OFF</b> prima della produzione</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card"><h3>🔗 Link rapidi</h3>
+      <div class="links">
+        <a href="ADMIN.html" target="_blank">👑 Admin</a>
+        <a href="https://play.google.com/console" target="_blank">🏪 Play Console</a>
+        <a href="https://console.firebase.google.com/project/punchballarcade/database" target="_blank">🔥 Firebase DB</a>
+        <a href="https://admob.google.com" target="_blank">💰 AdMob</a>
+        <a href="https://crewq55.github.io/pungiball-site/" target="_blank">🌐 Sito promo</a>
+        <a href="ECONOMIA.html" target="_blank">📈 Economia</a>
+        <a href="IDEE.html" target="_blank">🗂️ Idee</a>
+        <a href="FIREBASE_REGOLE.html" target="_blank">🛡️ Regole</a>
+      </div>
+    </div>
+    <div class="card"><h3>🥊 Roster</h3>
+      <div class="chars">
+        <div class="char"><img src="img/ronny.png" alt=""><span>Ronny</span></div>
+        <div class="char"><img src="img/kate.png" alt=""><span>Kate</span></div>
+        <div class="char"><img src="img/linda.png" alt=""><span>Linda</span></div>
+        <div class="char"><img src="img/young.png" alt=""><span>Young</span></div>
+        <div class="char"><img src="img/nyx.png" alt=""><span>Nyx 🏆</span></div>
+        <div class="char"><img src="img/soon.png" alt=""><span>???</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note warn">🔑 <b>Keystore</b>: <code>PunchBallArcade.keystore</code> nella root del progetto — alias <code>punchballarcade</code> — 30 anni. <span class="hint">Hint password: MA</span> (promemoria, non la password). Backup su USB/cloud. MAI su Git.</div>
+  <div class="card"><h3>Cos'è</h3>
+    <p>Arcade mobile per Android: macchina della forza con pugni a turni, personaggi collezionabili, upgrade stat, ranked stagionale + PvP online live, sfide tra amici, torneo settimanale, missioni, achievements e account cloud su Firebase.</p>
+  </div>
+</section>
+
+<!-- ============ RELEASE ============ -->
+<section class="page" id="p-rel" data-title="Release">
+  <div class="card"><h3>🧭 Come si fa una release — sempre uguale</h3>
+    <div class="proc">
+      <div><b><i>1</i>Unity</b><p>Player Settings → Android → Identification: <code>Version</code> +1 (0.1.2 → 0.1.3) e <code>Bundle Version Code</code> +1. Solo dall'editor. Build con Dev OFF + App Bundle ON.</p></div>
+      <div><b><i>2</i>Play Console</b><p>Alpha → nuova release → AAB → nome <code>code (versione)</code> → note en-US (max 500) → revisione. Avvisi gialli ok.</p></div>
+      <div><b><i>3</i>Firebase</b><p>Quando è <b>live</b>: ADMIN → Stagione & versione → <code>minVer</code> = nuova versione. Mai prima. Si fa <b>a ogni release</b>.</p></div>
+      <div><b><i>4</i>Tester</b><p>Messaggio alla mailing list + link diretto <code>play.google.com/store/apps/details?id=com.crewq55.pungiball</code> (in closed test l'app non esce nella ricerca).</p></div>
+    </div>
+    <div class="note" style="margin:14px 0 0">💡 La versione in gioco (<code>TextVersioneGame</code> in Impostazioni) si aggiorna da sola. Una build vecchia non può bloccarsi se non conteneva ancora il codice minVer (la 0.1.0 non lo ha: il blocco funziona dalla 0.1.1 in poi).</div>
+  </div>
+
+  <div class="rel cur">
+    <div class="rel-h"><span class="ver">v0.1.2</span><span class="st live">LIVE</span><span class="meta">code 3 · Alpha · 08/12</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa c'è dentro</h4>
+      <ul class="fx">
+        <li><span><b>Badge lega sul podio</b> — usava i punti settimanali (FranceBoss Gold mostrato Silver): ora lega lifetime, uguale alle righe</span></li>
+        <li><span><b>SCORE MAX = match migliore</b> — era la somma di 3 pugni sparsi; ora il totale del miglior match ranked della settimana (un match peggiore non abbassa il record, contano anche i match risolti per abbandono)</span></li>
+        <li><span><b>vermax</b> nei messaggi system — un messaggio può mirare solo le build ≤ una versione (es. "aggiorna l'app")</span></li>
+        <li><span><b>Bot torneo mai a 0</b> — punteggio parziale credibile che cresce 10%→55% del best fino al loro momento (commit dopo il bump 0.1.1: sicuro dentro la 0.1.2)</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+Beta v0.1.2 — leaderboard fixes: your real league badge now
+shows correctly on the podium, and SCORE MAX tracks your
+best full match score (weakest match never lowers it).
+Keep testing!
+&lt;/en-US&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>Hi! Beta v0.1.2 is out — update from the Play Store (Manage apps → PunchKing Arcade → Update) or open: https://play.google.com/store/apps/details?id=com.crewq55.pungiball
+What's new: ① your real league badge now shows correctly on the leaderboard podium ② SCORE MAX now tracks your best full ranked match of the week — a weaker match never lowers it ③ tournament rivals now show live scores ④ minor fixes.
+Thanks for testing — please stay opted in!</pre></div>
+      <h4>Dopo l'upload</h4>
+      <div class="item"><input type="checkbox" data-k="p012_1"><span><b>Simboli debug nativi</b><small>Build Settings → "Create symbols.zip" → caricalo in App bundle explorer → release → carica simboli (crash report leggibili). La deoffuscazione R8 non serve: Unity non offusca il C#</small></span></div>
+      <div class="item"><input type="checkbox" data-k="p012_2"><span><b>app-ads.txt verde</b><small>file corretto (pub-4924137478034531) pushato 08/12 — AdMob riscansiona ~24h: verificare che il rosso "ID publisher mancante" sparisca</small></span></div>
+      <div class="item"><input type="checkbox" data-k="p012_3"><span><b>AdMob — collega store</b><small>"App da confermare": riprovare quando l'indice Play trova com.crewq55.pungiball (in closed test può non uscire fino alla produzione)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="p012_4"><span><b>W/L azzerati dal bug classifica</b><small>FranceBoss / ElPipa: ripristino manuale in Firebase <code>leaderboard/{uid}</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="p012_5"><span><b>minVer anche per i guest</b><small>oggi il check parte solo dopo il login: i guest lo saltano. Se serve: <code>system/minVer</code> leggibile pubblico + check prima del login</small></span></div>
+      <div class="item"><input type="checkbox" data-k="p012_6"><span><b>Warning SettingPanel</b><small>ButtonAssistenzaSetting / ButtonGoogleAdd / ButtonInfosetting non trovati in scena (priorità bassa)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="p012_7"><span><b>Record SCORE MAX vecchi</b><small>erano gonfiati dalla vecchia formula: si correggono da soli giocando. Per azzerarli subito: cancella <code>m</code>/<code>mw</code> in <code>leaderboard</code></small></span></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.1</span><span class="st old">SUPERATA</span><span class="meta">code 2 · Beta 2 · pubblicata 06/12 · 165 MB</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa c'è dentro</h4>
+      <ul class="fx">
+        <li><span><b>Emoji in match</b> — PanelEmoji in SampleScene: sul tuo turno il bottone, sul turno nemico tocco schermo (4s). Stesso protocollo ea/eb, l'IA risponde a tono ~80%</span></li>
+        <li><span><b>Bot umanoidi per rank</b> — Bronze 400-740 · Silver 600-900 · Gold 700-1020 · Platinum 750-1030 · Diamond 900-1060 · Master 980-1080 · King 1000-1100 (scalati sul cap del char). 8% colpo andato male, 6% colpo mostruoso</span></li>
+        <li><span><b>Google login</b> — deep link <code>pungiball://login</code> (Samsung Internet dava "127.0.0.1 URL null") + fallback intent → Play Store</span></li>
+        <li><span><b>COLORI VIVIDI / SOFT</b> in Impostazioni → Grafica (saturazione URP -35 + tinta UI) — feedback "colori troppo brillanti"</span></li>
+        <li><span><b>Force update</b> — <code>system/minVer</code>: build più vecchie vedono il pannello AGGIORNAMENTO → Play Store</span></li>
+        <li><span><b>Avatar e cornici avversario</b> — lista avatar unica menu/partita, VIP nemico a fine match, cornici nella schermata VS (anche sfida amici)</span></li>
+        <li><span><b>Sfida amici</b> — la lobby resta viva in background, BACK a step, codice valido 3 min, tocco sul codice = copia</span></li>
+        <li><span><b>Classifica 0-0</b> — TempoServer con retry + cache, classifica/torneo aspettano la sync, reset W/L solo con sync valida</span></li>
+        <li><span><b>Fix vari</b> — podio torneo non si apre più su splash/pre-login · system/gift non conta come messaggio vuoto · avviso "Play your first RANKED" centrato</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+Beta v0.1.1
+
+NEW: send emojis during live matches!
+• Smarter AI opponents, from sloppy Bronze to deadly Master
+• Fixed Google sign-in
+• New SOFT COLORS mode (Settings → Graphics)
+• Opponent avatar &amp; frame display correctly
+• Friend challenge: tap code to copy, lobby stays alive
+• Fixed leaderboard &amp; ranking issues
+• Various bug fixes
+
+Thanks for testing — your feedback shapes the game!
+&lt;/en-US&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>Hi! New beta update (v0.1.1) is coming — the Play Store updates automatically. Here's what we fixed thanks to your feedback: ① NEW: send emojis DURING the match — tap the emoji button on your turn, or tap the screen while watching your opponent ② smarter AI opponents — each rank now has its own punch range, from sloppy Bronze to deadly Master ③ Google login now returns straight to the game ④ new SOFT COLORS option in Settings → Graphics (lower saturation, easier on the eyes) ⑤ your opponent's avatar and frame now show correctly in matches and on the VS screen ⑥ friend challenge: tap the code to copy it — the lobby stays alive in the background while you share it ⑦ leaderboard no longer shows 0-0 on first open ⑧ minor fixes. Keep the feedback coming — please stay opted in!</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.0</span><span class="st old">SUPERATA</span><span class="meta">code 1 · Beta 1 · prima release su Alpha</span></div>
+    <div class="rel-b"><ul class="fx">
+      <li><span>Prima build pubblica <code>PunchKingArcadeOFF.aab</code> — 12/12 moduli Play Console completati, revisione Google superata</span></li>
+      <li><span>Non contiene il controllo minVer: non può essere bloccata a distanza — i tester devono aggiornare dallo store</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============ DA FARE ============ -->
+<section class="page" id="p-todo" data-title="Da fare">
+<div class="note ok">📦 Le release (v0.1.1 / v0.1.2, note Play, messaggi tester) sono nella pagina <a href="#rel" data-go="rel">Release</a>.</div>
+<div class="card"><h3>🔴 Bloccanti — per pubblicare</h3>
+
+    <div class="item"><input type="checkbox" data-k="b2" checked><span><b>Data Safety</b><small>FATTO ✅ 03/12 — email+uid+nome (funz+account), msg app (comunicazioni), diagnostica (analisi), altre azioni (funz), ad ID condiviso AdMob (pubblicita+frodi), criptati SI, delete URL live</span></div>
+    <div class="item"><input type="checkbox" data-k="b3" checked><span><b>OAuth consent "In produzione"</b><small>FATTO ✅ — login Google verificato in gioco su device</small></span></div>
+    <div class="item"><input type="checkbox" data-k="b4" checked><span><b>Login Google su device</b><small>FUNZIONA su telefono ✅ + rientro via intent:// + tutta la pagina cliccabile (Chrome blocca redirect senza gesto)</small></span></div>
+    <div class="item"><input type="checkbox" data-k="b5"><span><b>📢 AdMob — collega app a PRODUZIONE</b> <span class="prio y">POST-LANCIO</span><small>SDK ok, ads attive in beta (volume limitato). Collega store NON fattibile in closed test: AdMob non indicizza app non pubbliche (testato 06/12 — search vuota). Riprova quando vai in produzione: AdMob → App → Aggiungi store → com.crewq55.pungiball → revisione. ⚠️ "App di test" in Impostazioni AdMob = OFF</small></span></div>
+    <div class="item"><input type="checkbox" data-k="b6" checked><span><b>Account Play Developer</b><small>FATTO ✅ — <b>Aga Studio</b> (returnking88@gmail.com, personale, ID 5483888118293815359), $25 pagati — commerciante dichiarato ✅ + dispositivo Android verificato ✅</small></span></div>
+    <div class="item"><input type="checkbox" data-k="b7" checked><span><b>Build AAB + upload closed track</b><small>FATTO ✅ — Beta 1 (0.1.0 code 1) + Beta 2 (0.1.1 code 2, 165MB) su Alpha — 0.1.1 inviata 06/12, in revisione Google</small></span></div>
+    <div class="item"><input type="checkbox" data-k="w1" checked><span><b>🔥 WIPE FIREBASE pre-beta</b><small>FATTO ✅ 06/12 — cancellati matchbox e torneo. TENUTI: admins, leaderboard, premiLeader, system, users (classifica non parte vuota)</small></span></div>
+    <div class="item"><input type="checkbox" data-k="w2" checked><span><b>⏱️ STAGIONE BETA — IMPOSTATA</b><small>FATTO ✅ — system/stagRk = +15gg via ADMIN → SEASON, countdown in gioco. A scadenza torna settimanale da solo</small></span></div>
+  </div>
+  <div class="card"><h3>🟡 Importanti — qualità</h3>
+    <div class="item"><input type="checkbox" data-k="y1" checked><span><b>Test su telefono vero</b> <span class="prio y">TEST</span><small>FATTO ✅ — login Google, ranked sincronizzata, sfida amici, gift panel — verificati su device</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y5" checked><span><b>Testi coach</b><small>overflow lingue lunghe (DE/AR) — sistemato</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y6"><span><b>Grafica store</b><small>icona 512×512 ✅ feature 1024×500 ✅ descrizione IT+EN ✅ (docs/STORE_DESCRIZIONE.txt) · 5 screenshot ✅ (docs/img/store1-5) — grafica store COMPLETA</small>
+      <img src="img/icona512.png" alt="icona" style="width:64px;height:64px;border-radius:14px;margin-top:8px;border:1px solid #253055">
+      <img src="img/feature1024.png" alt="feature" style="width:170px;height:83px;border-radius:8px;margin:8px 0 0 8px;border:1px solid #253055">
+    </span></div>
+    <div class="item"><input type="checkbox" data-k="y7" checked><span><b>Pacchetto notifiche</b><small>com.unity.mobile.notifications 2.4.3 nel manifest ✅ — Notifiche.cs lo rileva via reflection</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y8" checked><span><b>Collega guest → account</b><small>ButtonGoogleAdd in Setting + avviso guest punta a Settings ✅ (login Google su device = voce b4)</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y10"><span><b>Evento (solo 1)</b><small>evento a tempo nella cella calendario PanelEvent — testo/timer da /system</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y11"><span><b>Zona "?" misteriosa</b><small>slot in basso PanelEvent — idee nel tab Futuro</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y13" checked><span><b>Pannello Assistenza in Setting</b><small>FATTO ✅ SUPPORT/BUG → PanelSuportSetting: hint in loop, ≥10 caratteri, ticket su Firebase — risposte private verdi in MESSAGGI (48h)</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y14"><span><b>Achievements ondata 2</b><small>step 2 pronti in ECONOMIA.html</small></span></div>
+    <div class="item"><input type="checkbox" data-k="tn1"><span><b>Torneo — test in editor/device</b> <span class="prio y">TEST</span><small>lista destra riempita (bot ≤9000, top3 8500-9050), Classificato1-16, slot verdi in battaglia, timer 24H, LIVE pulsante, resa conserva colpi, PanelFineTorneo podio (forza Fase()=3), premi claim, tarare passoBarre se le barre si accavallano</small></span></div>
+    <div class="item"><input type="checkbox" data-k="mt1"><span><b>Missioni Stella — test device</b> <span class="prio y">TEST</span><small>NUOVE REGOLE 03/12: progressi SOLO dal GIOCA della tappa (niente ranked/training/torneo), sblocco a 2★, LV2→LV5, soglie 800/900/1000 — da testare su device, serve rebuild + salvare scena per serializzare Dias</small></span></div>
+    <div class="item"><input type="checkbox" data-k="tn2"><span><b>Torneo — panel premi + fine torneo</b><small>premi: tabella immagine + forziere claim (gio eliminati 200 / sab 9-16 250 / dom top8); PanelFineTorneo domenica: podio top3 foto+nome, nomi 4-8 — DA TESTARE</small></span></div>
+    <div class="item"><input type="checkbox" data-k="tn3" checked><span><b>Deploy regole Firebase — nodo torneo</b><small>FATTO ✅ — regole complete pubblicate 01/12/2026 (torneo/{week}/{uid} owner-write, score monotono, cap 21000)</small></span></div>
+    <div class="item"><input type="checkbox" data-k="y16"><span><b>Template email Firebase</b><small>BLOCCATO lato Firebase ("aggiornamenti non disponibili per questo progetto") — testi EN pronti in <code>docs/EMAIL_TEMPLATES.txt</code> da incollare quando si sblocca. Mittente e reply-to già impostati ✅</small> <span class="prio">BLOCCATO</span><small>brandizzare mail con logo — Firebase blocca edit, da ritentare</small></span></div>
+  </div>
+</section>
 
 <!-- ============ FATTO ============ -->
-<div class="page" id="p-done">
-  <div class="card"><h3>Gioco</h3>
+<section class="page" id="p-done" data-title="Fatto">
+<div class="card"><h3>Gioco</h3>
     <div class="item"><input type="checkbox" data-k="g1" checked><span><b>Gameplay pungiball 3D</b><small>turni cinematici, mira sulla palla, tecniche, macchine varianti, conteggio imprevedibile</small></span></div>
     <div class="item"><input type="checkbox" data-k="g2" checked><span><b>Personaggi + upgrade</b><small>selezione, acquisto, livelli, stat Forza/Focus/Rabbia, economia ribilanciata</small></span></div>
     <div class="item"><input type="checkbox" data-k="g3" checked><span><b>Ranked</b><small>matchmaking, rank tiers, difficoltà per rango, punti, stagione con timer — IA rank-aware (forza colpi scala col suo rank, Bronze ~46% cap → PunchKing ~79%) + char credibili: Bronze/Silver solo gratis, Platinum+ tutto il roster</small></span></div>
@@ -219,7 +550,7 @@
     <div class="item"><input type="checkbox" data-k="m6" checked><span><b>Grafica 3 livelli</b><small>Basso/Medio/Alto: ombre, cascades, AA, render scale</small></span></div>
     <div class="item"><input type="checkbox" data-k="m7" checked><span><b>Fix UI vari</b><small>leaderboard pulita al primo render, avviso ranked dentro schermo, banner benvenuto 1 volta sola, badge char spento correttamente — ricompense fine match con icone (stella-guantone XP + moneta PNG, righe player/nemico posizionate a mano 118px, numeri oro 72, x2 ads aggiorna)</small></span></div>
     <div class="item"><input type="checkbox" data-k="cl1" checked><span><b>Crash report mini</b><small>CrashLog.cs → exception/error su users/{uid}/crash — leggibili in Firebase Console (vedi Ops)</small></span></div>
-    <div class="item"><input type="checkbox" data-k="ms1" checked><span><b>Percorso Missioni Stella (Natale)</b><small>ButtonVaiMissioniStelle → PanelMissioneStella su sfondo MissioneNatale: 12 tappe × 3 stelle in sequenza (1★ sblocca la tappa dopo), premi 20/30/50 + bonus 200 a 36★ — interstitial alle tappe 4/8/12 (fallback house ad). LEVEL 2 dopo 36★ (soglie tarate su stat LV5-9, colpi 1100-1390). GIOCA → training con macchina LV2→LV5 (flag PBStellaMatch); solo training/ranked contano, torneo no. Badge su ButtonEvent + bottone stella. Salvataggio LOCALE (PlayerPrefs ms1_/ms2_) — no cloud</small></span></div>
+    <div class="item"><input type="checkbox" data-k="mst1" checked><span><b>Percorso Missioni Stella (Natale)</b><small>ButtonVaiMissioniStelle → PanelMissioneStella su sfondo MissioneNatale: 12 tappe × 3 stelle in sequenza (1★ sblocca la tappa dopo), premi 20/30/50 + bonus 200 a 36★ — interstitial alle tappe 4/8/12 (fallback house ad). LEVEL 2 dopo 36★ (soglie tarate su stat LV5-9, colpi 1100-1390). GIOCA → training con macchina LV2→LV5 (flag PBStellaMatch); solo training/ranked contano, torneo no. Badge su ButtonEvent + bottone stella. Salvataggio LOCALE (PlayerPrefs ms1_/ms2_) — no cloud</small></span></div>
     <div class="item"><input type="checkbox" data-k="ms2" checked><span><b>House ads + fallback no-fill</b><small>AdMob senza fill → spot promo PunchKing Arcade 5s (logo tondo + slogan a rotazione + SCOPRI → sito) poi premio: AdsFree monete, x2 battaglia, raddoppio fine match, interstitial. Distingue "non servita" da "chiusa prima" (quest'ultima = niente premio, anti-cheat)</small></span></div>
     <div class="item"><input type="checkbox" data-k="ms3" checked><span><b>AdMob nuovo account migrato</b><small>pub-4924137478034531 — App ~1284328244 / premiata 5794418891 / interstitial 6345083237 in AdsIds.cs + manifest + androidlib + GMA settings; dev build usa ID test Google</small></span></div>
     <div class="item"><input type="checkbox" data-k="ms4" checked><span><b>Torneo: guest gate + sync uid</b><small>guest tap ButtonHitTorneo → modale REGISTRATI PRIMA → PanelLogin; uid dentro firme PB_TorSig/PB_LbSig → cambio account ripusha (era il bug telefono invisibile da PC)</small></span></div>
@@ -236,50 +567,11 @@
     <div class="item"><input type="checkbox" data-k="d1" checked><span><b>Keystore di firma</b><small>PunchBallArcade.keystore — alias punchballarcade — 30 anni</small></span></div>
     <div class="item"><input type="checkbox" data-k="d8" checked><span><b>Build settings</b><small>IL2CPP + ARM64, v0.1.0 code 1 — conforme Play</small></span></div>
   </div>
-</div>
-
-<!-- ============ DA FARE ============ -->
-<div class="page" id="p-todo">
-  <div class="card"><h3>🔴 Bloccanti — per pubblicare</h3>
-    <div class="item" style="border-bottom:2px solid var(--gold);margin-bottom:6px"><span><b>📦 v0.1.1 — PUBBLICATA su Alpha ✅ 06/12</b><small>fix committati dopo Beta 1: ① podio torneo non si apre piu su splash/pre-login + fila dietro Beta7giorni · ② system/gift non conta piu come messaggio vuoto (badge fantasma+banner vuoto) · ③ avviso "Play your first RANKED" centrato su schermo · ④ Google login: fallback intent -> Play Store (era sito promo = vicolo cieco) · ⑤ ✅ opzione <b>COLORI VIVIDI/SOFT</b> in Impostazioni > Grafica (saturazione URP -35 + tinta UI verso luma) — feedback tester "colori troppo brillanti" — FATTO: bottoni in scena agganciati, click istantaneo + tinta verde selezione. ⑦ <b>avatar avversario</b>: la scena partita aveva liste vecchie (2 base/3 VIP) -> avatar missioni/rank visti come base; ora lista unica dal menu (+ fine partita mostra VIP nemico) · ⑧ <b>sfida amici</b>: tocco/BACK al rientro in app chiudeva PanelEvent e cancellava la lobby -> ora chiudere i pannelli NON uccide la lobby: resta viva in background finche' il timer non scade, BACK chiude a step (stanza→tab→evento) e ButtonSfidaAmici la riapre com'era; codice valido 3 min (era 60s); tocco sul codice (o ButtonCopiaCodice) = COPIA · ⑨ <b>Google login</b>: deep link pungiball://login (manifest) — Samsung Internet dava "127.0.0.1 URL null"; pagina servita 60s · ⑩ <b>classifica 0-0</b>: TempoServer bruciava la sync per 5 min se partiva prima del login -> stagRk=0 -> id settimanale; ora retry + cache + classifica/torneo aspettano la sync; reset W/L solo con sync valida (ElPipa aveva i W/L azzerati da questo bug) · ⑪ <b>cornici nella schermata VS</b>: ImagecorniceplayerLL/ImagecorniceenemyLL dentro ImmagAvversarioTrovato — si accendono solo se quel lato ha una cornice attiva (player: Cornici.MiaVisibile, enemy: PBEnemyCornice; IA -> spenta). Copre anche la VS della sfida amici (MostraVsStatico). Richiede menupunch.unity salvata con i 2 oggetti · ⑫ <b>bot umanoidi</b>: range punteggio per rank (tarati su cap 1050, scalati col cap reale del tuo char): Bronze 400-740 · Silver 600-900 · Gold 700-1020 · Platinum 750-1030 · Diamond 900-1060 · Master 980-1080 · King 1000-1100. L'esito PERFECT/GREAT/GOOD/WEAK esce da punti/cap — i top fanno perfect, i bassi sbagliano. Tocco umano: 8% colpo andato male sotto il minimo, 6% colpo mostruoso sopra il max. Stessa curva nei miss simulati (RisolviPendente) · ⑬ <b>emoji in match</b>: PanelEmoji copiato in SampleScene + ButtonEmojisemplescene. Visibilita': mio turno = come ButtonSceneSetting; turno nemico = tocco schermo -> on per 4s; panel aperto = resta finche' non scegli. Anteprime AnteprimaEmojiSimpleplayer/enemy + cornici (AnteprimaCorniceSimple*). Wiring completo: celle 1-10, vip, missioni, shop — stesso protocollo ea/eb di fine partita; IA risponde a tono ~80%. Richiede SampleScene.unity salvata · ⑭ <b>bot torneo mai a 0</b>: BotScore mostrava 0 netto finche' il bot non "giocava" (FrostByte a 0 nella live) — ora parziale credibile che cresce 10%→55% del best fino al momento del salto. <b>BUILD INVIATA: PunchKingArcade0.1.1OFF.aab → Alpha, 06/12 in revisione Google.</b> Build: Player Settings → Version <b>0.1.1</b> + Bundle Version Code <b>2</b> (la "V" in-game legge Application.version da sola)</small></span></div>
-    <div class="item"><span><b>Messaggio update v0.1.1 — pronto da copiare</b><small><i>Hi! New beta update (v0.1.1) is coming — the Play Store updates automatically. Here's what we fixed thanks to your feedback: ① NEW: send emojis DURING the match — tap the emoji button on your turn, or tap the screen while watching your opponent ② smarter AI opponents — each rank now has its own punch range, from sloppy Bronze to deadly Master ③ Google login now returns straight to the game ④ new SOFT COLORS option in Settings → Graphics (lower saturation, easier on the eyes) ⑤ your opponent's avatar and frame now show correctly in matches and on the VS screen ⑥ friend challenge: tap the code to copy it — the lobby stays alive in the background while you share it ⑦ leaderboard no longer shows 0-0 on first open ⑧ minor fixes. Keep the feedback coming — please stay opted in!</i></small></span></div>
-    <div class="item"><span><b>🚫 Blocco versione vecchia (force update)</b><small>Fix ⑥ in v0.1.1: <b>system/minVer</b> su Firebase (es. "0.1.1") → chi ha build piu vecchia vede pannello bloccante "AGGIORNAMENTO" → bottone UPDATE apre Play Store. Admin: alza minVer dopo aver pubblicato una release per forzare l update.</small></span></div>
-    <div class="item" style="border-bottom:2px solid var(--blue);margin-bottom:6px"><span><b>📦 v0.1.2 — IN BUILD (code 3)</b><small>fix dentro: ① <b>badge lega sul podio</b> — usava punti settimanali (FranceBoss Gold→Silver), ora lg lifetime come le righe · ② <b>SCORE MAX = match migliore</b> — era somma 3 pugni sparsi, ora totale del match ranked migliore (peggiore non abbassa, conta anche match risolti) · ③ <b>vermax</b> nei messaggi system (target update per build vecchie). Pending dopo upload: ① <b>simboli debug nativi</b> — Build Settings → Create symbols.zip → caricato in App bundle explorer → release → carica simboli · ② <b>AdMob link store</b> — riprovare Completa configurazione quando indice Play si aggiorna · ③ <b>app-ads.txt</b> — verificare verde dopo scansione ~24h (file giusto gia pushato) · ④ <b>W/L azzerati bug classifica</b> — FranceBoss/ElPipa: ripristino manuale Firebase leaderboard/{uid} · ⑤ <b>minVer → 0.1.2 su ADMIN → SEASON</b> quando live (MAI prima) · ⑥ warning SettingPanel bottoni mancanti (bassi) · ⑦ <b>minVer per guest</b>: check solo dopo login — guest bypassano; se serve, minVer pubblico + check pre-login · ⑧ record MAX vecchi si correggono giocando</small></span></div>
-    <div class="item"><span><b>Messaggio update v0.1.2 — pronto da copiare</b><small><i>Beta v0.1.2 — leaderboard fixes: your real league badge now shows correctly on the podium, and SCORE MAX tracks your best full match score (weakest match never lowers it). Keep testing!</i></small></span></div>
-
-    <div class="item"><input type="checkbox" data-k="b2" checked><span><b>Data Safety</b><small>FATTO ✅ 03/12 — email+uid+nome (funz+account), msg app (comunicazioni), diagnostica (analisi), altre azioni (funz), ad ID condiviso AdMob (pubblicita+frodi), criptati SI, delete URL live</span></div>
-    <div class="item"><input type="checkbox" data-k="b3" checked><span><b>OAuth consent "In produzione"</b><small>FATTO ✅ — login Google verificato in gioco su device</small></span></div>
-    <div class="item"><input type="checkbox" data-k="b4" checked><span><b>Login Google su device</b><small>FUNZIONA su telefono ✅ + rientro via intent:// + tutta la pagina cliccabile (Chrome blocca redirect senza gesto)</small></span></div>
-    <div class="item"><input type="checkbox" data-k="b5"><span><b>📢 AdMob — collega app a PRODUZIONE</b> <span class="prio y">POST-LANCIO</span><small>SDK ok, ads attive in beta (volume limitato). Collega store NON fattibile in closed test: AdMob non indicizza app non pubbliche (testato 06/12 — search vuota). Riprova quando vai in produzione: AdMob → App → Aggiungi store → com.crewq55.pungiball → revisione. ⚠️ "App di test" in Impostazioni AdMob = OFF</small></span></div>
-    <div class="item"><input type="checkbox" data-k="b6" checked><span><b>Account Play Developer</b><small>FATTO ✅ — <b>Aga Studio</b> (returnking88@gmail.com, personale, ID 5483888118293815359), $25 pagati — commerciante dichiarato ✅ + dispositivo Android verificato ✅</small></span></div>
-    <div class="item"><input type="checkbox" data-k="b7" checked><span><b>Build AAB + upload closed track</b><small>FATTO ✅ — Beta 1 (0.1.0 code 1) + Beta 2 (0.1.1 code 2, 165MB) su Alpha — 0.1.1 inviata 06/12, in revisione Google</small></span></div>
-    <div class="item"><input type="checkbox" data-k="w1" checked><span><b>🔥 WIPE FIREBASE pre-beta</b><small>FATTO ✅ 06/12 — cancellati matchbox e torneo. TENUTI: admins, leaderboard, premiLeader, system, users (classifica non parte vuota)</small></span></div>
-    <div class="item"><input type="checkbox" data-k="w2" checked><span><b>⏱️ STAGIONE BETA — IMPOSTATA</b><small>FATTO ✅ — system/stagRk = +15gg via ADMIN → SEASON, countdown in gioco. A scadenza torna settimanale da solo</small></span></div>
-  </div>
-  <div class="card"><h3>🟡 Importanti — qualità</h3>
-    <div class="item"><input type="checkbox" data-k="y1" checked><span><b>Test su telefono vero</b> <span class="prio y">TEST</span><small>FATTO ✅ — login Google, ranked sincronizzata, sfida amici, gift panel — verificati su device</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y5" checked><span><b>Testi coach</b><small>overflow lingue lunghe (DE/AR) — sistemato</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y6"><span><b>Grafica store</b><small>icona 512×512 ✅ feature 1024×500 ✅ descrizione IT+EN ✅ (docs/STORE_DESCRIZIONE.txt) · 5 screenshot ✅ (docs/img/store1-5) — grafica store COMPLETA</small>
-      <img src="img/icona512.png" alt="icona" style="width:64px;height:64px;border-radius:14px;margin-top:8px;border:1px solid #253055">
-      <img src="img/feature1024.png" alt="feature" style="width:170px;height:83px;border-radius:8px;margin:8px 0 0 8px;border:1px solid #253055">
-    </span></div>
-    <div class="item"><input type="checkbox" data-k="y7" checked><span><b>Pacchetto notifiche</b><small>com.unity.mobile.notifications 2.4.3 nel manifest ✅ — Notifiche.cs lo rileva via reflection</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y8" checked><span><b>Collega guest → account</b><small>ButtonGoogleAdd in Setting + avviso guest punta a Settings ✅ (login Google su device = voce b4)</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y10"><span><b>Evento (solo 1)</b><small>evento a tempo nella cella calendario PanelEvent — testo/timer da /system</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y11"><span><b>Zona "?" misteriosa</b><small>slot in basso PanelEvent — idee nel tab Futuro</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y13" checked><span><b>Pannello Assistenza in Setting</b><small>FATTO ✅ SUPPORT/BUG → PanelSuportSetting: hint in loop, ≥10 caratteri, ticket su Firebase — risposte private verdi in MESSAGGI (48h)</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y14"><span><b>Achievements ondata 2</b><small>step 2 pronti in ECONOMIA.html</small></span></div>
-    <div class="item"><input type="checkbox" data-k="tn1"><span><b>Torneo — test in editor/device</b> <span class="prio y">TEST</span><small>lista destra riempita (bot ≤9000, top3 8500-9050), Classificato1-16, slot verdi in battaglia, timer 24H, LIVE pulsante, resa conserva colpi, PanelFineTorneo podio (forza Fase()=3), premi claim, tarare passoBarre se le barre si accavallano</small></span></div>
-    <div class="item"><input type="checkbox" data-k="mt1"><span><b>Missioni Stella — test device</b> <span class="prio y">TEST</span><small>NUOVE REGOLE 03/12: progressi SOLO dal GIOCA della tappa (niente ranked/training/torneo), sblocco a 2★, LV2→LV5, soglie 800/900/1000 — da testare su device, serve rebuild + salvare scena per serializzare Dias</small></span></div>
-    <div class="item"><input type="checkbox" data-k="tn2"><span><b>Torneo — panel premi + fine torneo</b><small>premi: tabella immagine + forziere claim (gio eliminati 200 / sab 9-16 250 / dom top8); PanelFineTorneo domenica: podio top3 foto+nome, nomi 4-8 — DA TESTARE</small></span></div>
-    <div class="item"><input type="checkbox" data-k="tn3" checked><span><b>Deploy regole Firebase — nodo torneo</b><small>FATTO ✅ — regole complete pubblicate 01/12/2026 (torneo/{week}/{uid} owner-write, score monotono, cap 21000)</small></span></div>
-    <div class="item"><input type="checkbox" data-k="y16"><span><b>Template email Firebase</b><small>BLOCCATO lato Firebase ("aggiornamenti non disponibili per questo progetto") — testi EN pronti in <code>docs/EMAIL_TEMPLATES.txt</code> da incollare quando si sblocca. Mittente e reply-to già impostati ✅</small> <span class="prio">BLOCCATO</span><small>brandizzare mail con logo — Firebase blocca edit, da ritentare</small></span></div>
-  </div>
-</div>
+</section>
 
 <!-- ============ FIREBASE OPS ============ -->
-<div class="page" id="p-ops">
-  <div class="card"><h3>📣 Pubblicare un messaggio / striscione / regalo</h3>
+<section class="page" id="p-ops" data-title="Firebase Ops">
+<div class="card"><h3>📣 Pubblicare un messaggio / striscione / regalo</h3>
     <ol class="steps">
       <li>Apri <b>Firebase Console</b> → progetto <code>punchballarcade</code> → <b>Realtime Database</b></li>
       <li>Vai al nodo <code>system</code> → <code>+</code> → nuova chiave <b>unica</b> (es. <code>ev_natale26</code>)<br>
@@ -353,12 +645,7 @@
   </div>
 
   <div class="card"><h3>🛠️ Operazioni frequenti</h3>
-    <h4>Cambiare versione (ogni upload Play) — 3 step SEMPRE</h4>
-    <div class="kv">
-      <b>1. Unity</b><span>Project Settings → Player → Android → Other Settings → Identification: <code>Version</code> (es. 0.1.2) + <code>Bundle Version Code</code> +1 — il code DEVE crescere a ogni upload o Play rifiuta. ⚠️ SEMPRE dentro l'editor: modificare ProjectSettings.asset da file mentre Unity e' aperto viene sovrascritto (AAB esce col code vecchio — successo sulla 0.1.2)</span>
-      <b>2. In gioco</b><span><code>TextVersioneGame</code> in Setting mostra la versione da solo</span>
-      <b>3. Firebase</b><span>SEMPRE dopo la pubblicazione: <code>system/minVer</code> = la nuova versione (es. "0.1.2") → i tester su build vecchie vengono bloccati col pannello AGGIORNAMENTO finche' non aggiornano dallo store. REGOLA: si fa a OGNI release, mai dimenticare</span>
-    </div>
+    <div class="note" style="margin:6px 0 4px">🔢 Cambiare versione a ogni upload → pagina <a href="#rel" data-go="rel">📦 Release</a> (procedura in 4 passi)</div>
     <h4>Premi classifica stagione</h4>
     <div class="kv"><b>Nodo</b><span><code>premiLeader</code> = <code>{"p1":2500,"p2":1500,"p3":1000,"p4_10":500,"p11_20":250}</code> — economia ribilanciata (rank dimezzata; MAX = metà automatica ma 1° MAX = 1000). Editabili senza aggiornare l'app (manca → default interno) — ⚠️ SE IL NODO ESISTE GIÀ su Firebase va aggiornato a mano</span></div>
     <h4>Premi torneo settimanale</h4>
@@ -382,11 +669,11 @@
     <h4>Cheat report automatici</h4>
     <div class="kv"><b>Nodo</b><span><code>reports/{segnalato}/{segnalatore}</code> = <code>{m, mid, ts}</code> → segnalazioni auto per score ≥2000 impossibili. In ADMIN.html tab REPORT: nomi + BAN diretto</span></div>
   </div>
-</div>
+</section>
 
 <!-- ============ LANCIO PLAY ============ -->
-<div class="page" id="p-play">
-  <div class="card"><h3>⚙️ Unity — prima del primo upload</h3>
+<section class="page" id="p-play" data-title="Lancio Play">
+<div class="card"><h3>⚙️ Unity — prima del primo upload</h3>
     <div class="item"><input type="checkbox" data-k="s1" checked><span><b>Package name DEFINITIVO</b> <span class="prio">NON CAMBIABILE!</span><small><code>com.crewq55.pungiball</code> ✅ — dopo il primo upload è sigillato per sempre</small></span></div>
     <div class="item"><input type="checkbox" data-k="s2" checked><span><b>Target SDK</b><small>Automatic = più alto — IL2CPP + ARM64 ✅ — Min SDK 26 ✅</small></span></div>
     <div class="item"><input type="checkbox" data-k="s3" checked><span><b>Icona app + Splash</b><small>FATTO ✅ — adaptive icon logo+navy su tutte le densita API26, splash Unity rimosso, Product Name = PunchKing Arcade</small></span></div>
@@ -451,11 +738,11 @@
   <div class="note">⏱️ <b>Tempi realistici</b>: verifica 1-2gg + revisione AAB 3-7gg + <b>14gg tester fissi</b> + produzione 3-7gg = <b>~3-4 settimane</b> dall'acquisto al live.<br>
   ⚠️ Regola ferrea: i 12 tester devono restare iscritti al closed track per 14 giorni — se qualcuno si disiscrive ricomincia il conteggio.<br>
   ⏸️ <b>Countdown NON avviato</b>: parte quando i tester fanno opt-in — NON attivare il closed track finché il dev non dà l'OK.</div>
-</div>
+</section>
 
 <!-- ============ FUTURO ============ -->
-<div class="page" id="p-future">
-  <div class="road">
+<section class="page" id="p-future" data-title="Futuro">
+<div class="road">
     <div class="card"><h3>v0.2 — Beta chiusa <span class="badge b-wip">IN CORSO</span></h3>
       <ul><li>Tutto il bloccante della tab "Da fare"</li><li>Test su device reale + sfida amici 2 device</li><li>Closed track Play Console</li></ul></div>
     <div class="card"><h3>v0.3 — Ads <span class="badge b-next">PROSSIMO</span></h3>
@@ -499,11 +786,11 @@
       <li><b>Privacy/term/elimina account già fatti</b> = la parte noiosa è coperta — concentrati su gameplay e store page</li>
     </ul>
   </div>
-</div>
+</section>
 
 <!-- ============ IDEE ============ -->
-<div class="page" id="p-ideas">
-  <div class="grid">
+<section class="page" id="p-ideas" data-title="Idee">
+<div class="grid">
     <div class="card"><h3>💡 Engagement</h3><ul>
       <li><b>Mystery Box</b> (consigliata per zona "?"): baule ogni 24h — monete/EXP/random, raro = char anteprima</li>
       <li>Calendario login 7 giorni — premio crescente, streak si perde</li>
@@ -522,11 +809,11 @@
       <li><s>Interstitial tra le partite</s> FATTO ✅ — spot ogni 5-6 match (anche ranked) prima del risultato; se hai perso l'ads del perdente si salta (mai 2 spot di fila)</li>
       <li><s>Battle pass / pacchetti / rimuovi ads</s> — acquisti in-app non disponibili per dev Marocco</li></ul></div>
   </div>
-</div>
+</section>
 
 <!-- ============ TECNICO ============ -->
-<div class="page" id="p-tech">
-  <div class="card"><h3>Firebase</h3>
+<section class="page" id="p-tech" data-title="Tecnico">
+<div class="card"><h3>Firebase</h3>
     <div class="kv">
       <b>Progetto</b><span><code>punchballarcade</code> — RTDB europe-west1 — Auth REST (no SDK)</span>
       <b>users/{uid}</b><span>salvataggi: monete, personaggi, stat, rank, premi, crash</span>
@@ -554,42 +841,127 @@
   <div class="card"><h3>Build</h3>
     <p>Unity 6000.5.7f1 — IL2CPP ARM64 — minSdk 26 — <code>bundleVersion 0.1.2</code> / code 3<br>
     Repo: <code>crewq55/PUNGIBALL</code> — keystore in .gitignore ✅</p></div>
-</div>
+</section>
 
-<footer>
-  PunchBall Arcade · Command Center — le spunte si salvano in questo browser<br>
-  📱 <code>crewq55.github.io/PUNGIBALL/BETA_CHECKLIST.html</code> ·
-  <a href="IDEE.html">Idee →</a> · <a href="ECONOMIA.html">Economia →</a> · <a href="FIREBASE_REGOLE.html">Regole →</a>
-</footer>
+    <footer>PunchKing Arcade · Command Center — Aga Studio</footer>
+  </main>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
-  const tabs = document.querySelectorAll('nav button');
-  tabs.forEach(b => b.onclick = () => {
-    tabs.forEach(x => x.classList.remove('on'));
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
-    b.classList.add('on');
-    document.getElementById('p-' + b.dataset.p).classList.add('on');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const PAGES = { dash:"Dashboard", rel:"Release", todo:"Da fare", done:"Fatto", ops:"Firebase Ops", play:"Lancio Play", future:"Futuro", ideas:"Idee", tech:"Tecnico" };
+  const $ = id => document.getElementById(id);
+  let toastT;
+  function toast(m) { const t = $('toast'); t.textContent = m; t.className = 'toast on'; clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', 1800); }
+  async function copia(txt, msg) {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) { const a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+    toast(msg || 'copiato ✓');
+  }
+
+  // ---------- navigazione (con #hash) ----------
+  function go(p, noScroll) {
+    if (!PAGES[p]) p = 'dash';
+    if ($('q').value) { $('q').value = ''; cerca(); }
+    document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.p === p));
+    document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+    $('pgT').textContent = PAGES[p];
+    history.replaceState(null, '', '#' + p);
+    if (!noScroll) window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.p));
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); go(g.dataset.go); return; }
+    const c = e.target.closest('[data-copy]');
+    if (c) { const pre = c.closest('.cpbox').querySelector('pre'); copia(pre.textContent.trim(), 'testo copiato ✓'); return; }
+    const code = e.target.closest('code');
+    if (code && !e.target.closest('a,button,pre')) copia(code.textContent.trim(), '“' + code.textContent.trim().slice(0, 40) + '” copiato');
   });
 
-  const boxes = document.querySelectorAll('input[type=checkbox][data-k]');
+  // ---------- checkbox (localStorage pb_beta) ----------
+  const boxes = [...document.querySelectorAll('input[type=checkbox][data-k]')];
   const saved = JSON.parse(localStorage.getItem('pb_beta') || '{}');
   boxes.forEach(b => {
     if (saved[b.dataset.k] !== undefined) b.checked = saved[b.dataset.k];
     apply(b);
     b.onchange = () => { saved[b.dataset.k] = b.checked; localStorage.setItem('pb_beta', JSON.stringify(saved)); apply(b); update(); };
   });
-  function apply(b){ b.closest('.item').classList.toggle('done', b.checked); }
-  function update(){
-    const t = boxes.length, d = [...boxes].filter(b=>b.checked).length;
-    const p = Math.round(d/t*100);
-    document.getElementById('bar').style.width = p+'%';
-    document.getElementById('bart').textContent = d+'/'+t+' — '+p+'% pronto';
-    document.getElementById('st-done').textContent = d;
-    document.getElementById('st-todo').textContent = t - d;
+  document.querySelectorAll('.item').forEach(it => it.addEventListener('click', e => {
+    const b = it.querySelector('input[type=checkbox][data-k]');
+    if (!b || e.target === b || e.target.closest('a,code,button,img')) return;
+    b.checked = !b.checked; b.onchange();
+  }));
+  function apply(b) { b.closest('.item').classList.toggle('done', b.checked); }
+  function update() {
+    const t = boxes.length, d = boxes.filter(b => b.checked).length, p = Math.round(d / t * 100);
+    $('st-done').textContent = d; $('st-todo').textContent = t - d;
+    $('ringT').textContent = p + '%'; $('ringC').style.strokeDashoffset = 301.6 * (1 - d / t);
+    document.querySelectorAll('.cnt[data-c]').forEach(c => {
+      const pg = $('p-' + c.dataset.c), all = pg.querySelectorAll('input[data-k]').length, open = pg.querySelectorAll('input[data-k]:not(:checked)').length;
+      c.textContent = open || '✓'; c.classList.toggle('hot', open > 0 && c.dataset.c !== 'done'); c.classList.toggle('zero', !open && all > 0);
+    });
+    // pipeline release: step corrente evidenziato
+    const ps = [...$('pipe').querySelectorAll('.item')], pd = ps.filter(i => i.classList.contains('done')).length;
+    ps.forEach(i => i.classList.remove('now'));
+    const cur = ps.find(i => !i.classList.contains('done')); if (cur) cur.classList.add('now');
+    $('pipeT').textContent = pd === ps.length ? '🎉 release completata' : pd + ' / ' + ps.length + ' step';
+    $('pipeB').style.width = (pd / ps.length * 100) + '%';
+    // prossime azioni = prime voci aperte di release / da fare / lancio (pipeline esclusa)
+    const nx = [];
+    ['rel', 'todo', 'play'].forEach(p => $('p-' + p).querySelectorAll('.item').forEach(it => {
+      const b = it.querySelector('input[data-k]');
+      if (b && !b.checked) nx.push({ it, p, t: (it.querySelector('b') || it).textContent.trim() });
+    }));
+    $('nextList').innerHTML = nx.length ? nx.slice(0, 7).map((n, i) => `<div class="nx" data-nx="${i}"><i class="dot"></i><div><b>${esc(n.t.slice(0, 90))}</b><span>${PAGES[n.p]}</span></div></div>`).join('')
+      + (nx.length > 7 ? `<div class="xs mu" style="padding:6px 10px">+ altre ${nx.length - 7} voci aperte</div>` : '')
+      : '<div class="mu sm" style="padding:10px">🎉 niente in sospeso</div>';
+    $('nextList').querySelectorAll('[data-nx]').forEach(el => el.onclick = () => {
+      const n = nx[+el.dataset.nx]; go(n.p, true);
+      setTimeout(() => { n.it.scrollIntoView({ behavior: 'smooth', block: 'center' }); n.it.classList.remove('flash'); void n.it.offsetWidth; n.it.classList.add('flash'); }, 30);
+    });
   }
-  update();
+
+  // ---------- note: contatore caratteri ----------
+  document.querySelectorAll('.cpbox').forEach(bx => {
+    const cc = bx.querySelector('.cc'), pre = bx.querySelector('pre'); if (!cc) return;
+    const body = pre.textContent.replace(/<\/?[a-z]{2}-[A-Z]{2}>/g, '').trim(), n = body.length, mx = +cc.dataset.max || 0;
+    cc.textContent = mx ? n + ' / ' + mx : n + ' caratteri'; cc.classList.toggle('over', mx && n > mx);
+  });
+
+  // ---------- ricerca globale ----------
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function cerca() {
+    const q = norm($('q').value.trim());
+    document.body.classList.toggle('searching', !!q);
+    document.querySelectorAll('.nohit').forEach(e => e.classList.remove('nohit'));
+    if (!q) return;
+    let hits = 0;
+    document.querySelectorAll('.page').forEach(pg => {
+      if (pg.id === 'p-dash') { pg.classList.add('nohit'); return; }
+      let pageHit = false;
+      pg.querySelectorAll('.card, .rel, .note, .road > .card').forEach(cd => {
+        const its = cd.querySelectorAll('.item');
+        if (its.length) {
+          let any = false;
+          its.forEach(it => { const ok = norm(it.textContent).includes(q); it.classList.toggle('nohit', !ok); if (ok) { any = true; hits++; } });
+          if (!any && !norm((cd.querySelector('h3,.rel-h') || cd).textContent).includes(q)) cd.classList.add('nohit');
+          else { pageHit = true; if (!any) its.forEach(it => it.classList.remove('nohit')); }
+        } else if (!norm(cd.textContent).includes(q)) cd.classList.add('nohit');
+        else { pageHit = true; hits++; }
+      });
+      pg.classList.toggle('nohit', !pageHit);
+    });
+    $('srchInfo').innerHTML = hits ? `<b>${hits}</b> risultati per “${esc($('q').value.trim())}” — <a href="#" onclick="$('q').value='';cerca();return false">cancella</a>`
+                                   : `nessun risultato per “${esc($('q').value.trim())}”`;
+  }
+  $('q').addEventListener('input', cerca);
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); $('q').focus(); }
+    if (e.key === 'Escape' && document.activeElement === $('q')) { $('q').value = ''; cerca(); $('q').blur(); }
+  });
+  $('hd').checked = localStorage.getItem('pb_hd') === '1';
+  document.body.classList.toggle('hide-done', $('hd').checked);
+  $('hd').onchange = () => { document.body.classList.toggle('hide-done', $('hd').checked); localStorage.setItem('pb_hd', $('hd').checked ? '1' : '0'); };
 
   // ---------- generatore JSON messaggi ----------
   const F = id => document.getElementById(id);
@@ -621,22 +993,25 @@
     ann_1:      {titolo:'NUOVO PERSONAGGIO', testo:'Un nuovo fighter sta arrivando nella sala giochi... resta sintonizzato!', tipo:'banner', una:true},
     ev_season:  {titolo:'RESET STAGIONE', testo:'La classifica si azzera lunedì! Scala i rank prima che sia troppo tardi.', tipo:'all'}
   };
-  function tpl(id){ 
+  function tpl(id){
     const o = Object.assign({}, TPLS[id]);
     F('tpl-out').innerHTML = '// Firebase → system → + → chiave "' + esc(id) + '" → incolla:\n'
       + esc(JSON.stringify(o, null, 2)) + copyBtn('tpl-out');
     bindCopy();
   }
   function copyBtn(pid){ return '<button class="copy" data-pre="'+pid+'">COPIA</button>'; }
-  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function bindCopy(){
     document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
       const pre = document.getElementById(b.dataset.pre);
-      const txt = pre.innerText.replace(/^\/\/.*\n/, '').replace('COPIA\n','').trim();
-      navigator.clipboard.writeText(txt); b.textContent = '✅ OK';
+      const txt = pre.innerText.replace(/^\/\/.*\n/, '').replace('COPIA\n','').replace(/COPIA$/,'').trim();
+      copia(txt, 'JSON copiato ✓'); b.textContent = '✅ OK';
       setTimeout(() => b.textContent = 'COPIA', 1500);
     });
   }
+
+  update();
+  go(location.hash.slice(1) || 'dash');
 </script>
 </body>
 </html>
