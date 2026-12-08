@@ -364,10 +364,12 @@
           <div><label class="f">Monete &gt;</label><input id="spM" type="number" value="30000"></div>
           <div><label class="f">Livello &gt;</label><input id="spL" type="number" value="30"></div>
           <div><label class="f">Miglior colpo &gt;</label><input id="spB" type="number" value="2100"></div>
+          <div><label class="f">Salto monete/giorno &gt;</label><input id="spD" type="number" value="2000"></div>
         </div>
+        <div id="spBase" class="help" style="margin:8px 0"></div>
         <button class="btn wide" onclick="scanSp()">Scansiona tutti i giocatori</button>
         <div id="spList" style="margin-top:14px"></div>
-        <div class="help">In beta nessuno può legittimamente superare queste soglie. Rileva chi spinge valori impossibili su <code>users/{uid}</code> — chi bara "basso" senza gonfiare le stat resta invisibile.</div>
+        <div class="help">Due controlli: <b>totali impossibili</b> (sopra soglia) e <b>salto impossibile</b> — ogni scansione salva le monete di tutti: chi cresce più di X/giorno dalla scansione precedente è un cheater quasi certo (nessuna fonte legit dà più di ~1200 in un colpo). Il salto si attiva dalla seconda scansione. Chi bara "basso" senza gonfiare le stat resta invisibile.</div>
       </div>
     </section>
 
@@ -997,6 +999,12 @@ async function scanSp() {
   const tM = +$("spM").value || 30000;
   const tL = +$("spL").value || 30;
   const tB = +$("spB").value || 2100;
+  const tD = +$("spD").value || 2000;
+  const prev = JSON.parse(localStorage.pkaSpPrev || "null");
+  const giorni = prev && prev.ts ? Math.max(0.5, (Date.now() - prev.ts) / 864e5) : 0;
+  $("spBase").textContent = prev
+    ? "baseline del " + new Date(prev.ts).toLocaleString("it-IT") + " — salto: >" + tD + " monete/giorno = impossibile"
+    : "nessuna baseline: questa scansione la crea — il check del salto parte dalla prossima";
   const sosp = [];
   for (const p of players) {
     const why = [];
@@ -1004,9 +1012,16 @@ async function scanSp() {
     if (p.liv > tL) why.push("LV " + p.liv);
     if (p.migliore > tB) why.push("🥊 " + p.migliore);
     if (p.charLv > 20) why.push("char LV" + p.charLv);
+    if (prev && prev.u && prev.u[p.uid] != null) {
+      const d = (p.monete || 0) - prev.u[p.uid];
+      if (d > tD * giorni) why.push("📈 +" + d.toLocaleString("it-IT") + " in " + (giorni < 1 ? Math.round(giorni * 24) + "h" : giorni.toFixed(1) + "g"));
+    }
     if (why.length) sosp.push({ p, why });
   }
   sosp.sort((a, b) => b.why.length - a.why.length);
+  const snap = { ts: Date.now(), u: {} };
+  for (const p of players) snap.u[p.uid] = p.monete || 0;
+  localStorage.pkaSpPrev = JSON.stringify(snap);
   el.innerHTML = sosp.length
     ? `<div class="sm mu" style="margin-bottom:8px">${sosp.length} sospetti su ${players.length} giocatori</div>` +
       sosp.map(s => `<div class="li" style="cursor:default"><div class="av">🕵️</div><div class="grow">
