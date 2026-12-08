@@ -355,7 +355,7 @@
   <div class="card"><h3>🛠️ Operazioni frequenti</h3>
     <h4>Cambiare versione (ogni upload Play) — 3 step SEMPRE</h4>
     <div class="kv">
-      <b>1. Unity</b><span>Project Settings → Player → <code>bundleVersion</code> (es. 0.1.1 → 0.1.2) + <code>AndroidBundleVersionCode</code> +1 — il code DEVE crescere a ogni upload o Play rifiuta</span>
+      <b>1. Unity</b><span>Project Settings → Player → Android → Other Settings → Identification: <code>Version</code> (es. 0.1.2) + <code>Bundle Version Code</code> +1 — il code DEVE crescere a ogni upload o Play rifiuta. ⚠️ SEMPRE dentro l'editor: modificare ProjectSettings.asset da file mentre Unity e' aperto viene sovrascritto (AAB esce col code vecchio — successo sulla 0.1.2)</span>
       <b>2. In gioco</b><span><code>TextVersioneGame</code> in Setting mostra la versione da solo</span>
       <b>3. Firebase</b><span>SEMPRE dopo la pubblicazione: <code>system/minVer</code> = la nuova versione (es. "0.1.2") → i tester su build vecchie vengono bloccati col pannello AGGIORNAMENTO finche' non aggiornano dallo store. REGOLA: si fa a OGNI release, mai dimenticare</span>
     </div>
