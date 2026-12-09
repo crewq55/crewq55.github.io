@@ -394,7 +394,28 @@
         <li><span><b>Sfida amici non conta più il rank</b> — i match amici usano la pipeline "ranked" dell'engine online e finivano nei punti/W/L/missioni: ora contano solo gli achievements, come da design</span></li>
         <li><span><b>Stessa macchina nei match online</b> — la scelta era dal rank di ognuno (tu vedevi classica, l'amico Gold vedeva orologio): ora hash del match id → stessa macchina sui due client, casuale a ogni partita (offline resta dal rank)</span></li>
         <li><span><b>NOVITÀ — AURE del fighter</b> — al PERFECT la cam orbita attorno al personaggio che si carica (posa power-up, speed lines, suono), arriva dietro le spalle e lo segue nel pugno. 5 aure: FIAMMA (gratis), TEMPESTA 20k, FULMINE 30k, GLACIA 40k, DIVINA 50k — tab AURE nel pannello avatar, sync al nemico (campo <code>aur</code>) e al cloud (<code>aura</code>/<code>auraown</code>). Fix: nemico gigante (le bounds contavano le particelle)</span></li>
+        <li><span><b>Tab AURE rifatto</b> — immagini vere (<code>Resources/AuraChar</code>), carte arrotondate con bordo del colore dell'aura, pill "ON" sull'equipaggiata, ordine GLACIA→FIAMMA→TEMPESTA→FULMINE→DIVINA. Tap sull'aura in vetrina → apre lo shop; le altre → "coming soon"</span></li>
+        <li><span><b>Lo shop vende aure</b> — <code>ShopParse</code> accetta il tipo <code>aura</code>: <code>6aura9999</code> (GLACIA) in vetrina a 9999 monete, possesso via <code>PBShop_</code> + sync <code>auraown</code></span></li>
+        <li><span><b>NOVITÀ — Pannello COLLECTION (maestria)</b> — ogni personaggio: 3 partite ranked completate → sblocchi il lucchetto e riscuoti <b>+250 monete</b>. Tutti i 5 riscossi → forziere: <b>+5000</b> + <b>cornice DRAGO esclusiva</b>. Click sul forziere chiuso = vetrina premi. Contatori sync cloud (<code>collw</code>), Dias escluso ("presto")</span></li>
+        <li><span><b>Pallini notifica</b> — rosso su <code>ImageProfil</code> e sul tab AURAS finché non vedi le aure (<code>PBAuraSeen</code>); su <code>ButtonAvatarCollection</code> finché c'è un riscatto da fare</span></li>
+        <li><span><b>Bot: solo GLACIA da Silver</b> — i bot IA non usano aure in Bronzo; da Silver in su possono avere GLACIA (mai le altre). I giocatori veri online mostrano l'aura equipaggiata</span></li>
+        <li><span><b>lb: Permission denied RISOLTO</b> — la regola accetta solo +1 win/+60pt per write: valori locali "avanti" = push negato PER SEMPRE. Ora il pull ADOTTA i valori cloud e il push si auto-ripara: rilegge <code>leaderboard/{uid}</code> dopo un rifiuto → il push successivo passa</span></li>
+        <li><span><b>Push monete a rate</b> — Firebase accetta max +3000/salvataggio: riscatti grossi (es. 5000) brickavano il sync. Ora salvano a rate (+2900 ogni ~22s) finché il cloud è in pari — vale anche per i codici regalo</span></li>
+        <li><span><b>Crash fix</b> — <code>outlineWidth</code> su TMP appena creato = materiale nullo → NRE (CollectionPanel, RankedPanel): ora Shadow + guardia <code>items.Count==0</code>. Testi creati da codice senza font = invisibili → font preso dalla scena</span></li>
+        <li><span><b>Test code rimosso</b> — niente più F10/<code>GokuTest</code>/<code>PBAuraTest</code>: l'aura scatta solo su PERFECT con aura posseduta+equipaggiata, anche in editor</span></li>
       </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+Beta v0.1.3 — FIGHTER AURAS! On a PERFECT punch the camera
+orbits your fighter while it powers up — 5 auras to unlock,
+GLACIA already in the weekly shop. NEW Collection panel:
+play 3 ranked matches with each character to unlock rewards
+— clear all 5 to open the chest: 5,000 coins + exclusive
+DRAGON frame! Plus leaderboard &amp; sync fixes.
+&lt;/en-US&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>Hi! Beta v0.1.3 is out — update from the Play Store (Manage apps → PunchKing Arcade → Update) or open: https://play.google.com/store/apps/details?id=com.crewq55.pungiball
+What's new: ① AURAS — land a PERFECT hit and watch your fighter power up while the camera orbits: 5 auras, GLACIA already in the weekly shop ② COLLECTION panel — play 3 ranked matches with each character, claim +250 coins each; collect all 5 and open the chest: 5,000 coins + the exclusive DRAGON frame ③ red dots now flag new stuff (profile → auras) ④ Silver+ bots can rock the icy aura ⑤ big leaderboard/sync fixes — W/L should stop resetting. Keep the feedback coming — please stay opted in!</pre></div>
     </div>
   </div>
 
