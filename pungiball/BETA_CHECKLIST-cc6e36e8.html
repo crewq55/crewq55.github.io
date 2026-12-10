@@ -288,8 +288,8 @@
       <div class="eyebrow">Command Center · closed beta Alpha</div>
       <h1>PunchKing Arcade</h1>
       <div class="chips">
-        <span class="chip gr">● v0.1.2 LIVE ai tester</span>
-        <span class="chip gd">◐ v0.1.3 in preparazione</span>
+        <span class="chip gr">● v0.1.3 LIVE ai tester</span>
+        <span class="chip gd">◐ v0.1.4 in preparazione</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -383,7 +383,25 @@
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.3</span><span class="st old">IN PREPARAZIONE</span><span class="meta">code 4 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.4</span><span class="st old">IN PREPARAZIONE</span><span class="meta">code 5 · Alpha</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>Aura nemica a senso unico RISOLTO</b> — <code>aur</code> si scriveva solo nella queue al matchmaking e restava congelata nel nodo match: chi equipaggiava/comprava DOPO essere entrato in coda restava invisibile all'avversario. Ora <code>aur{lato}</code> si ripubblica a <code>rdy</code> e a ogni punteggio (<code>ScriviMio</code>), e <code>Leggi</code> rilegge l'aura nemica a OGNI poll → arriva sempre prima del suo pugno</span></li>
+        <li><span><b>Nota test W/L "fermi a 13"</b> — era il blocco <code>lb</code> delle build vecchie (delta &gt;1 = negato per sempre): già risolto in 0.1.3 dal self-heal, serve solo la build nuova installata su entrambi i telefoni. I valori congelati riprendono a salire; i numeri veri persi = edit manuale <code>leaderboard/{uid}</code> in Firebase</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+Beta v0.1.4 — hotfix: your opponent's aura now shows
+correctly even if they equipped it after matchmaking.
+&lt;/en-US&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>Hi! Beta v0.1.4 is out — quick hotfix: your opponent's aura now shows correctly during the match even if they equipped it at the last second. Also, your W/L and league badge on the leaderboard update properly again — the numbers resume from where they were. Keep testing!</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.3</span><span class="st live">LIVE</span><span class="meta">code 4 · Alpha · 10/12</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
