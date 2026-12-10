@@ -388,16 +388,21 @@
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
         <li><span><b>Aura nemica a senso unico RISOLTO</b> — <code>aur</code> si scriveva solo nella queue al matchmaking e restava congelata nel nodo match: chi equipaggiava/comprava DOPO essere entrato in coda restava invisibile all'avversario. Ora <code>aur{lato}</code> si ripubblica a <code>rdy</code> e a ogni punteggio (<code>ScriviMio</code>), e <code>Leggi</code> rilegge l'aura nemica a OGNI poll → arriva sempre prima del suo pugno</span></li>
-        <li><span><b>Nota test W/L "fermi a 13"</b> — era il blocco <code>lb</code> delle build vecchie (delta &gt;1 = negato per sempre): già risolto in 0.1.3 dal self-heal, serve solo la build nuova installata su entrambi i telefoni. I valori congelati riprendono a salire; i numeri veri persi = edit manuale <code>leaderboard/{uid}</code> in Firebase</span></li>
-        <li><span><b>⚠️ REGOLE FIREBASE DA RIPUBBLICARE — classifica congelata al reset settimanale</b> — la clausola di reset richiedeva <code>data.hasChild('pw')</code>: le righe scritte PRIMA che esistesse <code>pw</code> non ce l'hanno → al cambio settimana <code>w=0 &lt; cloud</code> = negato per sempre (tutti congelati ai valori di fine settimana, lega <code>lg</code> stantia inclusa). Ora il check è solo <code>newData.hasChild('pw')</code> → righe senza <code>pw</code> si sbloccano da sole al primo push. Copiare la regola da <code>regole_firebase.txt</code> (o FIREBASE_REGOLE.html) → pubblica in Firebase Console</span></li>
+        <li><span><b>W/L congelati RISOLTO (bug <code>m</code>)</b> — il campo <code>m</code> (record match del periodo) è monotono nella regola: se il pref locale era più basso del cloud (wipe/reinstall/altro device) OGNI write era negata per sempre. Ora Pull e self-heal adottano anche <code>m</code>/<code>mw</code> dal cloud → auto-sblocco. ⚠️ Le righe già congelate vanno sbloccate a mano in Console: <code>leaderboard/{uid} → m → 0</code> (INVIO per salvare) — fatto per TheKing, FranceBoss da fare</span></li>
+        <li><span><b>Vittorie "mangiate" RISOLTO (loop rate-limit)</b> — la regola accetta <code>p</code> in crescita solo ogni ≥20s: una vittoria pushata troppo presto = negato → self-heal adottava il cloud → la win spariva → la write di riparazione riapriva la finestra → loop infinito (w ferma, l che sale). Ora l'adozione scatta solo se i locali sono DAVVERO fuori cap (+30w/+30l/±120p): un deny da rate-limit conserva i valori e riprova al giro dopo</span></li>
+        <li><span><b>Classifica auto-refresh 60s</b> — a pannello aperto ricarica la classifica ogni 60s con countdown su <code>TimeRefreshClassifica</code> (testo già in scena); la tua riga mostra sempre i valori locali in tempo reale</span></li>
+        <li><span><b>Login offline non cancella più la sessione</b> — aprire il gioco SENZA rete faceva fallire il refresh → <code>Esci()</code> cancellava token+refresh → al rientro online login Google da rifare. Ora <code>NO_CONNECTION</code>/5xx conserva la sessione ed entra nel menu offline (refresh pigro riprova da solo); <code>Esci()</code> solo se Firebase rifiuta il refresh (token morto)</span></li>
+        <li><span><b>REGOLE FIREBASE PUBBLICATE ✅</b> — reset classifica senza <code>data.hasChild('pw')</code>, tetti 50000/500/500, regole <code>match.aura</code>/<code>aurb</code> (prima write-once per <code>"$other"</code>: avrebbero bloccato il ripublish aura e i patch multi-campo rdy/pa), <code>ts</code> aggiornato</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
-Beta v0.1.4 — hotfix: your opponent's aura now shows
-correctly even if they equipped it after matchmaking.
+Beta v0.1.4 — hotfix: opponent's aura now shows even if
+equipped after matchmaking; leaderboard W/L and league
+update correctly again; leaderboard auto-refreshes every
+60s; launching the game offline no longer logs you out.
 &lt;/en-US&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
-<pre>Hi! Beta v0.1.4 is out — quick hotfix: your opponent's aura now shows correctly during the match even if they equipped it at the last second. Also, your W/L and league badge on the leaderboard update properly again — the numbers resume from where they were. Keep testing!</pre></div>
+<pre>Hi! Beta v0.1.4 is out — quick hotfix: your opponent's aura now shows correctly even if they equipped it at the last second. The leaderboard is fixed for good: W/L and league badge update properly (wins are no longer eaten) and the panel auto-refreshes every 60 seconds. Also, opening the game without internet no longer kicks you out of your account. Keep testing!</pre></div>
     </div>
   </div>
 
