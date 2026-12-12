@@ -289,7 +289,7 @@
       <h1>PunchKing Arcade</h1>
       <div class="chips">
         <span class="chip gr">● v0.1.3 LIVE ai tester</span>
-        <span class="chip gd">◐ v0.1.4 in upload · v0.1.5 in preparazione</span>
+        <span class="chip gd">◐ v0.1.4 in upload · v0.1.5 in build</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -389,17 +389,21 @@
       <ul class="fx">
         <li><span><b>NOVITÀ — Il tuo fighter vive nel menu</b> — il personaggio selezionato sta in piedi dietro i bottoni con la sua <b>IdleMenu</b> in loop e ogni ~10s fa il <b>SalutoMenu</b> (crossfade 0,25s, poi torna all'idle). Reso via <code>MenuChar3D</code>: camera dedicata su layer 8 → RenderTexture → <code>RawImage3Dmenu</code> (già in scena, primo figlio di PanelMenu). Si aggiorna da solo al cambio personaggio, camera accesa solo a pannello visibile, modello spawnato lontano da AnteprimaChar. Campi Inspector: <code>idleMenu</code>/<code>salutoMenu</code> da assegnare + <code>yaw</code>/<code>zoom</code>/<code>offsetY</code>/<code>salutoOgni</code>/<code>fade</code></span></li>
         <li><span><b>NOVITÀ — Ranked Platino+ = meglio delle 3</b> — se almeno uno dei due è Platinum o più (<code>RankedPanel.RankDi ≥ 3</code>), il match si vince a <b>round</b>: ogni colpo confrontato 1-a-1, chi fa più punti prende il round; servono <b>3 round vinti</b> (2-1, 3-0...). <b>Pari = colpo ripetuto</b> negli slot extra <code>pa3..pa6</code> (max 7 tentativi, poi decide il totale). In match i pallini ContaPugni diventano <b>verde/rosso/grigio</b> (vinto/perso/pari) e in FineBattaglia i numeri di ogni colpo prendono gli stessi colori. Anti-quit: <code>st=done</code> prematuro letto dall'altro lato = resa → vince chi resta (<code>Stato.ResaPrematura</code>). Flag derivato dal nodo (<code>rka/rkb</code> senza <code>rnd</code>) → uguale su entrambi i client, <b>zero cambi regole Firebase</b></span></li>
+        <li><span><b>NOVITÀ — Cornice oro sulla barra timing</b> — il Led delle zone di colpo ora ha la cornice dorata (<code>Resources/Barre/cornice.png</code>) montata in 3 quad: ali intatte + fascia centrale stirata → le punte non si deformano mai. Regolabile da Inspector (<code>corniceH</code>/<code>cornicePunta</code>/<code>corniceExtra</code>); senza texture torna il vecchio bordo azzurro</span></li>
+        <li><span><b>UI — LIVE torneo + back Eventi</b> — il bottone torneo non pulsa più tutto: il <b>LIVE</b> rosso pulsante sta sul nuovo <code>TextLivePulsa</code> (on lun-sab, spento la domenica, torna lunedì da solo). Nuovo <code>ButtonBackMenus</code> in PanelEvent = back esplicito al menu (con lobby sfida viva vale la guardia: si esce solo coi suoi bottoni). ButtonSfidaGiftCode spostato in PanelEvent</span></li>
+        <li><span><b>FIX — Pulsanti sfida/shop morti</b> — se in scena manca un testo agganciato in <code>Start()</code> (es. <code>TimeTorneoButton</code> tolto da ButtonVaiMissioniStelle), <code>TextOf</code> tirava NullReference e uccideva <code>MenuButtons.Start</code> a metà: <code>SfidaAmici</code>/<code>ShopMenu</code>/<code>MissioniStelle</code>/<code>Beta7giorni</code>/<code>Collection</code>/<code>AdsFree</code> non partivano mai (Buttonfriendadd e shop non aprivano). Ora <code>TextOf</code> accetta oggetti assenti → Start sempre completo</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
-Beta v0.1.5 — your selected fighter now lives in the main
-menu: idles behind the buttons and waves at you every
-~10 seconds. NEW: Platinum+ ranked matches are now
-best-of-3 rounds — each punch is a round, ties get
-re-punched. Green/red dots show who's taking each round.
+Beta v0.1.5 — your fighter now lives in the main menu:
+idles behind the buttons and waves every ~10 seconds.
+Platinum+ ranked is best-of-3 rounds (ties re-punched,
+green/red dots per round). Gold arcade frame on the
+punch bar, LIVE badge on the tournament button, and
+fixes for friend-challenge and shop panels not opening.
 &lt;/en-US&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
-<pre>Hi! Beta v0.1.5 is out — your selected fighter now stands in the main menu behind the buttons, idling in 3D and waving every few seconds. BIG: if you or your opponent is Platinum+, ranked is now best-of-3 rounds — every punch is a round (ties are re-punched), green/red dots show who's winning each one. Tell us if it feels right!</pre></div>
+<pre>Hi! Beta v0.1.5 is out — your fighter stands in the main menu idling in 3D and waving every few seconds. Platinum+ ranked is now best-of-3 rounds (ties re-punched, green/red dots per round). Plus: gold arcade frame on the punch bar, a LIVE badge while the tournament runs, and fixes for friend-challenge and shop panels that wouldn't open. Tell us what you think!</pre></div>
     </div>
   </div>
 
