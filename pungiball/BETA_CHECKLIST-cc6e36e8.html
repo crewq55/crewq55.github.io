@@ -419,18 +419,23 @@ terms are published. Online services use Firebase with strict access rules
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
         <li><span><b>COMPATIBILITÀ — ARMv7 (device a 32 bit)</b> — aggiungere <b>ARMv7</b> ai Target Architectures (Player Settings → Android) affianco ad ARM64: il <b>Redmi A3</b> e simili girano Android a 32 bit e il Play Store li marcava "disponibile solo per gli altri tuoi dispositivi". ARM64 resta per i moderni, ARMv7 copre i 32-bit</span></li>
-        <li><span><b>RESISTENZA — icona</b> — la riga boost in CharSelect ora ha la sua icona (<code>Assets/immag/CharPng/BoostBoost.png</code>) caricata come 4ª di <code>iconeStat</code>, stesso slot delle altre stat</span></li>
-        <li><span><b>RESISTENZA — testi scena preservati</b> — <code>UiLang</code> non riscrive più la descrizione di <code>AllStatRabbia</code> (tolto <code>st_desc_rag</code> dalle chiavi auto-tradotte): il testo resta quello messo in scena a mano</span></li>
+        <li><span><b>FIX ONLINE — sfida amici + ranked</b> — orologio server letto come ora locale (in Italia ogni codice amico "scaduto") + regola Firebase <code>aurb</code> che negava OGNI creazione match. <b>Regole v3 pubblicate</b>. Matchmaking ranked <b>LIBERO in beta</b> (fascia ±1 lega disattivata — con 12 tester nessuno si troverebbe; riattivare al lancio)</span></li>
+        <li><span><b>FIX TORNEO</b> — la domenica la classifica finale crashava (<code>s3</code> inesistente): restavano i placeholder della scena. Ora podio e classifica veri</span></li>
+        <li><span><b>BILANCIAMENTO</b> — tetto punteggio continuo per livello char (lv1=1010 → lv30=1340, niente più salto a scaglioni) · bot IA con livello per lega (Bronze 1 → Master 7-10) · RESISTENZA più cara (tier 5k→35k) · 18 consigli in ricerca avversario (tutte le stat + strategia)</span></li>
+        <li><span><b>RESISTENZA — icona</b> — la riga boost in CharSelect ora ha la sua icona (<code>Assets/immag/CharPng/BoostBoost.png</code>) caricata come 4ª di <code>iconeStat</code>, stesso slot delle altre stat. ⚠️ Assegnare le 4 sprite nell'Inspector (Size 4) per la build</span></li>
+        <li><span><b>RESISTENZA — testi scena preservati</b> — <code>UiLang</code> non riscrive più la descrizione di <code>AllStatRabbia</code>: il testo resta quello messo in scena a mano</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
-Beta v0.1.6 — compatibility fix: the game now runs on
-32-bit Android devices too (e.g. Redmi A3). Endurance
-stat icon added to character stats; stat description
-texts kept as designed.
+Beta v0.1.6 — big update: online PvP and friend
+challenges fixed (matchmaking is open across all
+ranks during beta — test it with your friends!),
+tournament final standings fixed, smoother score
+curve by character level, bot levels now match
+their league, 32-bit Android support (e.g. Redmi A3).
 &lt;/en-US&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
-<pre>Hi! Beta v0.1.6 is out — mainly a compatibility fix: the game now supports 32-bit Android devices (like the Redmi A3), so more of you can install it. Small polish too: the new Endurance stat got its icon in the character screen. Keep the feedback coming!</pre></div>
+<pre>Hi! Beta v0.1.6 is a big one — online PvP and friend challenges now actually work (during beta matchmaking pairs ANY rank, so challenge each other!), the final tournament standings show real results, scores grow smoothly with character level, and bots match their league's level. Plus 32-bit devices (like Redmi A3) are now supported. Please test the online matches and keep the feedback coming — thank you!</pre></div>
     </div>
   </div>
 
