@@ -170,6 +170,8 @@
   .dw-h h3 { font-size:17px; flex:1; }
   .dw .x { all:unset; cursor:pointer; width:32px; height:32px; border-radius:8px; display:grid; place-items:center; background:var(--p3); color:var(--mu); font-size:16px; }
   .meta-grid { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; font-size:13px; margin-bottom:14px; }
+  .ed-sect { font-size:12px; color:var(--mu); text-transform:uppercase; letter-spacing:.6px; margin:14px 0 8px; }
+  .edta { font-family:ui-monospace,Consolas,monospace; font-size:12px; resize:vertical; }
   .meta-grid span:nth-child(odd) { color:var(--mu); font-size:12px; }
   .meta-grid span { word-break:break-all; }
   .bubble { background:var(--p2); border:1px solid var(--ln); border-radius:12px; padding:12px 14px; white-space:pre-wrap; margin-bottom:12px; font-size:14px; }
@@ -932,7 +934,8 @@ async function loadPl() {
     const nCr = crash ? Object.keys(crash).filter(k => k !== "n" && crash[k] && typeof crash[k] === "object").length : 0;
     players.push({ uid: u, n: p.name || "(guest)", liv: +p.liv || 1,
                    exp: +p.exp || 0, monete: +p.monete || 0, best,
-                   migliore: +p.migliore || 0, charLv, crash, nCr, crTot: crash && +crash.n || 0 });
+                   migliore: +p.migliore || 0, charLv, crash, nCr, crTot: crash && +crash.n || 0,
+                   raw: p });
   }
   setN("pl", players.length);
   plLoaded = true; plTs = Date.now();
@@ -968,7 +971,9 @@ function apriPl(i) {
       <span>Char top</span><span>${esc(p.best || "—")}</span>
       <span>Crash</span><span>${p.nCr ? `${p.nCr} salvati (${p.crTot} totali visti) <button class="cp" onclick="vaiCrashPl(${i})">vedi crash →</button>` : "nessuno"}</span>
     </div>
-    <label class="f">Motivo sanzione (lo vede il giocatore)</label>
+    <div class="ed-sect">✏️ Dati completi — modifica e salva <span class="xs">(char_* = owned:lv:forza:focus:rabbia:boost:energia)</span></div>
+    <div id="plEdit">${empty("carico…", "⏳")}</div>
+    <label class="f" style="margin-top:14px">Motivo sanzione (lo vede il giocatore)</label>
     <input id="plMot" placeholder="es. cheating">
     <label class="f" style="margin-top:10px">Giorni sospensione</label>
     <input id="plGg" type="number" value="7" min="1">
@@ -976,6 +981,73 @@ function apriPl(i) {
       <button class="btn g grow" onclick="banPl(${i}, true)">Sospendi</button>
       <button class="btn red grow" onclick="banPl(${i}, false)">Ban permanente</button>
     </div>`);
+  caricaEditorPl(i);
+}
+
+// ---------------- EDITOR DATI PLAYER ----------------
+// ogni campo di users/{uid} editabile (oggetti come JSON) + leaderboard/{uid}.
+// Salva = PUT completo su entrambi i nodi (admin puo' scrivere ovunque).
+async function caricaEditorPl(i) {
+  const p = players[i], el = $("plEdit");
+  if (!el) return;
+  const [u, lb] = await Promise.all([
+    db("/users/" + p.uid, "GET").catch(() => null),
+    db("/leaderboard/" + p.uid, "GET").catch(() => null)]);
+  if (!$("plEdit")) return;
+  p.raw = u || p.raw || {};
+  renderEditorPl(i, lb);
+}
+
+function renderEditorPl(i, lb) {
+  const p = players[i], u = p.raw || {};
+  const inp = (k, v, lk) => {
+    const t = typeof v === "number" ? "n" : "s";
+    return `<label class="f">${esc(k)}</label>
+      <input ${lk ? `data-lk="${esc(k)}"` : `data-k="${esc(k)}"`} data-t="${t}"
+             value="${esc(String(v ?? ""))}"${t === "n" ? ' type="number"' : ""}>`;
+  };
+  const rows = Object.keys(u).sort().map(k => {
+    const v = u[k];
+    return v && typeof v === "object"
+      ? `<label class="f">${esc(k)} <span class="xs mu">(json)</span></label>
+         <textarea class="edta" data-k="${esc(k)}" data-t="j" rows="2">${esc(JSON.stringify(v))}</textarea>`
+      : inp(k, v);
+  }).join("");
+  const rowsLb = lb ? Object.keys(lb).sort().map(k => inp(k, lb[k], true)).join("") : "";
+  $("plEdit").innerHTML = `
+    <div class="xs mu2" style="margin-bottom:6px">users/${esc(p.uid)}</div>
+    ${rows || '<div class="xs mu">nodo vuoto</div>'}
+    ${lb ? `<div class="xs mu2" style="margin:12px 0 6px">leaderboard/${esc(p.uid)}</div>${rowsLb}` : ""}
+    <div class="row" style="margin-top:10px">
+      <button class="btn grow" onclick="salvaPl(${i})">💾 Salva su Firebase</button>
+    </div>`;
+}
+
+async function salvaPl(i) {
+  const p = players[i];
+  if (!confirm("Sovrascrivere i dati di " + p.n + "?\n(PUT completo su users + leaderboard)")) return;
+  const nuovo = {}, nl = {};
+  let bad = null;
+  document.querySelectorAll("#plEdit [data-k]").forEach(el => {
+    if (bad) return;
+    try {
+      nuovo[el.dataset.k] = el.dataset.t === "n" ? (+el.value || 0)
+        : el.dataset.t === "j" ? JSON.parse(el.value || "null") : el.value;
+    } catch (e) { bad = el.dataset.k; }
+  });
+  if (bad) { toast("JSON non valido in " + bad, true); return; }
+  document.querySelectorAll("#plEdit [data-lk]").forEach(el =>
+    nl[el.dataset.lk] = el.dataset.t === "n" ? (+el.value || 0) : el.value);
+  try {
+    await db("/users/" + p.uid, "PUT", nuovo);
+    if (Object.keys(nl).length) await db("/leaderboard/" + p.uid, "PUT", nl);
+    toast("salvato ✓");
+    p.raw = nuovo;
+    p.liv = +nuovo.liv || 1; p.exp = +nuovo.exp || 0;
+    p.monete = +nuovo.monete || 0; p.migliore = +nuovo.migliore || 0;
+    p.n = nuovo.name || p.n;
+    renderPlList();
+  } catch (e) { toast(e.message, true); }
 }
 async function banPl(i, soloGg) {
   const p = players[i];
