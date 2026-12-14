@@ -289,7 +289,7 @@
       <h1>PunchKing Arcade</h1>
       <div class="chips">
         <span class="chip gr">● v0.1.3 LIVE ai tester</span>
-        <span class="chip gd">◐ v0.1.4 in upload · v0.1.5 in build · v0.1.6 in prep</span>
+        <span class="chip gd">◐ v0.1.5 online · v0.1.6 in build</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -310,17 +310,19 @@
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.2 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.6 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r012_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.2</code> · <code>Bundle Version Code 3</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_2"><span><b><span class="stp">02</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.2OFF.aab</code> (stesso nome = sovrascrive)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_3"><span><b><span class="stp">03</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>3 (0.1.2)</b>. Se dice "codice di versione 2 già utilizzato" = step 01 non preso → rifai</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_4"><span><b><span class="stp">04</span>Nome + note di rilascio</b><small>Nome <code>3 (0.1.2)</code> · note en-US pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_5"><span><b><span class="stp">05</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_6"><span><b><span class="stp">06</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.2</b>. Solo allora step 07</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_7"><span><b><span class="stp">07</span>Force update → minVer 0.1.2</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.2</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.2 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA (successo 08/12). Se capita: rimetti subito la versione precedente</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r012_8"><span><b><span class="stp">08</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.1</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.6</code> · <code>Bundle Version Code 7</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_2"><span><b><span class="stp">02</span>Target Architectures: ARMv7 + ARM64</b><small>Player Settings → Android → Other Settings → Target Architectures: spunta <b>ARMv7</b> oltre ad ARM64 — senza questo i device a 32 bit (Redmi A3) restano tagliati fuori</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_3"><span><b><span class="stp">03</span>Icone Stat → Size 4</b><small>in CharSelect (Inspector): <code>iconeStat</code> → Size <b>4</b> e assegna le 4 sprite (FORZA/FOCUS/RABBIA/RESISTENZA = <code>Assets/immag/CharPng/BoostBoost.png</code>) — senza la 4ª l'icona boost non si vede</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_4"><span><b><span class="stp">04</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.6OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_5"><span><b><span class="stp">05</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>7 (0.1.6)</b>. Se dice "codice di versione 6 già utilizzato" = step 01 non preso → rifai</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_6"><span><b><span class="stp">06</span>Nome + note di rilascio</b><small>Nome <code>7 (0.1.6)</code> · note en-US pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_7"><span><b><span class="stp">07</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_8"><span><b><span class="stp">08</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.6</b>. Solo allora step 09</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_9"><span><b><span class="stp">09</span>Force update → minVer 0.1.6</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.6</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.6 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA (successo 08/12). Se capita: rimetti subito la versione precedente</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r016_10"><span><b><span class="stp">10</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.5</code></small></span></div>
     </div>
   </div>
 
@@ -414,7 +416,7 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.6</span><span class="st old">IN PREPARAZIONE</span><span class="meta">code 7 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.6</span><span class="st old">IN BUILD</span><span class="meta">code 7 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -424,18 +426,24 @@ terms are published. Online services use Firebase with strict access rules
         <li><span><b>BILANCIAMENTO</b> — tetto punteggio ora cresce con gli UPGRADE STAT dentro il livello (lv1: 1/1/1→900, max→1010; lv30 max→1340) · bot IA con livello per lega (Bronze 1 → Master 7-10) · RESISTENZA più cara (tier 5k→35k) · 18 consigli in ricerca avversario (tutte le stat + strategia)</span></li>
         <li><span><b>RESISTENZA — icona</b> — la riga boost in CharSelect ora ha la sua icona (<code>Assets/immag/CharPng/BoostBoost.png</code>) caricata come 4ª di <code>iconeStat</code>, stesso slot delle altre stat. ⚠️ Assegnare le 4 sprite nell'Inspector (Size 4) per la build</span></li>
         <li><span><b>RESISTENZA — testi scena preservati</b> — <code>UiLang</code> non riscrive più la descrizione di <code>AllStatRabbia</code>: il testo resta quello messo in scena a mano</span></li>
+        <li><span><b>NOVITÀ — Premi ritirabili (forzieri)</b> — <code>ButtonPremioRitiraLeader</code> in PanelLeaderboardMenu: si accende con glow+badge solo se hai premi non ritirati del <b>periodo precedente</b> (rank + MAX sommati, MAX paga metà/il 1° il 40%, da <code>/premiLeader</code> o default). <code>ButtonPremioRitiraLeaderlive</code> in PanelIntroTorneo: <b>+200 monete ogni giorno in cui finisci i 10 colpi</b> + domenica il piazzamento <b>top6 = 1000/700/600/400/300/250</b>. Al click 5 monete volano a <code>ImageCoo</code> + testo "+N" (componente <code>PremioRitira</code>)</span></li>
+        <li><span><b>Cap livello char = 30</b> — <code>MaxLvChar</code>: il livello non sale oltre 30 e la lettura è clippata (save editati tipo LV73 → 30, stat → 425). <b>Fix owned Nyx</b>: il claim achievements scrive <code>PBOwned_Nyx</code> e il sync la segna posseduta (prima spariva su nuovo device)</span></li>
+        <li><span><b>Beta7giorni infinito</b> — finito il giro riparte da day1; al giorno 7 chi ha già la cornice beta prende <b>+500 monete</b> al posto suo</span></li>
+        <li><span><b>ADMIN — editor giocatori + regole v4</b> — click su un player = editor completo <code>users/{uid}</code>+<code>leaderboard/{uid}</code> con Salva (PUT). <b>Regole v4 pubblicate</b>: admin può scrivere i nodi altrui (serve all'editor)</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
 Beta v0.1.6 — big update: online PvP and friend
 challenges fixed (matchmaking is open across all
 ranks during beta — test it with your friends!),
-tournament final standings fixed, smoother score
-curve by character level, bot levels now match
-their league, 32-bit Android support (e.g. Redmi A3).
+NEW claimable prizes (leaderboard + tournament
+chests: 200 coins/day for playing, Sunday podium
+rewards), tournament final standings fixed,
+smoother score curve by character level (cap 30),
+bot levels match their league, 32-bit support.
 &lt;/en-US&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
-<pre>Hi! Beta v0.1.6 is a big one — online PvP and friend challenges now actually work (during beta matchmaking pairs ANY rank, so challenge each other!), the final tournament standings show real results, scores grow smoothly with character level, and bots match their league's level. Plus 32-bit devices (like Redmi A3) are now supported. Please test the online matches and keep the feedback coming — thank you!</pre></div>
+<pre>Hi! Beta v0.1.6 is a big one — online PvP and friend challenges now actually work (during beta matchmaking pairs ANY rank, so challenge each other!). NEW: prize chests — the leaderboard chest pays out last week's rank and TOP MAX prizes, and the tournament chest gives 200 coins for every day you finish your 10 punches (Sunday pays the top 6!). The final tournament standings now show real results, scores grow smoothly with character level, and bots match their league's level. Plus 32-bit devices (like Redmi A3) are supported. Please test the online matches and keep the feedback coming — thank you!</pre></div>
     </div>
   </div>
 
@@ -985,7 +993,7 @@ Thanks for testing — your feedback shapes the game!
     Ack: <code>PBAckU*, PBAckPerfect, PBAckMoneteUsate, PBAckSfide, PBAckInviti, PBAckTop15</code><br>
     Match: <code>PBModalita, PBOnline, PBSonoA, PBEnemy*, PBSfidaFlag, PBSfidaMode, PBSfidaInvito</code></p></div>
   <div class="card"><h3>Build</h3>
-    <p>Unity 6000.5.7f1 — IL2CPP ARM64 — minSdk 26 — <code>bundleVersion 0.1.2</code> / code 3<br>
+    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.6</code> / code 7<br>
     Repo: <code>crewq55/PUNGIBALL</code> — keystore in .gitignore ✅</p></div>
 </section>
 
