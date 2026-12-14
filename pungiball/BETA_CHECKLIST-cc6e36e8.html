@@ -289,7 +289,7 @@
       <h1>PunchKing Arcade</h1>
       <div class="chips">
         <span class="chip gr">● v0.1.3 LIVE ai tester</span>
-        <span class="chip gd">◐ v0.1.5 online · v0.1.6 in build</span>
+        <span class="chip gd">◐ v0.1.6 in revisione · v0.1.7 in build</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -310,19 +310,19 @@
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.6 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.7 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r016_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.6</code> · <code>Bundle Version Code 7</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_2"><span><b><span class="stp">02</span>Target Architectures: ARMv7 + ARM64</b><small>Player Settings → Android → Other Settings → Target Architectures: spunta <b>ARMv7</b> oltre ad ARM64 — senza questo i device a 32 bit (Redmi A3) restano tagliati fuori</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_3"><span><b><span class="stp">03</span>Icone Stat → Size 4</b><small>in CharSelect (Inspector): <code>iconeStat</code> → Size <b>4</b> e assegna le 4 sprite (FORZA/FOCUS/RABBIA/RESISTENZA = <code>Assets/immag/CharPng/BoostBoost.png</code>) — senza la 4ª l'icona boost non si vede</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_4"><span><b><span class="stp">04</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.6OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_5"><span><b><span class="stp">05</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>7 (0.1.6)</b>. Se dice "codice di versione 6 già utilizzato" = step 01 non preso → rifai</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_6"><span><b><span class="stp">06</span>Nome + note di rilascio</b><small>Nome <code>7 (0.1.6)</code> · note en-US pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_7"><span><b><span class="stp">07</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_8"><span><b><span class="stp">08</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.6</b>. Solo allora step 09</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_9"><span><b><span class="stp">09</span>Force update → minVer 0.1.6</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.6</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.6 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA (successo 08/12). Se capita: rimetti subito la versione precedente</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r016_10"><span><b><span class="stp">10</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.5</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.7</code> · <code>Bundle Version Code 8</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_2"><span><b><span class="stp">02</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (già fatto per la 0.1.6 — senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_3"><span><b><span class="stp">03</span>Icone Stat → Size 4</b><small>verifica in CharSelect (Inspector): <code>iconeStat</code> Size <b>4</b> con le 4 sprite (4ª = <code>Assets/immag/CharPng/BoostBoost.png</code>) — già fatto per la 0.1.6</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_4"><span><b><span class="stp">04</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.7OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_5"><span><b><span class="stp">05</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>8 (0.1.7)</b>. ⚠️ la 0.1.6 in revisione viene <b>superata</b>: i tester riceveranno direttamente la 0.1.7</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_6"><span><b><span class="stp">06</span>Nome + note di rilascio</b><small>Nome <code>8 (0.1.7)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_7"><span><b><span class="stp">07</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_8"><span><b><span class="stp">08</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.7</b>. Solo allora step 09</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_9"><span><b><span class="stp">09</span>Force update → minVer 0.1.7</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.7</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.7 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA (successo 08/12). Se la 0.1.6 andasse live prima: minVer 0.1.6 va bene lo stesso, poi alzi a 0.1.7</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r017_10"><span><b><span class="stp">10</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.6</code></small></span></div>
     </div>
   </div>
 
@@ -416,7 +416,42 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.6</span><span class="st old">IN BUILD</span><span class="meta">code 7 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.7</span><span class="st old">IN BUILD</span><span class="meta">code 8 · Alpha</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>NOVITÀ — Schermata selezione personaggio rifatta</b> — sfondo arena (<code>NewSfondoChar</code>) col podio disegnato, il char 3D ci sta in piedi sopra; colonna stat a destra su targhe <code>BARRA.png</code> (icona esagonale + barra colorata + valore dentro la barra), LV + <code>ButtonStatNew</code> sotto; in basso riga di <b>rombi scrollabile</b> (5 visibili, snap al selezionato); BACK esagonale + SELECT verde. Il logo del menu si spegne mentre il pannello è aperto</span></li>
+        <li><span><b>BILANCIAMENTO — max stat ribassati</b> — LV1-4=5, LV5-9=7, LV10-19=10, LV20-24=13, LV25-30=15 (prima LV5 era già 50, inarrivabile). Chi ha upgrade oltre il nuovo max sale in catena fino al suo livello "reale" alla prima apertura (accettato in beta)</span></li>
+        <li><span><b>BILANCIAMENTO — prezzi upgrade tondi</b> — ogni +1 = <code>base livello × valore</code>: base 170/250/330 a LV1-3 (maxare ≈ 5K/7.5K/10K), base <b>400</b> fissa da LV4 → scatti sempre 400/800/1200... Totali: LV4 12K, LV5-9 ~25K, LV10-19 ~54K, LV20-24 ~94K, LV25-30 ~126K. LV1→30 ≈ 1,9M. Niente più scaglione ×2/×3 né prezzi tipo 663</span></li>
+        <li><span><b>FIX anteprima char</b> — inquadratura sulle <b>ossa piedi/testa</b> combinate coi bounds mesh: Dias (idle accucciata) non sprofonda più nel podio, Kate coi codini non è tagliata in testa</span></li>
+        <li><span><b>FIX cornici podio classifica</b> — foto avatar ora figlie di <code>ImageCornicePlayer{Primo,Secondo,Terzo}</code>: la cornice senza premio si spegne via <code>Image.enabled</code> (non più SetActive, che avrebbe spento anche la foto)</span></li>
+        <li><span><b>PanelStat</b> — tap fuori dal pannello = chiudi (gli upgrade non confermati si perdono, come premere STAT)</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+Beta v0.1.7 — brand new character select screen:
+your fighter stands on the arena podium, swipe the
+diamond row to switch, stat bars on the right.
+Rebalanced upgrades: round prices, level caps
+lowered (max 30). Podium frames now fit player
+photos. Keep testing and tell us what you think!
+&lt;/en-US&gt;
+&lt;it-IT&gt;
+Beta v0.1.7 — schermata selezione personaggio
+rifatta: il tuo fighter sul podio dell'arena,
+scorri i rombi per cambiarlo, barre stat a destra.
+Upgrade ribilanciati: prezzi tondi, tetti livello
+abbassati (max 30). Cornici del podio sistemate
+sulle foto. Continuate a testare e diteci che ne
+pensate!
+&lt;/it-IT&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>Hi! Beta v0.1.7 brings a completely redesigned character select screen — your fighter now stands on the arena podium, swipe the diamond row to switch characters, and the stat bars are on the right. Upgrade prices are now round numbers and level caps were rebalanced (leveling up costs ~5K coins at LV1, up to ~126K at the top — cap is LV30). Tell us how the new screen feels!</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.6</span><span class="st old">IN REVISIONE</span><span class="meta">code 7 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -993,7 +1028,7 @@ Thanks for testing — your feedback shapes the game!
     Ack: <code>PBAckU*, PBAckPerfect, PBAckMoneteUsate, PBAckSfide, PBAckInviti, PBAckTop15</code><br>
     Match: <code>PBModalita, PBOnline, PBSonoA, PBEnemy*, PBSfidaFlag, PBSfidaMode, PBSfidaInvito</code></p></div>
   <div class="card"><h3>Build</h3>
-    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.6</code> / code 7<br>
+    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.7</code> / code 8<br>
     Repo: <code>crewq55/PUNGIBALL</code> — keystore in .gitignore ✅</p></div>
 </section>
 
