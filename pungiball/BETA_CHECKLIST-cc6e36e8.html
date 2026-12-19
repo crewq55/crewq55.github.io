@@ -289,7 +289,7 @@
       <h1>PunchKing Arcade</h1>
       <div class="chips">
         <span class="chip gr">● v0.1.3 LIVE ai tester</span>
-        <span class="chip gd">◐ v0.1.8 in revisione · v0.1.9 in build</span>
+        <span class="chip gd">◐ v0.1.9 in revisione · v0.1.10 in build</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -310,19 +310,20 @@
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.9 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.10 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r019_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.9</code> · <code>Bundle Version Code 10</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_2"><span><b><span class="stp">02</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_3"><span><b><span class="stp">03</span>Icone Stat → Size 4</b><small>verifica in CharSelect (Inspector): <code>iconeStat</code> Size <b>4</b> con le 4 sprite (4ª = <code>Assets/immag/CharPng/BoostBoost.png</code>)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_4"><span><b><span class="stp">04</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.9OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_5"><span><b><span class="stp">05</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → "Aggiungi dalla raccolta" se il bundle c'è già, oppure carica l'AAB → la tabella deve dire <b>10 (0.1.9)</b>. ⚠️ la 0.1.8 in revisione viene <b>superata</b>: i tester riceveranno direttamente la 0.1.9</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_6"><span><b><span class="stp">06</span>Nome + note di rilascio</b><small>Nome <code>10 (0.1.9)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_7"><span><b><span class="stp">07</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_8"><span><b><span class="stp">08</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.9</b>. Solo allora step 09</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_9"><span><b><span class="stp">09</span>Force update → minVer 0.1.9</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.9</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.9 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA. Se la 0.1.8 andasse live prima: minVer 0.1.8 va bene lo stesso, poi alzi a 0.1.9</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r019_10"><span><b><span class="stp">10</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.8</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.10</code> · <code>Bundle Version Code 11</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_2"><span><b><span class="stp">02</span>Regole Firebase → nodo venerdi</b><small>Firebase Console → Realtime Database → Regole: incolla <code>regole_firebase.txt</code> (c'è il nuovo nodo <code>venerdi</code>) → Pubblica. Senza questo la classifica Friday King non si salva</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_4"><span><b><span class="stp">04</span>Icone Stat → Size 4</b><small>verifica in CharSelect (Inspector): <code>iconeStat</code> Size <b>4</b> con le 4 sprite (4ª = <code>Assets/immag/CharPng/BoostBoost.png</code>)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_5"><span><b><span class="stp">05</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.10OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_6"><span><b><span class="stp">06</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → "Aggiungi dalla raccolta" se il bundle c'è già, oppure carica l'AAB → la tabella deve dire <b>11 (0.1.10)</b>. ⚠️ la 0.1.9 in revisione viene <b>superata</b>: i tester riceveranno direttamente la 0.1.10</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_7"><span><b><span class="stp">07</span>Nome + note di rilascio</b><small>Nome <code>11 (0.1.10)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_8"><span><b><span class="stp">08</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_9"><span><b><span class="stp">09</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.10</b>. Solo allora step 10</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_10"><span><b><span class="stp">10</span>Force update → minVer 0.1.10</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.10</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.10 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA. Se la 0.1.9 andasse live prima: minVer 0.1.9 va bene lo stesso, poi alzi a 0.1.10</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0110_11"><span><b><span class="stp">11</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.9</code></small></span></div>
     </div>
   </div>
 
@@ -416,7 +417,58 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.9</span><span class="st old">IN BUILD</span><span class="meta">code 10 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.10</span><span class="st new">IN BUILD</span><span class="meta">code 11 · Alpha</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>NOVITÀ — Evento FRIDAY KING</b> (<code>FridayKing</code>): ogni venerdì 10 colpi sulla macchina futuristica LV2 — contano <b>solo i PERFECT</b>. Podio + classifica del giorno (top 3, a pari merito chi li ha fatti prima), avatar/cornice/nome sempre sincronizzati dal cloud, refresh automatico ogni 60s, countdown al prossimo venerdì su <code>TimeFridayEvent</code>. Il <b>coach col fumetto</b> spiega l'evento la prima volta (2 messaggi, tap avanti) e si riapre da <code>Buttoninfovenerdi</code>. Nodo Firebase <code>venerdi/{friId}/{uid}</code> — <b>regole da pubblicare</b> (step 02)</span></li>
+        <li><span><b>NOVITÀ — Menu eventi</b> (<code>Panelpereventi</code>): <code>ButtonVaiTournament</code> apre il menu eventi — LIVE TORNEO col countdown → torneo, FRIDAY KING → classifica, BOSS BATTLE → presto. Back in catena fino a <code>PanelEvent</code>; badge rosso su Friday King quando è venerdì e hai colpi da fare</span></li>
+        <li><span><b>NOVITÀ — Orologio col drago</b>: <code>immaginemacchina3</code> sul frontale, quadrante rifatto — disco di vetro sul drago, tacche numerate e lancetta <b>sincronizzate col punteggio</b> (le tacche si accendono fino al punteggio fatto)</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+• NEW: FRIDAY KING event — every Friday,
+  10 punches where only PERFECT hits
+  count. Daily top-3 podium
+• NEW: events menu — LIVE tournament and
+  Friday King in one place
+• NEW: clock machine got its dragon art
+  and a rebuilt dial — glass, lit marks
+  and needle synced to your score
+• The coach now explains the new event
+• Various Bug Fixes
+&lt;/en-US&gt;
+&lt;it-IT&gt;
+• NOVITÀ: evento FRIDAY KING — ogni
+  venerdì, 10 colpi dove contano solo i
+  PERFECT. Podio per i top 3 del giorno
+• NOVITÀ: menu eventi — torneo LIVE e
+  Friday King in un unico posto
+• NOVITÀ: l'orologio ha la sua grafica
+  drago e il quadrante rifatto — vetro,
+  tacche accese e lancetta sincronizzate
+• Il coach ora spiega il nuovo evento
+• Correzioni varie
+&lt;/it-IT&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>**Beta v0.1.10 is OUT!**
+
+A new update is here!
+
+• **FRIDAY KING — new weekly event!** Every Friday you get 10 punches and ONLY PERFECT hits count. The day's top 3 take the podium — on a tie, whoever got there first stays on top!
+
+• **New events menu:** LIVE tournament and Friday King now live in one place.
+
+• The clock machine got its own art and a rebuilt dial — glass cover, lit marks and a needle synced to your score.
+
+Try the new update and let us know what you think. Your feedback helps us improve the game!
+
+**Thank you for playing ArcadePunchKing!**</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.9</span><span class="st old">IN REVISIONE</span><span class="meta">code 10 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -1161,7 +1213,7 @@ Thanks for testing — your feedback shapes the game!
     Ack: <code>PBAckU*, PBAckPerfect, PBAckMoneteUsate, PBAckSfide, PBAckInviti, PBAckTop15</code><br>
     Match: <code>PBModalita, PBOnline, PBSonoA, PBEnemy*, PBSfidaFlag, PBSfidaMode, PBSfidaInvito</code></p></div>
   <div class="card"><h3>Build</h3>
-    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.9</code> / code 10<br>
+    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.10</code> / code 11<br>
     Repo: <code>crewq55/PUNGIBALL</code> — keystore in .gitignore ✅</p></div>
 </section>
 
