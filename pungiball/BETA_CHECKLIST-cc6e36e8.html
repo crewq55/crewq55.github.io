@@ -422,7 +422,8 @@ terms are published. Online services use Firebase with strict access rules
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
         <li><span><b>NOVITÀ — Evento FRIDAY KING</b> (<code>FridayKing</code>): ogni venerdì 10 colpi sulla macchina futuristica LV2 — contano <b>solo i PERFECT</b>. Podio + classifica del giorno (top 3, a pari merito chi li ha fatti prima), avatar/cornice/nome sempre sincronizzati dal cloud, refresh automatico ogni 60s, countdown al prossimo venerdì su <code>TimeFridayEvent</code>. Il <b>coach col fumetto</b> spiega l'evento la prima volta (2 messaggi, tap avanti) e si riapre da <code>Buttoninfovenerdi</code>. Nodo Firebase <code>venerdi/{friId}/{uid}</code> — <b>regole da pubblicare</b> (step 02)</span></li>
-        <li><span><b>NOVITÀ — Menu eventi</b> (<code>Panelpereventi</code>): <code>ButtonVaiTournament</code> apre il menu eventi — LIVE TORNEO col countdown → torneo, FRIDAY KING → classifica, BOSS BATTLE → presto. Back in catena fino a <code>PanelEvent</code>; badge rosso su Friday King quando è venerdì e hai colpi da fare</span></li>
+        <li><span><b>NOVITÀ — Menu eventi</b> (<code>Panelpereventi</code>): <code>ButtonVaiTournament</code> (testo ora <b>EVENTI</b>, 6 lingue) apre il menu eventi — LIVE TORNEO col countdown → torneo, FRIDAY KING → classifica, BOSS BATTLE → boss. Back in catena fino a <code>PanelEvent</code>; badge rosso su Friday King quando è venerdì e hai colpi da fare</span></li>
+        <li><span><b>NOVITÀ — BOSS BATTLE</b> (<code>BossMacchina</code> + <code>BossFight</code>): la macchina orologio diventa un boss — <b>4 livelli</b> (IRON MACHINE 2 PERFECT · TICK-TOCK TITAN 3 · CLOCKWORK DRAGON 4 · TIME KING 5), 10 colpi per tentativo, tentativi illimitati, <b>livello macchina = livello boss</b> (fisso, non sale da solo). In partita: intro WARNING + nome boss, barra HP a segmenti (ogni PERFECT = -1 HP con esplosione), il boss ti provoca a ogni colpo mancato, ultimo HP = FURIA (impulso rosso di 2s, poi schermo pulito), K.O.! / HA HA HA. Nel menu: macchina che respira e batte, coach col fumetto (prima volta + <code>Buttoninfoboss</code>), <b>forziere</b> <code>Buttonpremioboss</code>: anteprima del premio se non ancora vinto, apertura animata con monete se vinto — <b>200 / 400 / 600 / 800</b> monete. Livello + forzieri presi salvati sul cloud per account (<code>users/{uid}</code>, mai due volte lo stesso forziere). Badge rosso a ogni avvio su <code>ButtonEvent</code> → <code>ButtonVaiTournament</code> → <code>ButtonBossBattle</code> finché non lo apri, e quando c'è un forziere da ritirare. Fix: il tap di fine partita non apre più <code>PanelRanked</code> per sbaglio; il panel boss non si riapre da solo dopo un riavvio dell'app</span></li>
         <li><span><b>NOVITÀ — Orologio col drago</b>: <code>immaginemacchina3</code> sul frontale, quadrante rifatto — disco di vetro sul drago, tacche numerate e lancetta <b>sincronizzate col punteggio</b> (le tacche si accendono fino al punteggio fatto)</span></li>
         <li><span><b>NOVITÀ — SALA TROFEI</b> (<code>Trofei</code>): <code>ButtonTrofei</code> apre la sala — <b>porte metalliche che si aprono</b> con stemma King e musica dedicata a volume basso (riparte da zero a ogni ingresso, la musica menu riprende all'uscita). <b>16 targhette</b>: 6 leghe (Bronze→Master, King = coming soon), 6 imprese (10 match ranked vinti, 50 e 100 perfect, colpo 1200+ al torneo, torneo live vinto, livello 15) e 3 coming soon. Chiusi = silhouette ricalcate con requisito e progresso <code>x/y</code>; pronti = contorno pulsante "TOCCA PER SBLOCCARE" — <b>si sbloccano solo col tap</b>: volo al centro, carica con tremolio e scintille risucchiate, esplosione di luce + raggi dorati. <b>Salvati sul cloud per account</b> (<code>users/{uid}.trf</code>, unione tra device); badge rosso sul bottone quando c'è un trofeo da riscattare</span></li>
       </ul>
@@ -431,28 +432,28 @@ terms are published. Online services use Firebase with strict access rules
 • NEW: FRIDAY KING event — every Friday,
   10 punches where only PERFECT hits
   count. Daily top-3 podium
-• NEW: events menu — LIVE tournament and
-  Friday King in one place
+• NEW: BOSS BATTLE — the machine turns
+  into a boss! 4 levels, coin chests
 • NEW: TROPHY ROOM — 16 trophies to claim
-  with epic unlock animations, saved
-  to your account
-• NEW: clock machine got its dragon art
-  and a rebuilt dial synced to your score
-• The coach now explains the new event
+  with epic unlock animations
+• NEW: EVENTS menu — LIVE tournament,
+  Friday King and Boss Battle
+• NEW: clock machine dragon art and dial
+  synced to your score
 • Various Bug Fixes
 &lt;/en-US&gt;
 &lt;it-IT&gt;
 • NOVITÀ: evento FRIDAY KING — ogni
   venerdì, 10 colpi dove contano solo i
   PERFECT. Podio per i top 3 del giorno
-• NOVITÀ: menu eventi — torneo LIVE e
-  Friday King in un unico posto
+• NOVITÀ: BOSS BATTLE — la macchina
+  diventa un boss! 4 livelli, forzieri
 • NOVITÀ: SALA TROFEI — 16 trofei da
-  sbloccare con animazioni epiche,
-  salvati sul tuo account
+  sbloccare con animazioni epiche
+• NOVITÀ: menu EVENTI — torneo LIVE,
+  Friday King e Boss Battle
 • NOVITÀ: orologio con grafica drago e
   quadrante sincronizzato al punteggio
-• Il coach ora spiega il nuovo evento
 • Correzioni varie
 &lt;/it-IT&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
@@ -462,9 +463,11 @@ A new update is here!
 
 • **FRIDAY KING — new weekly event!** Every Friday you get 10 punches and ONLY PERFECT hits count. The day's top 3 take the podium — on a tie, whoever got there first stays on top!
 
+• **BOSS BATTLE is here!** The clock machine wakes up as a boss — land the PERFECT hits to drain its HP before your 10 punches run out. 4 bosses, each tougher than the last, and a coin chest for every one you knock out!
+
 • **New TROPHY ROOM!** 16 trophies to claim — league ranks, ranked wins, perfect hits, tournament glory. Each unlock plays its own epic animation, and everything is saved to your account!
 
-• **New events menu:** LIVE tournament and Friday King now live in one place.
+• **New EVENTS menu:** LIVE tournament, Friday King and Boss Battle all in one place.
 
 • The clock machine got its own art and a rebuilt dial — glass cover, lit marks and a needle synced to your score.
 
