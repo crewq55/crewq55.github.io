@@ -424,6 +424,7 @@ terms are published. Online services use Firebase with strict access rules
         <li><span><b>NOVITÀ — Evento FRIDAY KING</b> (<code>FridayKing</code>): ogni venerdì 10 colpi sulla macchina futuristica LV2 — contano <b>solo i PERFECT</b>. Podio + classifica del giorno (top 3, a pari merito chi li ha fatti prima), avatar/cornice/nome sempre sincronizzati dal cloud, refresh automatico ogni 60s, countdown al prossimo venerdì su <code>TimeFridayEvent</code>. Il <b>coach col fumetto</b> spiega l'evento la prima volta (2 messaggi, tap avanti) e si riapre da <code>Buttoninfovenerdi</code>. Nodo Firebase <code>venerdi/{friId}/{uid}</code> — <b>regole da pubblicare</b> (step 02)</span></li>
         <li><span><b>NOVITÀ — Menu eventi</b> (<code>Panelpereventi</code>): <code>ButtonVaiTournament</code> apre il menu eventi — LIVE TORNEO col countdown → torneo, FRIDAY KING → classifica, BOSS BATTLE → presto. Back in catena fino a <code>PanelEvent</code>; badge rosso su Friday King quando è venerdì e hai colpi da fare</span></li>
         <li><span><b>NOVITÀ — Orologio col drago</b>: <code>immaginemacchina3</code> sul frontale, quadrante rifatto — disco di vetro sul drago, tacche numerate e lancetta <b>sincronizzate col punteggio</b> (le tacche si accendono fino al punteggio fatto)</span></li>
+        <li><span><b>NOVITÀ — SALA TROFEI</b> (<code>Trofei</code>): <code>ButtonTrofei</code> apre la sala — <b>porte metalliche che si aprono</b> con stemma King e musica dedicata a volume basso (riparte da zero a ogni ingresso, la musica menu riprende all'uscita). <b>16 targhette</b>: 6 leghe (Bronze→Master, King = coming soon), 6 imprese (10 match ranked vinti, 50 e 100 perfect, colpo 1200+ al torneo, torneo live vinto, livello 15) e 3 coming soon. Chiusi = silhouette ricalcate con requisito e progresso <code>x/y</code>; pronti = contorno pulsante "TOCCA PER SBLOCCARE" — <b>si sbloccano solo col tap</b>: volo al centro, carica con tremolio e scintille risucchiate, esplosione di luce + raggi dorati. <b>Salvati sul cloud per account</b> (<code>users/{uid}.trf</code>, unione tra device); badge rosso sul bottone quando c'è un trofeo da riscattare</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
@@ -432,9 +433,11 @@ terms are published. Online services use Firebase with strict access rules
   count. Daily top-3 podium
 • NEW: events menu — LIVE tournament and
   Friday King in one place
+• NEW: TROPHY ROOM — 16 trophies to claim
+  with epic unlock animations, saved
+  to your account
 • NEW: clock machine got its dragon art
-  and a rebuilt dial — glass, lit marks
-  and needle synced to your score
+  and a rebuilt dial synced to your score
 • The coach now explains the new event
 • Various Bug Fixes
 &lt;/en-US&gt;
@@ -444,9 +447,11 @@ terms are published. Online services use Firebase with strict access rules
   PERFECT. Podio per i top 3 del giorno
 • NOVITÀ: menu eventi — torneo LIVE e
   Friday King in un unico posto
-• NOVITÀ: l'orologio ha la sua grafica
-  drago e il quadrante rifatto — vetro,
-  tacche accese e lancetta sincronizzate
+• NOVITÀ: SALA TROFEI — 16 trofei da
+  sbloccare con animazioni epiche,
+  salvati sul tuo account
+• NOVITÀ: orologio con grafica drago e
+  quadrante sincronizzato al punteggio
 • Il coach ora spiega il nuovo evento
 • Correzioni varie
 &lt;/it-IT&gt;</pre></div>
@@ -456,6 +461,8 @@ terms are published. Online services use Firebase with strict access rules
 A new update is here!
 
 • **FRIDAY KING — new weekly event!** Every Friday you get 10 punches and ONLY PERFECT hits count. The day's top 3 take the podium — on a tie, whoever got there first stays on top!
+
+• **New TROPHY ROOM!** 16 trophies to claim — league ranks, ranked wins, perfect hits, tournament glory. Each unlock plays its own epic animation, and everything is saved to your account!
 
 • **New events menu:** LIVE tournament and Friday King now live in one place.
 
