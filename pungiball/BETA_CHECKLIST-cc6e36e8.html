@@ -288,8 +288,8 @@
       <div class="eyebrow">Command Center · closed beta Alpha</div>
       <h1>PunchKing Arcade</h1>
       <div class="chips">
-        <span class="chip gr">● v0.1.3 LIVE ai tester</span>
-        <span class="chip gd">◐ v0.1.9 in revisione · v0.1.10 in build</span>
+        <span class="chip gr">● v0.1.10 ai tester</span>
+        <span class="chip gd">◐ v0.1.11 in build · code 12</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -305,25 +305,26 @@
   <div class="kpis">
     <div class="kpi gr"><b id="st-done">–</b><span>task completati</span></div>
     <div class="kpi rd"><b id="st-todo">–</b><span>ancora da fare</span></div>
-    <div class="kpi gd"><b>0.1.3</b><span>versione live · code 4</span></div>
+    <div class="kpi gd"><b>0.1.10</b><span>versione ai tester · code 11</span></div>
     <div class="kpi"><b>Alpha</b><span>canale test chiuso</span></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.10 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.11 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r0110_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Edit → Project Settings → Player → Android → Other Settings → Identification: <code>Version 0.1.10</code> · <code>Bundle Version Code 11</code>. Sempre dall'editor: modificato da file viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_2"><span><b><span class="stp">02</span>Regole Firebase → nodo venerdi</b><small>Firebase Console → Realtime Database → Regole: incolla <code>regole_firebase.txt</code> (c'è il nuovo nodo <code>venerdi</code>) → Pubblica. Senza questo la classifica Friday King non si salva</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_4"><span><b><span class="stp">04</span>Icone Stat → Size 4</b><small>verifica in CharSelect (Inspector): <code>iconeStat</code> Size <b>4</b> con le 4 sprite (4ª = <code>Assets/immag/CharPng/BoostBoost.png</code>)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_5"><span><b><span class="stp">05</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.10OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_6"><span><b><span class="stp">06</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → "Aggiungi dalla raccolta" se il bundle c'è già, oppure carica l'AAB → la tabella deve dire <b>11 (0.1.10)</b>. ⚠️ la 0.1.9 in revisione viene <b>superata</b>: i tester riceveranno direttamente la 0.1.10</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_7"><span><b><span class="stp">07</span>Nome + note di rilascio</b><small>Nome <code>11 (0.1.10)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_8"><span><b><span class="stp">08</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_9"><span><b><span class="stp">09</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.10</b>. Solo allora step 10</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_10"><span><b><span class="stp">10</span>Force update → minVer 0.1.10</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.10</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.10 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA. Se la 0.1.9 andasse live prima: minVer 0.1.9 va bene lo stesso, poi alzi a 0.1.10</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0110_11"><span><b><span class="stp">11</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.9</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_1"><span><b><span class="stp">01</span>Versione dentro Unity — GIÀ FATTA</b><small><code>ProjectSettings.asset</code> mostra già <code>Version 0.1.11</code> · <code>Bundle Version Code 12</code>. Se servisse ricambiarla: solo dall'editor (modificato da file viene sovrascritto)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_2"><span><b><span class="stp">02</span>Regole Firebase — GIÀ PUBBLICATE</b><small>contengono il campo <code>trf</code> in <code>leaderboard/{uid}</code> (serve per la sala trofei degli altri). Solo verifica: <code>regole_firebase.txt</code> = quelle live</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — servivano per i test, prima della build si tolgono</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_5"><span><b><span class="stp">05</span>Test in editor</b><small>foto in classifica → sala trofei ospite · CONTINUA nel boss (+3 colpi con ad) · forziere pungiball dopo LV6 orologio</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.11OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>12 (0.1.11)</b>. ⚠️ la 0.1.10 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.11</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>12 (0.1.11)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.11</b>. Solo allora step 11</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.11</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.11</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.11 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.10</code></small></span></div>
     </div>
   </div>
 
@@ -417,7 +418,53 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.10</span><span class="st new">IN BUILD</span><span class="meta">code 11 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.11</span><span class="st new">IN BUILD</span><span class="meta">code 12 · Alpha</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>NOVITÀ — BOSS BATTLE: 12 boss su 2 macchine</b> (<code>BossMacchina</code>): l'orologio sale a <b>6 livelli</b> (IRON MACHINE 2p/200 → OMEGA CLOCK 7p/1200); finita l'orologio si <b>accende la macchina pungiball</b> e si riparte da LV1 (PUNGI-BALL 3p/500 → PUNGI GOD 8p/2000). In partita il boss è la macchina giusta: orologio LV1-6, classica pungiball LV7+</span></li>
+        <li><span><b>NOVITÀ — CONTINUA nel boss</b> (<code>BossFight</code>): finiti i 10 colpi → rewarded → <b>+3 colpi</b> con gli HP dove erano (1 volta a match, poi "NO, RIPROVO DOPO"). Bottone stile menu (<code>PulsanteBlu</code>, contorno luminoso verde), anti-spam: al tap mostra "…" finché l'ad carica e aspetta il rilascio del dito</span></li>
+        <li><span><b>NOVITÀ — Interstitial ogni 3 boss sconfitti</b> (+ spot interno <code>HouseAd</code> se SDK assente/no fill)</span></li>
+        <li><span><b>NOVITÀ — Torneo LIVE e percorso stelle a macchine miste</b>: non più sempre l'orologio — pescata casuale tra le 3 macchine</span></li>
+        <li><span><b>NOVITÀ — Sala trofei degli altri giocatori</b> (<code>Trofei.ApriOspite</code> + <code>Leaderboard</code>): tocca la foto in classifica → vedi la SUA sala in sola lettura (sua foto <code>Imagefotoaccountsuo</code> + <code>Nameproprietario</code>, trofei e progressi veri dal cloud; niente tap/sblocchi). Nuovo campo <code>trf</code> in <code>leaderboard/{uid}</code> — <b>regole già pubblicate</b></span></li>
+        <li><span><b>FIX — sync cloud</b> (<code>SyncCloud</code>): un push fallito non azzera più il flag "sporco" → riprova da solo; dopo il login lo stato unito risale sul cloud → <code>trf</code>/<code>boss</code> si auto-caricano alla prima apertura</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+• NEW: BOSS BATTLE EXPANDED — 12 bosses across 2 machines! Clear the clock, then a new machine powers on.
+• NEW: CONTINUE — Watch an ad for +3 extra punches right where you left off.
+• NEW: TROPHY ROOMS — Tap a player's photo on the leaderboard to visit their trophy room.
+• NEW: Mixed machines in LIVE tournaments and star missions.
+• General improvements and bug fixes.
+&lt;/en-US&gt;
+&lt;it-IT&gt;
+• NOVITÀ: BOSS BATTLE AMPLIATA — 12 boss su 2 macchine! Finisci l'orologio, poi se ne accende una nuova.
+• NOVITÀ: CONTINUA — Guarda un video per +3 colpi extra quando li finisci.
+• NOVITÀ: SALE TROFEI — Tocca la foto in classifica per visitare la sala di un altro giocatore.
+• NOVITÀ: Macchine miste nei tornei LIVE e nelle missioni stellari.
+• Miglioramenti generali e correzioni di bug.
+&lt;/it-IT&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>**Beta v0.1.11 is OUT!**
+
+A new update is now available!
+
+• **BOSS BATTLE EXPANDED — 12 bosses on 2 machines!** Beat all 6 clock-machine bosses and a brand new machine powers on — 6 more bosses await, with chests up to 2000 coins!
+
+• **CONTINUE — Second chance!** Out of punches? Watch a short ad for +3 extra punches right where you left off.
+
+• **TROPHY ROOMS — Peek at other players!** Tap a player's photo on the leaderboard to visit their trophy room.
+
+• **MIXED MACHINES — LIVE tournaments and star missions now pick a random machine.**
+
+Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
+
+**Thank you for being part of the ArcadePunchKing Beta!**</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.10</span><span class="st live">LIVE</span><span class="meta">code 11 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -1211,7 +1258,7 @@ Thanks for testing — your feedback shapes the game!
     Ack: <code>PBAckU*, PBAckPerfect, PBAckMoneteUsate, PBAckSfide, PBAckInviti, PBAckTop15</code><br>
     Match: <code>PBModalita, PBOnline, PBSonoA, PBEnemy*, PBSfidaFlag, PBSfidaMode, PBSfidaInvito</code></p></div>
   <div class="card"><h3>Build</h3>
-    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.10</code> / code 11<br>
+    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.11</code> / code 12<br>
     Repo: <code>crewq55/PUNGIBALL</code> — keystore in .gitignore ✅</p></div>
 </section>
 
