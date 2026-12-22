@@ -314,10 +314,10 @@
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
       <div class="item"><input type="checkbox" data-k="r0111_1"><span><b><span class="stp">01</span>Versione dentro Unity — GIÀ FATTA</b><small><code>ProjectSettings.asset</code> mostra già <code>Version 0.1.11</code> · <code>Bundle Version Code 12</code>. Se servisse ricambiarla: solo dall'editor (modificato da file viene sovrascritto)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_2"><span><b><span class="stp">02</span>Regole Firebase — GIÀ PUBBLICATE</b><small>contengono il campo <code>trf</code> in <code>leaderboard/{uid}</code> (serve per la sala trofei degli altri). Solo verifica: <code>regole_firebase.txt</code> = quelle live</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_2"><span><b><span class="stp">02</span>Regole Firebase — DA RIPUBBLICARE</b><small>aggiunto <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (titoli giocatore) oltre a <code>trf</code>/<code>rankHi</code>/<code>liv</code>. Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0111_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0111_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — servivano per i test, prima della build si tolgono</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_5"><span><b><span class="stp">05</span>Test in editor</b><small>foto in classifica → sala trofei ospite · CONTINUA nel boss (+3 colpi con ad) · forziere pungiball dopo LV6 orologio</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0111_5"><span><b><span class="stp">05</span>Test in editor</b><small>foto in classifica → sala trofei ospite · CONTINUA nel boss (+3 colpi con ad) · forziere pungiball dopo LV6 orologio · profilo → cambia titolo → lucchetti/requisiti, selezione → targhetta in profilo + pallino novità</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0111_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.11OFF.aab</code></small></span></div>
       <div class="item"><input type="checkbox" data-k="r0111_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>12 (0.1.11)</b>. ⚠️ la 0.1.10 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.11</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0111_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>12 (0.1.11)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
@@ -426,7 +426,8 @@ terms are published. Online services use Firebase with strict access rules
         <li><span><b>NOVITÀ — CONTINUA nel boss</b> (<code>BossFight</code>): finiti i 10 colpi → rewarded → <b>+3 colpi</b> con gli HP dove erano (1 volta a match, poi "NO, RIPROVO DOPO"). Bottone stile menu (<code>PulsanteBlu</code>, contorno luminoso verde), anti-spam: al tap mostra "…" finché l'ad carica e aspetta il rilascio del dito</span></li>
         <li><span><b>NOVITÀ — Interstitial ogni 3 boss sconfitti</b> (+ spot interno <code>HouseAd</code> se SDK assente/no fill)</span></li>
         <li><span><b>NOVITÀ — Torneo LIVE e percorso stelle a macchine miste</b>: non più sempre l'orologio — pescata casuale tra le 3 macchine</span></li>
-        <li><span><b>NOVITÀ — Sala trofei degli altri giocatori</b> (<code>Trofei.ApriOspite</code> + <code>Leaderboard</code>): tocca la foto in classifica → vedi la SUA sala in sola lettura (sua foto <code>Imagefotoaccountsuo</code> + <code>Nameproprietario</code>, trofei e progressi veri dal cloud; niente tap/sblocchi). Nuovo campo <code>trf</code> in <code>leaderboard/{uid}</code> — <b>regole già pubblicate</b></span></li>
+        <li><span><b>NOVITÀ — Sala trofei degli altri giocatori</b> (<code>Trofei.ApriOspite</code> + <code>Leaderboard</code>): tocca la foto in classifica → vedi la SUA sala in sola lettura (sua foto <code>Imagefotoaccountsuo</code> + <code>Nameproprietario</code>, trofei e progressi veri dal cloud; niente tap/sblocchi). Nuovo campo <code>trf</code> in <code>leaderboard/{uid}</code></span></li>
+        <li><span><b>NOVITÀ — TITOLI giocatore</b> (<code>Titoli</code>): targhetta sotto il nome, scelta in <code>Paneltitoli</code> da <code>ButtonCambiaTitolo</code> nel profilo (si accende col panel avatar, come cambia nome). 14 titoli: <b>rookie</b>=SILVER · <b>fighter</b>=1050 · <b>challenger</b>=1150 · <b>warrior</b>=1300 punti ranked (su <code>rankHi</code>: presi = mai persi) — gli altri 10 "COMING SOON". Chiusi = grigi+lucchetto+tap denied, aperti = contorno oro; apertura a cascata; pallino novità su ButtonCambiaTitolo e ImageProfil. Visibile su: profilo (<code>Imagetitolo</code>), righe classifica (<code>ImageTopRanktitolo</code>/<code>titolotop</code>), schermata VS e fine battaglia — sync via <code>leaderboard/{uid}.tit</code> + queue/match <code>tita·titb</code> (<code>PBEnemyTitolo</code>); regole: <code>tit</code> lettura pubblica in users → <b>da ripubblicare</b></span></li>
         <li><span><b>FIX — sync cloud</b> (<code>SyncCloud</code>): un push fallito non azzera più il flag "sporco" → riprova da solo; dopo il login lo stato unito risale sul cloud → <code>trf</code>/<code>boss</code> si auto-caricano alla prima apertura</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
@@ -434,6 +435,7 @@ terms are published. Online services use Firebase with strict access rules
 • NEW: BOSS BATTLE EXPANDED — 12 bosses across 2 machines! Clear the clock, then a new machine powers on.
 • NEW: CONTINUE — Watch an ad for +3 extra punches right where you left off.
 • NEW: TROPHY ROOMS — Tap a player's photo on the leaderboard to visit their trophy room.
+• NEW: PLAYER TITLES — Unlock titles in ranked, show them on your profile &amp; leaderboard!
 • NEW: Mixed machines in LIVE tournaments and star missions.
 • General improvements and bug fixes.
 &lt;/en-US&gt;
@@ -441,6 +443,7 @@ terms are published. Online services use Firebase with strict access rules
 • NOVITÀ: BOSS BATTLE AMPLIATA — 12 boss su 2 macchine! Finisci l'orologio, poi se ne accende una nuova.
 • NOVITÀ: CONTINUA — Guarda un video per +3 colpi extra quando li finisci.
 • NOVITÀ: SALE TROFEI — Tocca la foto in classifica per visitare la sala di un altro giocatore.
+• NOVITÀ: TITOLI — Sblocca targhette in ranked e mostrale su profilo e classifica!
 • NOVITÀ: Macchine miste nei tornei LIVE e nelle missioni stellari.
 • Miglioramenti generali e correzioni di bug.
 &lt;/it-IT&gt;</pre></div>
@@ -454,6 +457,8 @@ A new update is now available!
 • **CONTINUE — Second chance!** Out of punches? Watch a short ad for +3 extra punches right where you left off.
 
 • **TROPHY ROOMS — Peek at other players!** Tap a player's photo on the leaderboard to visit their trophy room.
+
+• **PLAYER TITLES — Show off your rank!** Unlock titles in ranked and pick yours in your profile — it shows on the leaderboard and in battle!
 
 • **MIXED MACHINES — LIVE tournaments and star missions now pick a random machine.**
 
