@@ -288,8 +288,8 @@
       <div class="eyebrow">Command Center · closed beta Alpha</div>
       <h1>PunchKing Arcade</h1>
       <div class="chips">
-        <span class="chip gr">● v0.1.10 ai tester</span>
-        <span class="chip gd">◐ v0.1.11 in build · code 12</span>
+        <span class="chip gr">● v0.1.11 ai tester</span>
+        <span class="chip gd">◐ v0.1.12 in build · code 13</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -305,26 +305,26 @@
   <div class="kpis">
     <div class="kpi gr"><b id="st-done">–</b><span>task completati</span></div>
     <div class="kpi rd"><b id="st-todo">–</b><span>ancora da fare</span></div>
-    <div class="kpi gd"><b>0.1.10</b><span>versione ai tester · code 11</span></div>
+    <div class="kpi gd"><b>0.1.11</b><span>versione ai tester · code 12</span></div>
     <div class="kpi"><b>Alpha</b><span>canale test chiuso</span></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.11 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.12 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r0111_1"><span><b><span class="stp">01</span>Versione dentro Unity — GIÀ FATTA</b><small><code>ProjectSettings.asset</code> mostra già <code>Version 0.1.11</code> · <code>Bundle Version Code 12</code>. Se servisse ricambiarla: solo dall'editor (modificato da file viene sovrascritto)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_2"><span><b><span class="stp">02</span>Regole Firebase — DA RIPUBBLICARE</b><small>aggiunto <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (titoli giocatore) oltre a <code>trf</code>/<code>rankHi</code>/<code>liv</code>. Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — servivano per i test, prima della build si tolgono</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_5"><span><b><span class="stp">05</span>Test in editor</b><small>foto in classifica → sala trofei ospite · CONTINUA nel boss (+3 colpi con ad) · forziere pungiball dopo LV6 orologio · profilo → cambia titolo → lucchetti/requisiti, selezione → targhetta in profilo + pallino novità</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.11OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>12 (0.1.11)</b>. ⚠️ la 0.1.10 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.11</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>12 (0.1.11)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.11</b>. Solo allora step 11</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.11</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.11</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.11 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0111_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.10</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.12</code> · <code>Bundle Version Code 13</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_2"><span><b><span class="stp">02</span>Regole Firebase — da riallineare</b><small>nelle regole pubblicate manca solo <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (non bloccante, il titolo passa già da leaderboard/queue/match). Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — rimasti nella 0.1.11, si tolgono prima di questa build</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_5"><span><b><span class="stp">05</span>Test in editor</b><small>missione stella non-ranked → ⚙️ appare → RITIRATA esce al menu · badge COLLECTION si spegne all'apertura e si riaccende solo su novità (compra char / 3 vittorie / forziere) · fine ranked → INDIETRO torna a PanelRanked coi punti aggiornati (anche back fisico) · sfida amici → fine match torna al menu</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.12OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>13 (0.1.12)</b>. ⚠️ la 0.1.11 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.12</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>13 (0.1.12)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.12</b>. Solo allora step 11</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.12</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.12</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.12 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.11</code></small></span></div>
     </div>
   </div>
 
@@ -418,7 +418,47 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.11</span><span class="st new">IN BUILD</span><span class="meta">code 12 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.12</span><span class="st new">IN BUILD</span><span class="meta">code 13 · Alpha</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>FIX — RITIRATA nelle missioni stella</b> (<code>MatchUI</code>): nelle tappe non-ranked (macchina libera) il tasto ⚙️ non si accendeva mai — <code>Update</code> disabilitato per la modalità "training" → <b>impossibile uscire o ritirarsi</b>. Ora il flag <code>stella</code> tiene vivo il tasto impostazioni come torneo/venerdi/boss: ⚙️ → RITIRATA esce al menu senza penalità</span></li>
+        <li><span><b>FIX — badge COLLECTION sempre acceso</b> (<code>CollectionPanel</code>): il pallino si basava su "hai un personaggio non riscosso" → quasi sempre vero. Ora è notifica "novità" come gli altri (<code>PBCollSeen</code>): si spegne aprendo il panel, si riaccende solo se arriva qualcosa di NUOVO — char comprato, premio a 3 vittorie pronto, forziere sbloccato</span></li>
+        <li><span><b>FIX — fine partita ranked → PanelRanked</b> (<code>FineBattaglia</code> + <code>BackManager</code>): INDIETRO dopo una ranked vera riapre <code>PanelRanked</code> coi punti aggiornati invece del menu nudo (sfida amici e altre modalità → menu come prima). Bonus: il back fisico Android ora passa da <code>Chiudi()</code> e pulisce <code>PBOnline</code>/<code>PBAvversario</code> invece di spegnere il panel e basta</span></li>
+        <li><span><b>INTERNO — log di debug rimossi</b>: <code>[MSDOT]</code> (MissioniPanel) e <code>[TROFEI-OSPITE]</code> (Trofei) — erano rimasti nella 0.1.11</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+• FIX: STAR MISSIONS — The settings button now appears in non-ranked missions: you can always quit.
+• FIX: COLLECTION — The notification dot turns off when you open the panel, and lights up only for real news.
+• FIX: RANKED — After a battle, BACK returns to the ranked panel with your updated points.
+• General improvements and bug fixes.
+&lt;/en-US&gt;
+&lt;it-IT&gt;
+• FIX: MISSIONI STELLA — Il tasto impostazioni ora appare nelle tappe non-ranked: puoi sempre ritirarti.
+• FIX: COLLEZIONE — Il pallino si spegne aprendo il pannello e si riaccende solo per le novità.
+• FIX: RANKED — A fine battaglia INDIETRO torna al pannello ranked coi punti aggiornati.
+• Miglioramenti generali e correzioni di bug.
+&lt;/it-IT&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>**Beta v0.1.12 is OUT!**
+
+A new update is now available!
+
+• **STAR MISSIONS — You can always quit now!** The settings button was missing in non-ranked star missions — fixed, you can retire anytime.
+
+• **COLLECTION — A quieter dot!** The badge now turns off once you open the panel, and lights up again only when something new arrives.
+
+• **RANKED — Back where you belong!** After a ranked battle, BACK takes you to the ranked panel with your updated points.
+
+Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
+
+**Thank you for being part of the ArcadePunchKing Beta!**</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.11</span><span class="st live">LIVE</span><span class="meta">code 12 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -469,7 +509,7 @@ Update the game, try the new features and share your feedback with us. Your sugg
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.10</span><span class="st live">LIVE</span><span class="meta">code 11 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.10</span><span class="st old">SUPERATA</span><span class="meta">code 11 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -1263,7 +1303,7 @@ Thanks for testing — your feedback shapes the game!
     Ack: <code>PBAckU*, PBAckPerfect, PBAckMoneteUsate, PBAckSfide, PBAckInviti, PBAckTop15</code><br>
     Match: <code>PBModalita, PBOnline, PBSonoA, PBEnemy*, PBSfidaFlag, PBSfidaMode, PBSfidaInvito</code></p></div>
   <div class="card"><h3>Build</h3>
-    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.11</code> / code 12<br>
+    <p>Unity 6000.5.7f1 — IL2CPP ARMv7+ARM64 — minSdk 26 — <code>bundleVersion 0.1.12</code> / code 13<br>
     Repo: <code>crewq55/PUNGIBALL</code> — keystore in .gitignore ✅</p></div>
 </section>
 
