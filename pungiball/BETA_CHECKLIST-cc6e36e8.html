@@ -316,8 +316,8 @@
       <div class="item"><input type="checkbox" data-k="r0112_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.12</code> · <code>Bundle Version Code 13</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0112_2"><span><b><span class="stp">02</span>Regole Firebase — da riallineare</b><small>nelle regole pubblicate manca solo <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (non bloccante, il titolo passa già da leaderboard/queue/match). Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0112_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — rimasti nella 0.1.11, si tolgono prima di questa build</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_5"><span><b><span class="stp">05</span>Test in editor</b><small>shop: tap item → card info si apre sopra lo slot (nome + dove si attiva), tap altro slot → si sposta, tap stesso/compra/chiudi → si chiude · missione stella non-ranked → ⚙️ appare → RITIRATA esce al menu · badge COLLECTION si spegne all'apertura e si riaccende solo su novità (compra char / 3 vittorie / forziere) · fine ranked → INDIETRO torna a PanelRanked coi punti aggiornati (anche back fisico) · sfida amici → fine match torna al menu</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — <b>già rimossi dal codice</b>, spunta e basta</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0112_5"><span><b><span class="stp">05</span>Test in editor</b><small>shop: tap item → card info si apre sopra lo slot (nome + dove si attiva), tap altro slot → si sposta, tap stesso/compra/chiudi → si chiude · missione stella non-ranked → ⚙️ appare → RITIRATA esce al menu · badge COLLECTION si spegne all'apertura e si riaccende solo su novità (compra char / 3 vittorie / forziere) · fine ranked → INDIETRO torna a PanelRanked coi punti aggiornati (anche back fisico) · sfida amici → fine match torna al menu · PanelStatChar: STORIA + bio per ogni char · scroll: Astra/Akras visibili, colori naturali, LV5, IN ARRIVO → denied · sala trofei di un altro: niente scritte centrali · trofeo 100 PERFECT: progresso solo su PERFECT in ranked · spettatore su orologio/futuristica: display visibile durante il turno nemico</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0112_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.12OFF.aab</code></small></span></div>
       <div class="item"><input type="checkbox" data-k="r0112_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>13 (0.1.12)</b>. ⚠️ la 0.1.11 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.12</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0112_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>13 (0.1.12)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
@@ -422,26 +422,34 @@ terms are published. Online services use Firebase with strict access rules
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
-        <li><span><b>NOVITÀ — Storia dei personaggi</b> (<code>Imagestoriachar</code> in PanelStatChar): titolo <code>Textstoriatitolo</code> = "STORIA" localizzato, <code>Textstoria</code> = bio arcade del fighter selezionato (Young/Ronny/Kate/Linda + <b>Nyx</b> leggenda della notte e <b>Dias</b> ex guardia del corpo, 6 lingue, chiavi <code>story_{nome}</code> — char nuovo senza chiave = vuoto; colori presi dalla scena)</span></li>
+        <li><span><b>NOVITÀ — Astra & Akras annunciati</b> (<code>CharEntry.comingSoon</code>): 2 nuovi fighter visibili nello scroll con badge "IN ARRIVO" — Astra guerriera e Akras zombie. Mai sbloccabili finché flag attivo: anteprima 3D con idle proprie, stats e storia visibili, SELECT → suono denied. Livello di partenza 5 (<code>lvBase</code>), stats Astra 1/2/1, Akras 1/1/2, aure dedicate (verde acqua / verde zombie). Fix import: texture .meta invertite (diffuse↔normal) + <code>_BumpMap</code> dei materiali che puntava alla diffuse → ora colori naturali come gli altri char</span></li>
+        <li><span><b>NOVITÀ — Storia dei personaggi</b> (<code>Imagestoriachar</code> in PanelStatChar): titolo <code>Textstoriatitolo</code> = "STORIA" localizzato, <code>Textstoria</code> = bio arcade del fighter selezionato (Young/Ronny/Kate/Linda + <b>Nyx</b> leggenda della notte, <b>Dias</b> ex guardia del corpo, <b>Astra/Akras</b>, 6 lingue, chiavi <code>story_{nome}</code> — char nuovo senza chiave = vuoto; colori presi dalla scena)</span></li>
         <li><span><b>NOVITÀ — Info card nello shop</b> (<code>ShopMenu</code> + <code>Imageinfoshop</code>): toccando un item si apre una card sopra lo slot (pop <code>PanelFX</code>) con icona, <b>nome</b> (tipo + suffisso dal file, es. AURA AZZURRA) e <b>descrizione localizzata</b> — cosa è e DOVE si attiva (avatar → profilo/foto, cornice → profilo/cornici, emoji → panel fine battaglia, aura → profilo/AURE). Tap su altro slot → la card si sposta; stesso slot → si chiude; chiusura shop/acquisto → si chiude. Funziona anche su item già comprati (con "COMPRATO!"). Niente più acquisti "a scatola chiusa" — basta avatar scambiati per personaggi</span></li>
         <li><span><b>FIX — RITIRATA nelle missioni stella</b> (<code>MatchUI</code>): nelle tappe non-ranked (macchina libera) il tasto ⚙️ non si accendeva mai — <code>Update</code> disabilitato per la modalità "training" → <b>impossibile uscire o ritirarsi</b>. Ora il flag <code>stella</code> tiene vivo il tasto impostazioni come torneo/venerdi/boss: ⚙️ → RITIRATA esce al menu senza penalità</span></li>
         <li><span><b>FIX — badge COLLECTION sempre acceso</b> (<code>CollectionPanel</code>): il pallino si basava su "hai un personaggio non riscosso" → quasi sempre vero. Ora è notifica "novità" come gli altri (<code>PBCollSeen</code>): si spegne aprendo il panel, si riaccende solo se arriva qualcosa di NUOVO — char comprato, premio a 3 vittorie pronto, forziere sbloccato</span></li>
         <li><span><b>FIX — fine partita ranked → PanelRanked</b> (<code>FineBattaglia</code> + <code>BackManager</code>): INDIETRO dopo una ranked vera riapre <code>PanelRanked</code> coi punti aggiornati invece del menu nudo (sfida amici e altre modalità → menu come prima). Bonus: il back fisico Android ora passa da <code>Chiudi()</code> e pulisce <code>PBOnline</code>/<code>PBAvversario</code> invece di spegnere il panel e basta</span></li>
+        <li><span><b>FIX — trofeo 100 PERFECT ora solo ranked</b> (<code>Trofei</code>): <code>Buttontrofeowintorneoscoremax</code> contava i PERFECT di OGNI modalità. Ora nuovo contatore <code>PBTrf_perfectRk</code> alimentato dall'evento <code>perfectr</code> (solo ranked) → <b>tutti ripartono da 0/100</b> (chi lo aveva già riscosso lo tiene). Etichetta aggiornata "…IN RANKED" in 6 lingue. Cloud <code>trf</code> esteso a 5 campi, retrocompatibile. Il 50 PERFECT resta su qualsiasi modalità</span></li>
+        <li><span><b>FIX — sala trofei ospite pulita</b> (<code>Trofei</code>): guardando i trofei di un altro giocatore non si vedono più le scritte centrali (requisiti, progressi, "COMING SOON") — solo trofei presi a colori vs silhouette</span></li>
+        <li><span><b>FIX — camera spettatore su orologio/futuristica</b> (<code>PunchBallMachine</code>): durante il turno avversario la spalla del nemico copriva i display frontali. Su oro/fut la camera ora sta più di lato, più avanti e più in alto, col focus sul display — pungiball invariata</span></li>
         <li><span><b>INTERNO — log di debug rimossi</b>: <code>[MSDOT]</code> (MissioniPanel) e <code>[TROFEI-OSPITE]</code> (Trofei) — erano rimasti nella 0.1.11</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
+• NEW: ASTRA &amp; AKRAS — Two new fighters announced! Read their stories and stats.
+• NEW: FIGHTER STORIES — Every fighter now has a story in the stats panel.
 • NEW: SHOP INFO — Tap any item to see what it is and where to use it!
-• FIX: STAR MISSIONS — The settings button now appears in non-ranked missions: you can always quit.
-• FIX: COLLECTION — The notification dot turns off when you open the panel, and lights up only for real news.
-• FIX: RANKED — After a battle, BACK returns to the ranked panel with your updated points.
+• FIX: STAR MISSIONS — Settings button now appears in non-ranked missions.
+• FIX: TROPHIES — The 100 PERFECT trophy counts ranked battles only.
+• FIX: COLLECTION + RANKED — Dot behavior and back navigation improved.
 • General improvements and bug fixes.
 &lt;/en-US&gt;
 &lt;it-IT&gt;
+• NOVITÀ: ASTRA &amp; AKRAS — Due nuovi fighter annunciati! Scopri storie e statistiche.
+• NOVITÀ: STORIE — Ogni fighter ha la sua storia nel pannello statistiche.
 • NOVITÀ: INFO SHOP — Tocca un oggetto per scoprire cos'è e dove usarlo!
-• FIX: MISSIONI STELLA — Il tasto impostazioni ora appare nelle tappe non-ranked: puoi sempre ritirarti.
-• FIX: COLLEZIONE — Il pallino si spegne aprendo il pannello e si riaccende solo per le novità.
-• FIX: RANKED — A fine battaglia INDIETRO torna al pannello ranked coi punti aggiornati.
+• FIX: MISSIONI STELLA — Il tasto impostazioni ora appare nelle tappe non-ranked.
+• FIX: TROFEI — Il trofeo 100 PERFECT conta solo le partite ranked.
+• FIX: COLLEZIONE + RANKED — Pallino e navigazione migliorati.
 • Miglioramenti generali e correzioni di bug.
 &lt;/it-IT&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
@@ -449,9 +457,15 @@ terms are published. Online services use Firebase with strict access rules
 
 A new update is now available!
 
+• **NEW FIGHTERS — Astra &amp; Akras are coming!** Two new warriors announced — check out their stats and stories!
+
+• **FIGHTER STORIES — Know your hero!** Every fighter now has their own story in the stats panel.
+
 • **SHOP INFO — Know what you buy!** Tap any shop item to open a card with its name and where to use it — no more blind purchases!
 
 • **STAR MISSIONS — You can always quit now!** The settings button was missing in non-ranked star missions — fixed, you can retire anytime.
+
+• **TROPHIES — 100 PERFECT is ranked-only now!** The counter has been reset — only Perfects scored in ranked battles count.
 
 • **COLLECTION — A quieter dot!** The badge now turns off once you open the panel, and lights up again only when something new arrives.
 
