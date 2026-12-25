@@ -288,8 +288,8 @@
       <div class="eyebrow">Command Center · closed beta Alpha</div>
       <h1>PunchKing Arcade</h1>
       <div class="chips">
-        <span class="chip gr">● v0.1.11 ai tester</span>
-        <span class="chip gd">◐ v0.1.12 in build · code 13</span>
+        <span class="chip gr">● v0.1.12 ai tester</span>
+        <span class="chip gd">◐ v0.1.13 in build · code 14</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -305,26 +305,26 @@
   <div class="kpis">
     <div class="kpi gr"><b id="st-done">–</b><span>task completati</span></div>
     <div class="kpi rd"><b id="st-todo">–</b><span>ancora da fare</span></div>
-    <div class="kpi gd"><b>0.1.11</b><span>versione ai tester · code 12</span></div>
+    <div class="kpi gd"><b>0.1.12</b><span>versione ai tester · code 13</span></div>
     <div class="kpi"><b>Alpha</b><span>canale test chiuso</span></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.12 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.13 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r0112_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.12</code> · <code>Bundle Version Code 13</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_2"><span><b><span class="stp">02</span>Regole Firebase — da riallineare</b><small>nelle regole pubblicate manca solo <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (non bloccante, il titolo passa già da leaderboard/queue/match). Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[TROFEI-OSPITE]</code> in <code>Trofei.cs</code> e <code>[MSDOT]</code> in <code>MissioniPanel.cs</code> — <b>già rimossi dal codice</b>, spunta e basta</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_5"><span><b><span class="stp">05</span>Test in editor</b><small>shop: tap item → card info si apre sopra lo slot (nome + dove si attiva), tap altro slot → si sposta, tap stesso/compra/chiudi → si chiude · missione stella non-ranked → ⚙️ appare → RITIRATA esce al menu · badge COLLECTION si spegne all'apertura e si riaccende solo su novità (compra char / 3 vittorie / forziere) · fine ranked → INDIETRO torna a PanelRanked coi punti aggiornati (anche back fisico) · sfida amici → fine match torna al menu · PanelStatChar: STORIA + bio per ogni char · scroll: Astra/Akras visibili, colori naturali, LV5, IN ARRIVO → denied · sala trofei di un altro: niente scritte centrali · trofeo 100 PERFECT: progresso solo su PERFECT in ranked · spettatore su orologio/futuristica: display visibile durante il turno nemico</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.12OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>13 (0.1.12)</b>. ⚠️ la 0.1.11 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.12</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>13 (0.1.12)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.12</b>. Solo allora step 11</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.12</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.12</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.12 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0112_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.11</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.13</code> · <code>Bundle Version Code 14</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_2"><span><b><span class="stp">02</span>Regole Firebase — da riallineare</b><small>nelle regole pubblicate manca solo <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (non bloccante, il titolo passa già da leaderboard/queue/match). Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[MSDOT]</code>/<code>[TROFEI-OSPITE]</code> già rimossi nella 0.1.12 — nessun log nuovo in questa release, spunta e basta</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_5"><span><b><span class="stp">05</span>Test in editor</b><small>FridayKing: 10 colpi → LV2 (colpi 1-4) → LV3 (5-8) → LV4 (9-10), niente più LV9 · overlay fine: colpi <b>X/10</b> + PERFECT totali · tap → torna a <b>Panelvenerdi</b> (non menu nudo) · classifica: niente OverflowException · premi: TUTTI acceso a 10/10 → +400 monete volanti · podio: click mostra importo, riscatto dal sabato se in top3 · badge ButtonFridayKing acceso venerdì finché colpi/premio aperti, spento sab-gio · titoli: riclick sul selezionato → targhetta tolta · tab missioni: pallino GIORNALIERE a destra, SETTIMANALI a sinistra</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.13OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>14 (0.1.13)</b>. ⚠️ la 0.1.12 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.13</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>14 (0.1.13)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.13</b>. Solo allora step 11</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.13</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.13</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.13 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.12</code></small></span></div>
     </div>
   </div>
 
@@ -418,7 +418,54 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.12</span><span class="st new">IN BUILD</span><span class="meta">code 13 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.13</span><span class="st new">IN BUILD</span><span class="meta">code 14 · Alpha</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>NOVITÀ — Premi Friday King</b> (<code>Panelvenerdi</code>): <code>Buttonpremiovenerditutti</code> → <b>400 monete</b> a chi finisce i 10 colpi (pallino + click → monete volanti + "+400"). Podio: <code>Buttonpremiovenerdiprimo/secondo/terzo</code> sempre cliccabili → mostrano l'importo (<b>2000/1500/1000</b>); riscatto <b>solo a evento finito</b> (sabato→giovedì, finché il VenId resta sul venerdì appena chiuso) e solo se sei in top3 della classifica cloud. Claim per evento (<code>PBVenP{venId}_{A,1,2,3}</code>) — niente doppi prelievi</span></li>
+        <li><span><b>FIX — livelli Friday King</b> (<code>PunchBallMachine</code>): il <code>level++</code> generico non escludeva <code>ven</code> → salivi a LV9. Ora il livello si fissa a inizio colpo da <code>FridayKing.Usati()</code>: <b>4 colpi LV2, 4 LV3, 2 LV4</b> — influenza anche shrink timing e ScoreCap del colpo corrente</span></li>
+        <li><span><b>FIX — classifica FridayKing crashava</b> (<code>FridayKing</code>): <code>Num()</code> faceva <code>int.Parse</code> sul campo <code>t</code>, ma il cloud lo scrive come timestamp server in <b>millisecondi</b> → OverflowException e classifica morta. Nuovo <code>NumL()</code> (long + ms→s, coerente col pari-merito in secondi) + <code>TryParse</code> difensivo ovunque</span></li>
+        <li><span><b>FIX — overlay fine Friday King</b>: mostrava i conteggi di sessione ("2/3") — ora <b>colpi totali X/10</b> + PERFECT totali dell'evento. Il tap torna a <b>Panelvenerdi</b> (flag <code>PBVenReopen</code> settato anche entrando senza bottone) invece del menu nudo</span></li>
+        <li><span><b>FIX — badge Friday King completo</b>: c'era già (acceso venerdì finché restano colpi, spento sab-gio) — ora resta acceso anche col premio 400 da riscuotere, così il pallino muore solo a evento davvero chiuso</span></li>
+        <li><span><b>FIX — titolo deselezionabile</b> (<code>Titoli</code>): riclick sul titolo selezionato → lo togli (<code>PBTitolo</code>="" → niente targhetta in profilo, leaderboard e sfide)</span></li>
+        <li><span><b>FIX — pallini tab missioni</b>: il dot settimanale era mimetizzato sul bordo oro della pill. Ora entrambi sopra il bordo: GIORNALIERE a destra, SETTIMANALI a sinistra</span></li>
+      </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+• NEW: FRIDAY KING PRIZES — Finish all 10 punches: 400 coins! Top 3 win up to 2,000.
+• FIX: FRIDAY KING — Levels now progress LV2→LV3→LV4 as designed.
+• FIX: FRIDAY KING — Leaderboard crash fixed, end screen shows real totals.
+• FIX: TITLES — Tap your active title to remove it.
+• General improvements and bug fixes.
+&lt;/en-US&gt;
+&lt;it-IT&gt;
+• NOVITÀ: PREMI FRIDAY KING — Finisci i 10 colpi: 400 monete! I primi 3 fino a 2.000.
+• FIX: FRIDAY KING — Livelli corretti LV2→LV3→LV4.
+• FIX: FRIDAY KING — Classifica non crasha più, finale coi totali veri.
+• FIX: TITOLI — Tocca il titolo attivo per toglierlo.
+• Miglioramenti generali e correzioni di bug.
+&lt;/it-IT&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>**Beta v0.1.13 is OUT!**
+
+A new update is now available!
+
+• **FRIDAY KING PRIZES — Punch, win, claim!** Finish all 10 punches for 400 coins — and if you're top 3, up to 2,000 coins await you from Saturday!
+
+• **FRIDAY KING — Levels now make sense!** 4 punches at LV2, 4 at LV3 and 2 at LV4 — no more instant LV9.
+
+• **FRIDAY KING — Leaderboard fixed!** No more crashes, and the end screen now shows your real totals out of 10.
+
+• **TITLES — Changed your mind?** Tap your active title again to remove it.
+
+Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
+
+**Thank you for being part of the ArcadePunchKing Beta!**</pre></div>
+    </div>
+  </div>
+
+  <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.12</span><span class="st live">LIVE</span><span class="meta">code 13 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
@@ -478,7 +525,7 @@ Update the game, try the new features and share your feedback with us. Your sugg
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.11</span><span class="st live">LIVE</span><span class="meta">code 12 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.11</span><span class="st old">SUPERATA</span><span class="meta">code 12 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
