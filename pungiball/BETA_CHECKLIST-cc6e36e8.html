@@ -314,11 +314,11 @@
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
       <div class="item"><input type="checkbox" data-k="r0114_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.14</code> · <code>Bundle Version Code 15</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_2"><span><b><span class="stp">02</span>Regole Firebase — da riallineare</b><small>nelle regole pubblicate manca solo <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (non bloccante, il titolo passa già da leaderboard/queue/match). Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0114_2"><span><b><span class="stp">02</span>Regole Firebase — OBBLIGATORIE</b><small>serve il nuovo nodo <code>jackpot</code> (striscione vincite ruota) + <code>tit</code> in lettura pubblica di <code>users/{uid}</code>. Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica. <b>Senza questo gli striscioni jackpot non funzionano</b></small></span></div>
       <div class="item"><input type="checkbox" data-k="r0114_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0114_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small>nessun log nuovo in questa release, spunta e basta</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_5"><span><b><span class="stp">05</span>Test in editor</b><small>CharSelect: maxa le 3 stat → sale <b>UN livello solo</b>, mai a catena · max stat = <b>3+2·lv</b> (LV1=5, LV20=43, LV30=63) · stat conservate: compri solo il +2 del livello nuovo · in gioco il tetto punteggio cresce a ogni livello fino a 1340 · Boost/RESISTENZA invariato</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.14OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0114_5"><span><b><span class="stp">05</span>Test in editor</b><small>CharSelect: maxa le 3 stat → sale <b>UN livello solo</b> (max = <b>3+2·lv</b>) · <b>Ruota</b>: F10 sblocca il giorno → forziere → TAP, premi assegnati al tap, jackpot = animazione + striscione · <b>Ticket</b>: F9 = +1 ticket, Buttonruotanow gira a ticket, slot shop 3 ads → PRENDI → volo · reward 24h: incassa → kill app → riapri = countdown, non reset · classifica: cache istantanea + podio pulito</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0114_6"><span><b><span class="stp">06</span>06</span>Build AAB</b><small>⚠️ <b>RuotaFortuna.TestJack = false</b> prima di buildare (è a true per test = 100% jackpot 10.000) · File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.14OFF.aab</code></small></span></div>
       <div class="item"><input type="checkbox" data-k="r0114_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>15 (0.1.14)</b>. ⚠️ la 0.1.13 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.14</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0114_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>15 (0.1.14)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0114_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
@@ -422,15 +422,30 @@ terms are published. Online services use Firebase with strict access rules
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
+        <li><span><b>NOVITÀ — RUOTA DELLA FORTUNA</b> (<code>RuotaFortuna.cs</code> + <code>Beta7giorni</code>): i forzieri dei giorni 1/3/5/7 aprono una ruota 100% procedurale (mesh UI custom: <code>DiscoGrafica</code>/<code>RuotaGrafica</code>/<code>PuntaGrafica</code>, niente sprite scaricate). 16 spicchi a gradiente radiale, pioli oro, vetro fisso sopra la ruota, cornice con 24 lampadine, lancetta a goccia che scatta sui pioli (clack con volume sulla velocità), raggi oro + alone. TAP → premio <b>assegnato subito</b> (chiusura app sicura) → carica all'indietro + 6-7 giri con decelerazione → spicchio che lampeggia + scintille. Premi: monete 0-1500 (media ~470), due spicchi <b>10.000</b> (0,75% cad.), <b>AKRAS</b> (1%, sblocco via <code>SbloccaPremio</code>), <b>cornice ruota</b> (2,5%, <code>PBCornRuota</code>) — spicchi già posseduti hanno peso 0. Vincita mostrata in <code>Imageruotavince</code> + monete che piovono. Giorni 2/4/6 = +50 monete; cornice beta del day-7 rimossa (testo <code>co_lock_beta</code> aggiornato)</span></li>
+        <li><span><b>NOVITÀ — TICKET RUOTA</b> (<code>TicketRuota.cs</code>): <code>Buttonruotanow</code> = giro extra a ticket (<code>PBTicketRuota</code>, scalato al TAP); contatore <code>Imageticket</code>/<code>TicketPlayer</code>. In PanelShopmenu <code>SlotTicket1-5</code> in catena: 3 ads per ticket (rewarded, spot simulato se SDK assente; progresso "n/3" su TextPrice), a 3/3 → PRENDI → ticket che vola nel contatore; badge rosso sullo slot attivo, gli altri grigi; riscattati tutti → reset a mezzanotte server. Cloud: <code>ticketRuota</code> (max). Test: <b>F9 = +1 ticket</b>, F10 sblocca il giorno</span></li>
+        <li><span><b>NOVITÀ — striscione JACKPOT globale</b> (<code>SystemMessages</code> + nodo Firebase <code>jackpot/{uid}</code>): AKRAS / cornice / 10.000 → striscione colorato per TUTTI (verde/viola/oro, pulsante) "<b>COMPLIMENTI! Nome HA TROVATO …</b>", 6 lingue, coda unica con gli annunci admin, mai sopra la ruota né l'intro. Pubblicazione all'assegnazione (app-safe); poll ogni 40s; all'avvio solo le ultime 2 ore. Regole: write solo propria riga, premio in {akras,frame,gold}, t=now server, max 1/min (attesa lato client). ⚠️ <b>regole da pubblicare</b></span></li>
         <li><span><b>FIX — livelli personaggio a catena</b> (<code>CharSelect</code>/<code>PunchBallMachine</code>): il max stat era a fasce (LV20-24 = 13) → a stat maxate il livello saliva a catena (LV20 → LV30 in un colpo) e <code>ScoreCap</code> divideva per zero (max = max livello prec). Ora <code>MaxStat = 3+2·lv</code> (<b>+2 a OGNI livello</b>, LV1=5 → LV30=63): le stat si conservano, ogni livello si compra solo il +2 per stat, e il tetto punteggio cresce a ogni livello fino a 1340. Prezzi invariati (<code>base × valore</code>) → il +1 finale a LV30 costa ~25K</span></li>
+        <li><span><b>FIX — reward 24h infinito</b> (<code>PunchBallMachine</code>): le monete si accreditavano subito ma <code>PBRewardNext</code> solo al tap finale dopo il coach → chiudendo l'app si rigiocava all'infinito. Ora timer e monete nello STESSO <code>PlayerPrefs.Save()</code>: chiudi dopo l'incasso = tieni monete ma timer partito; chiudi durante il pugno = niente monete, riprovi</span></li>
+        <li><span><b>FIX — classifica a pezzi</b> (<code>Leaderboard</code>): fetch lenta + podio coi default Unity + fetch doppie a ogni apertura. Ora cache su disco (<code>PBLeaderC</code>) mostrata subito e aggiornata in silenzio, podio pulito al boot ("---", niente riquadri bianchi), guard <code>caricando</code>, "…" nel countdown durante il primo fetch</span></li>
+        <li><span><b>FIX — modelli Dias/Astra/Akras in partita</b> (<code>PunchBallMachine</code>): <code>modelliChar</code> in SampleScene aveva 5/8 modelli → chi li sceglieva vedeva il default. <code>OnValidate</code> li completa automaticamente (scena salvata)</span></li>
+        <li><span><b>TEST — togliere prima dell'AAB</b>: <code>RuotaFortuna.TestJack = true</code> forza il jackpot 10.000 al 100% → rimettere <b>false</b> (F9/F10 possono restare, solo tastiera)</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
-• FIX: LEVELS — Character level-ups now go one level at a time.
+• NEW: LUCKY WHEEL — Chests on days 1/3/5/7 now open a real prize wheel: coins, AKRAS and an exclusive frame!
+• NEW: TICKETS — Watch ads in the Shop to earn extra wheel spins.
+• NEW: JACKPOT — Big wheel wins now scroll live for everyone.
+• FIX: LEVELS — Characters now level up one level at a time.
+• FIX: DAILY REWARD — Closing the app can no longer reset the timer.
 • General improvements and bug fixes.
 &lt;/en-US&gt;
 &lt;it-IT&gt;
+• NOVITÀ: RUOTA DELLA FORTUNA — I forzieri 1/3/5/7 ora girano una vera ruota: monete, AKRAS e cornice esclusiva!
+• NOVITÀ: TICKET — Guarda gli spot nello Shop e guadagna giri extra.
+• NOVITÀ: JACKPOT — Le grandi vincite alla ruota scorrono per tutti.
 • FIX: LIVELLI — Il personaggio sale un livello alla volta.
+• FIX: PREMIO 24H — Chiudere l'app non azzera più il timer.
 • Miglioramenti generali e correzioni di bug.
 &lt;/it-IT&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
@@ -438,7 +453,11 @@ terms are published. Online services use Firebase with strict access rules
 
 A new update is now available!
 
-• **LEVELS — One step at a time!** Character level-ups no longer skip levels — the stat cap grows by 2 every level, up to LV30.
+• **LUCKY WHEEL — Spin to win big!** Day 1/3/5/7 chests now open a gorgeous prize wheel: coins, the exclusive WHEEL FRAME — and even AKRAS!
+• **TICKETS — Extra spins!** Watch ads in the Shop (5 slots a day) to earn tickets and spin whenever you want.
+• **JACKPOT BANNERS — Celebrate together!** Every big wheel win scrolls live on everyone's screen with the winner's name.
+• **LEVELS — One step at a time!** Level-ups no longer skip levels — the stat cap grows by 2 every level.
+• **DAILY REWARD — Exploit fixed!** Closing the app mid-reward can no longer reset the 24h timer.
 
 Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
 
