@@ -317,7 +317,7 @@
       <div class="item"><input type="checkbox" data-k="r0113_2"><span><b><span class="stp">02</span>Regole Firebase — da riallineare</b><small>nelle regole pubblicate manca solo <code>tit</code> in lettura pubblica di <code>users/{uid}</code> (non bloccante, il titolo passa già da leaderboard/queue/match). Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0113_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0113_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small><code>[MSDOT]</code>/<code>[TROFEI-OSPITE]</code> già rimossi nella 0.1.12 — nessun log nuovo in questa release, spunta e basta</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0113_5"><span><b><span class="stp">05</span>Test in editor</b><small>FridayKing: 10 colpi → LV2 (colpi 1-4) → LV3 (5-8) → LV4 (9-10), niente più LV9 · overlay fine: colpi <b>X/10</b> + PERFECT totali · tap → torna a <b>Panelvenerdi</b> · fine 10 colpi → <b>offerta +2 LV4</b>: rifiuto → spot → risultato → panel · accetto → rewarded → 2 colpi LV4 → spot → risultato (non menu nudo) · classifica: niente OverflowException · premi: TUTTI acceso a 10/10 → +400 monete volanti · podio: click mostra importo, riscatto dal sabato se in top3 · badge ButtonFridayKing acceso venerdì finché colpi/premio aperti, spento sab-gio · titoli: riclick sul selezionato → targhetta tolta · tab missioni: pallino GIORNALIERE a destra, SETTIMANALI a sinistra</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0113_5"><span><b><span class="stp">05</span>Test in editor</b><small>FridayKing: 10 colpi → LV2 (colpi 1-4) → LV3 (5-8) → LV4 (9-10), niente più LV9 · overlay fine: colpi <b>X/10</b> + PERFECT totali · tap → torna a <b>Panelvenerdi</b> · fine 10 colpi → <b>offerta +2 LV4</b>: rifiuto → spot → risultato → panel · accetto → rewarded → 2 colpi LV4 → spot → risultato (non menu nudo) · classifica: niente OverflowException · premi: TUTTI acceso a 10/10 → +400 monete volanti · podio: click mostra importo, riscatto dal sabato se in top3 · badge ButtonFridayKing acceso venerdì finché colpi/premio aperti, spento sab-gio · titoli: riclick sul selezionato → targhetta tolta · tab missioni: pallino GIORNALIERE a destra, SETTIMANALI a sinistra · livelli char: max stat = <b>3+2·lv</b> (LV20=43), un livello alla volta mai a catena, stat conservate</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0113_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.13OFF.aab</code></small></span></div>
       <div class="item"><input type="checkbox" data-k="r0113_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>14 (0.1.13)</b>. ⚠️ la 0.1.12 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.13</small></span></div>
       <div class="item"><input type="checkbox" data-k="r0113_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>14 (0.1.13)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
@@ -430,6 +430,7 @@ terms are published. Online services use Firebase with strict access rules
         <li><span><b>FIX — badge Friday King completo</b>: c'era già (acceso venerdì finché restano colpi, spento sab-gio) — ora resta acceso anche col premio 400 da riscuotere, così il pallino muore solo a evento davvero chiuso</span></li>
         <li><span><b>FIX — titolo deselezionabile</b> (<code>Titoli</code>): riclick sul titolo selezionato → lo togli (<code>PBTitolo</code>="" → niente targhetta in profilo, leaderboard e sfide)</span></li>
         <li><span><b>FIX — pallini tab missioni</b>: il dot settimanale era mimetizzato sul bordo oro della pill. Ora entrambi sopra il bordo: GIORNALIERE a destra, SETTIMANALI a sinistra</span></li>
+        <li><span><b>FIX — livelli personaggio a catena</b> (<code>CharSelect</code>/<code>PunchBallMachine</code>): il max stat era a fasce (LV20-24 = 13) → a stat maxate il livello saliva a catena (LV20 → LV30 in un colpo) e <code>ScoreCap</code> divideva per zero (max = max livello prec). Ora <code>MaxStat = 3+2·lv</b></code> (<b>+2 a OGNI livello</b>, LV1=5 → LV30=63): le stat si conservano, ogni livello si compra solo il +2 per stat, e il tetto punteggio cresce a ogni livello fino a 1340. Prezzi invariati (<code>base × valore</code>) → il +1 finale a LV30 costa ~25K</span></li>
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
@@ -437,6 +438,7 @@ terms are published. Online services use Firebase with strict access rules
 • FIX: FRIDAY KING — Levels now progress LV2→LV3→LV4 as designed.
 • FIX: FRIDAY KING — Leaderboard crash fixed, end screen shows real totals.
 • FIX: TITLES — Tap your active title to remove it.
+• FIX: LEVELS — Character level-ups no longer skip levels.
 • General improvements and bug fixes.
 &lt;/en-US&gt;
 &lt;it-IT&gt;
@@ -444,6 +446,7 @@ terms are published. Online services use Firebase with strict access rules
 • FIX: FRIDAY KING — Livelli corretti LV2→LV3→LV4.
 • FIX: FRIDAY KING — Classifica non crasha più, finale coi totali veri.
 • FIX: TITOLI — Tocca il titolo attivo per toglierlo.
+• FIX: LIVELLI — Il personaggio sale un livello alla volta.
 • Miglioramenti generali e correzioni di bug.
 &lt;/it-IT&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
@@ -458,6 +461,8 @@ A new update is now available!
 • **FRIDAY KING — Leaderboard fixed!** No more crashes, and the end screen now shows your real totals out of 10.
 
 • **TITLES — Changed your mind?** Tap your active title again to remove it.
+
+• **LEVELS — One step at a time!** Character level-ups now go one level at a time — the stat cap grows by 2 every level.
 
 Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
 
