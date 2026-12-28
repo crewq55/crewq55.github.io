@@ -780,6 +780,7 @@ function renderSt(j) {
     : "non impostata — reset settimanale ogni lunedì 00:00 UTC";
   $("stStatus").innerHTML = html; $("dbSt").innerHTML = html;
   ["stD", "dbStD"].forEach(k => $(k).className = "dot" + (sr > now ? " on" : sr > 0 ? " warn" : ""));
+  stPrev();   // il campo puo' avere gia' un valore senza evento input
 }
 // anteprima "dal ... al ..." mentre si digita la durata
 function stPrev() {
