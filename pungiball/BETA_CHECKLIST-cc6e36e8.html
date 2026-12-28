@@ -310,21 +310,21 @@
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.14 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.15 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r0114_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.14</code> · <code>Bundle Version Code 15</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_2"><span><b><span class="stp">02</span>Regole Firebase — OBBLIGATORIE</b><small>serve il nuovo nodo <code>jackpot</code> (striscione vincite ruota) + <code>tit</code> in lettura pubblica di <code>users/{uid}</code>. Copia <code>regole_firebase.txt</code> → Firebase Console → Realtime Database → Regole → Pubblica. <b>Senza questo gli striscioni jackpot non funzionano</b></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small>nessun log nuovo in questa release, spunta e basta</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_5"><span><b><span class="stp">05</span>Test in editor</b><small>CharSelect: maxa le 3 stat → sale <b>UN livello solo</b> (max = <b>3+2·lv</b>) · <b>Ruota</b>: forziere → TAP, premi assegnati al tap, jackpot = animazione + striscione · <b>Ticket</b>: Buttonruotanow gira a ticket, slot shop 3 ads → PRENDI → volo nel contatore · reward 24h: incassa → kill app → riapri = countdown, non reset · classifica: cache istantanea + podio pulito</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_6"><span><b><span class="stp">06</span>06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.14OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>15 (0.1.14)</b>. ⚠️ la 0.1.13 viene <b>superata</b>: i tester riceveranno direttamente la 0.1.14</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>15 (0.1.14)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.14</b>. Solo allora step 11</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.14</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.14</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.14 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0114_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.13</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.15</code> · <code>Bundle Version Code 16</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_2"><span><b><span class="stp">02</span>Regole Firebase — OBBLIGATORIE</b><small><b>già pubblicate</b> (jackpot + tit pubblico + lock char_*/torneo/venerdì). Verifica solo che siano live: Firebase Console → Realtime Database → Regole = contenuto di <code>regole_firebase.txt</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small>nessun log nuovo in questa release, spunta e basta</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_5"><span><b><span class="stp">05</span>Test in editor</b><small><b>Day-7</b>: tap forziere → parte l'AD → cornice SEASON 1 nel popup, sbloccata nel profilo; ad chiusa prima = niente premio · <b>Reset 7-days</b>: al primo avvio tutti ripartono da day1 · <b>Intro</b>: Nyx/Astra/Akras entrano con cinematica · <b>Ruota</b>: premi al tap, jackpot + striscione · <b>Ticket</b>: Buttonruotanow + slot shop 3 ads · reward 24h anti-reset · classifica cache istantanea · CharSelect: max stat → UN livello solo · gift code con ticket riscattabile · offline: niente house ad</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_6"><span><b><span class="stp">06</span>06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.15OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>16 (0.1.15)</b>. ⚠️ la 0.1.13 live viene <b>superata</b>: i tester riceveranno direttamente la 0.1.15</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>16 (0.1.15)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.15</b>. Solo allora step 11</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.15</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.15</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.15 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0115_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.14</code></small></span></div>
     </div>
   </div>
 
@@ -418,10 +418,16 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
-    <div class="rel-h"><span class="ver">v0.1.14</span><span class="st new">IN BUILD</span><span class="meta">code 15 · Alpha</span></div>
+    <div class="rel-h"><span class="ver">v0.1.15</span><span class="st new">IN BUILD</span><span class="meta">code 16 · Alpha</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
+        <li><span><b>NOVITÀ — CORNICE SEASON 1</b> (<code>Beta7giorni</code> + <code>Cornici</code>): il forziere del <b>giorno 7</b> dà la cornice <code>6corniceseason1</code> (<b>una volta per account</b>, <code>PBCornSeason</code>, sync cloud <code>cornseason</code>) dietro una <b>rewarded ad obbligatoria</b> — ad chiusa prima = niente premio, no fill = house ad 5s solo online. Card day-7 = anteprima cornice + "CORNICE S1"; ai cicli successivi torna la ruota. Lock desc: <code>co_lock_7d</code></span></li>
+        <li><span><b>NOVITÀ — RESET 7 DAYS per tutti</b>: <code>ResetVer</code> in Beta7giorni azzera <code>PBBetaDay</code>/<code>PBBetaLast</code> al primo avvio → ogni player riparte da day 1 e può prendere la cornice (progresso solo locale, niente cloud)</span></li>
+        <li><span><b>NOVITÀ — INTRO CINEMATOGRAFICHE per-fighter</b> (<code>IntroChar.cs</code> + <code>IntroCharDati</code>): Nyx/Astra/Akras entrano con coreografia dedicata (pose, VFX, suoni procedurali in <code>SoundManager</code>), aggancio in <code>PunchBallMachine</code> senza toccare l'intro base</span></li>
+        <li><span><b>NOVITÀ — gift code con TICKET</b> (ADMIN + <code>GiftCode.cs</code>): il pannello admin scrive <code>{"m","t","x"}</code>, il gioco accredita monete + ticket ruota con messaggio combinato; retrocompatibile coi vecchi codici a numero puro</span></li>
+        <li><span><b>SICUREZZA — regole Firebase pubblicate</b>: wildcard <code>char_*</code> con regex senza backslash (lv≤30, stat≤70, boost≤5, energia≤999), cap torneo <code>s0-2</code>≤20090 e venerdì <code>pf</code>≤12 — god-mode e punteggi impossibili ora rifiutati dal DB</span></li>
+        <li><span><b>FIX — house ad offline</b> (<code>AdsFree</code>/<code>ShopMenu</code>): lo spot simulato e il premio scattano solo con rete — chiuso l'exploit aereo</span></li>
         <li><span><b>NOVITÀ — RUOTA DELLA FORTUNA</b> (<code>RuotaFortuna.cs</code> + <code>Beta7giorni</code>): i forzieri dei giorni 1/3/5/7 aprono una ruota 100% procedurale (mesh UI custom: <code>DiscoGrafica</code>/<code>RuotaGrafica</code>/<code>PuntaGrafica</code>, niente sprite scaricate). 16 spicchi a gradiente radiale, pioli oro, vetro fisso sopra la ruota, cornice con 24 lampadine, lancetta a goccia che scatta sui pioli (clack con volume sulla velocità), raggi oro + alone. TAP → premio <b>assegnato subito</b> (chiusura app sicura) → carica all'indietro + 6-7 giri con decelerazione → spicchio che lampeggia + scintille. Premi: monete 0-1500 (media ~470), due spicchi <b>10.000</b> (0,75% cad.), <b>AKRAS</b> (1%, sblocco via <code>SbloccaPremio</code>), <b>cornice ruota</b> (2,5%, <code>PBCornRuota</code>) — spicchi già posseduti hanno peso 0. Vincita mostrata in <code>Imageruotavince</code> + monete che piovono. Giorni 2/4/6 = +50 monete; cornice beta del day-7 rimossa (testo <code>co_lock_beta</code> aggiornato)</span></li>
         <li><span><b>NOVITÀ — TICKET RUOTA</b> (<code>TicketRuota.cs</code>): <code>Buttonruotanow</code> = giro extra a ticket (<code>PBTicketRuota</code>, scalato al TAP); contatore <code>Imageticket</code>/<code>TicketPlayer</code>. In PanelShopmenu <code>SlotTicket1-5</code> in catena: 3 ads per ticket (rewarded, spot simulato se SDK assente; progresso "n/3" su TextPrice), a 3/3 → PRENDI → ticket che vola nel contatore; badge rosso sullo slot attivo, gli altri grigi; riscattati tutti → reset a mezzanotte server. Cloud: <code>ticketRuota</code> (max). Test: <b>F9 = +1 ticket</b>, F10 sblocca il giorno</span></li>
         <li><span><b>NOVITÀ — striscione JACKPOT globale</b> (<code>SystemMessages</code> + nodo Firebase <code>jackpot/{uid}</code>): AKRAS / cornice / 10.000 → striscione colorato per TUTTI (verde/viola/oro, pulsante) "<b>COMPLIMENTI! Nome HA TROVATO …</b>", 6 lingue, coda unica con gli annunci admin, mai sopra la ruota né l'intro. Pubblicazione all'assegnazione (app-safe); poll ogni 40s; all'avvio solo le ultime 2 ore. Regole: write solo propria riga, premio in {akras,frame,gold}, t=now server, max 1/min (attesa lato client). ⚠️ <b>regole da pubblicare</b></span></li>
@@ -432,31 +438,32 @@ terms are published. Online services use Firebase with strict access rules
       </ul>
       <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
 <pre>&lt;en-US&gt;
-• NEW: LUCKY WHEEL — Chests on days 1/3/5/7 now open a real prize wheel: coins, AKRAS and an exclusive frame!
-• NEW: TICKETS — Watch ads in the Shop to earn extra wheel spins.
-• NEW: JACKPOT — Big wheel wins now scroll live for everyone.
-• FIX: LEVELS — Characters now level up one level at a time.
-• FIX: DAILY REWARD — Closing the app can no longer reset the timer.
+• NEW: SEASON 1 FRAME — Complete the 7 Days Event to claim it!
+• NEW: FIGHTER INTROS — Unique cinematic entrances!
+• NEW: LUCKY WHEEL — Chests spin for coins, AKRAS and a frame!
+• NEW: TICKETS — Ads in the Shop earn extra spins.
+• NEW: JACKPOT — Big wins scroll live for everyone.
 • General improvements and bug fixes.
 &lt;/en-US&gt;
 &lt;it-IT&gt;
-• NOVITÀ: RUOTA DELLA FORTUNA — I forzieri 1/3/5/7 ora girano una vera ruota: monete, AKRAS e cornice esclusiva!
-• NOVITÀ: TICKET — Guarda gli spot nello Shop e guadagna giri extra.
-• NOVITÀ: JACKPOT — Le grandi vincite alla ruota scorrono per tutti.
-• FIX: LIVELLI — Il personaggio sale un livello alla volta.
-• FIX: PREMIO 24H — Chiudere l'app non azzera più il timer.
+• NOVITÀ: CORNICE SEASON 1 — Completa il 7 Days Event e reclamala!
+• NOVITÀ: INTRO FIGHTER — Ingressi cinematografici unici!
+• NOVITÀ: RUOTA — I forzieri girano per monete, AKRAS e cornice!
+• NOVITÀ: TICKET — Gli spot nello Shop danno giri extra.
+• NOVITÀ: JACKPOT — Le grandi vincite scorrono per tutti.
 • Miglioramenti generali e correzioni di bug.
 &lt;/it-IT&gt;</pre></div>
       <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
-<pre>**Beta v0.1.14 is OUT!**
+<pre>**Beta v0.1.15 is OUT!**
 
 A new update is now available!
 
-• **LUCKY WHEEL — Spin to win big!** Day 1/3/5/7 chests now open a gorgeous prize wheel: coins, the exclusive WHEEL FRAME — and even AKRAS!
+• **SEASON 1 FRAME — The event finale!** The calendar restarts for everyone — complete all 7 days (day 7 asks for an ad) to unlock the exclusive SEASON 1 frame!
+• **FIGHTER INTROS — Enter in style!** Fighters now walk in with unique cinematic entrances.
+• **LUCKY WHEEL — Spin to win big!** Day 1/3/5 chests open a prize wheel: coins, the WHEEL FRAME — and even AKRAS!
 • **TICKETS — Extra spins!** Watch ads in the Shop (5 slots a day) to earn tickets and spin whenever you want.
-• **JACKPOT BANNERS — Celebrate together!** Every big wheel win scrolls live on everyone's screen with the winner's name.
-• **LEVELS — One step at a time!** Level-ups no longer skip levels — the stat cap grows by 2 every level.
-• **DAILY REWARD — Exploit fixed!** Closing the app mid-reward can no longer reset the 24h timer.
+• **JACKPOT BANNERS — Celebrate together!** Every big wheel win scrolls live on everyone's screen.
+• **LEVELS & DAILY REWARD — Fixed!** One level at a time, and closing the app can no longer reset the 24h timer.
 
 Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
 
