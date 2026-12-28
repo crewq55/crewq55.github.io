@@ -413,7 +413,7 @@
         <div class="card"><h3>🏆 Stagione unica (system/stagRk)</h3>
           <div class="status" style="margin-bottom:14px"><div class="dot" id="stD"></div><div class="sm" id="stStatus">–</div></div>
           <label class="f">Durata (giorni)</label><input id="stD2" type="number" placeholder="14" min="1" max="365" oninput="stPrev()">
-          <div class="help" id="stPrev" style="margin-top:6px"></div>
+          <div class="help" id="stPrevBox" style="margin-top:6px"></div>
           <div class="row" style="margin-top:10px">
             <button class="btn green grow" onclick="setStag()">Imposta fine stagione</button>
             <button class="btn red grow" onclick="delStag()">Rimuovi (settimanale)</button>
@@ -784,7 +784,7 @@ function renderSt(j) {
 }
 // anteprima "dal ... al ..." mentre si digita la durata
 function stPrev() {
-  const d = parseInt($("stD2").value), el = $("stPrev");
+  const d = parseInt($("stD2").value), el = $("stPrevBox");
   if (!(d > 0)) { el.textContent = ""; return; }
   const fmt = x => x.toLocaleDateString("it-IT", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
   el.textContent = "dal " + fmt(new Date()) + " → al " + fmt(new Date(Date.now() + d * 86400000));
