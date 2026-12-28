@@ -396,11 +396,12 @@
         <div class="card"><h3>🎁 Nuovo codice regalo</h3>
           <div class="fg">
             <div><label class="f">Codice</label><input id="gfC" placeholder="BETA500" style="text-transform:uppercase"></div>
-            <div><label class="f">Monete</label><input id="gfM" type="number" placeholder="500" min="1" max="999999"></div>
+            <div><label class="f">Monete</label><input id="gfM" type="number" placeholder="0" min="0" max="999999"></div>
+            <div><label class="f">Ticket ruota</label><input id="gfT" type="number" placeholder="0" min="0" max="99"></div>
             <div><label class="f">Durata (giorni)</label><input id="gfD" type="number" placeholder="0 = sempre" min="0" max="3650"></div>
           </div>
           <button class="btn green wide" onclick="addGift()">Crea codice</button>
-          <div class="help">In gioco: PanelFriendadd → <b>GIFT</b> → il giocatore inserisce il codice e prende le monete (1 volta per account). Scrive <code>system/gift/{CODICE}</code>.</div>
+          <div class="help">In gioco: PanelFriendadd → <b>GIFT</b> → il giocatore inserisce il codice e prende monete e/o ticket (1 volta per account). Scrive <code>system/gift/{CODICE}</code>. Almeno uno tra monete e ticket deve essere &gt; 0.</div>
         </div>
         <div class="card"><h3>🎟️ Codici attivi</h3><div id="gfList"></div></div>
       </div>
@@ -724,30 +725,40 @@ function renderGf(j) {
   $("gfList").innerHTML = ks.length
     ? ks.sort().map(k => {
         const o = typeof g[k] === "number" ? { m: g[k] } : (g[k] || {});
-        const v = o.m || 0, x = +o.x || 0, now = Math.floor(Date.now() / 1000);
+        const v = +o.m || 0, t = +o.t || 0, x = +o.x || 0, now = Math.floor(Date.now() / 1000);
         const sc = x > 0
           ? (x <= now ? `<span class="pill rd">SCADUTO ${new Date(x * 1000).toLocaleDateString("it-IT")}</span>`
                       : `<span class="pill bl">scade ${new Date(x * 1000).toLocaleDateString("it-IT")}</span>`)
           : `<span class="pill gr">sempre valido</span>`;
+        const prem = (v > 0 ? `<span class="pill gd">+${v} monete</span>` : "")
+                   + (t > 0 ? `<span class="pill bl">+${t} ticket</span>` : "");
         return `<div class="li" style="cursor:default"><div class="grow"><div class="l1">
           <b style="font-family:Consolas,monospace;letter-spacing:1px">${esc(k)}</b><button class="cp" data-c="${esc(k)}">copia</button></div>
-          <div class="l1"><span class="pill gd">+${v} monete</span>${sc}</div></div>
+          <div class="l1">${prem}${sc}</div></div>
           <button class="btn red sm" onclick="delGift('${esc(k)}')">Elimina</button></div>`;
       }).join("")
     : empty("nessun codice — creane uno (es. BETA500)", "🎟️");
 }
 async function addGift() {
   const c = $("gfC").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-  const m = parseInt($("gfM").value);
+  const m = parseInt($("gfM").value) || 0;
+  const t = parseInt($("gfT").value) || 0;
   const d = parseInt($("gfD").value) || 0;
   if (c.length < 3) { toast("codice troppo corto (min 3 caratteri)", true); return; }
-  if (!(m > 0 && m <= 999999)) { toast("monete non valide", true); return; }
-  // durata>0 -> {"m":monete,"x":scadenza unix}; 0 -> numero puro (sempre valido)
-  const val = d > 0 ? { m: m, x: Math.floor(Date.now() / 1000) + d * 86400 } : m;
+  if (m < 0 || m > 999999 || t < 0 || t > 99 || (m <= 0 && t <= 0)) {
+    toast("almeno uno tra monete (max 999999) e ticket (max 99) deve essere > 0", true); return;
+  }
+  // {"m":monete,"t":ticket,"x":scadenza unix}; numero puro se solo monete senza scadenza
+  const o = {};
+  if (m > 0) o.m = m;
+  if (t > 0) o.t = t;
+  if (d > 0) o.x = Math.floor(Date.now() / 1000) + d * 86400;
+  const val = (m > 0 && t <= 0 && d <= 0) ? m : o;
+  const cosa = (m > 0 ? "+" + m + " monete" : "") + (m > 0 && t > 0 ? " + " : "") + (t > 0 ? "+" + t + " ticket" : "");
   try {
     await db("/system/gift/" + c, "PUT", val);
-    toast("codice " + c + " attivo: +" + m + " monete" + (d > 0 ? " (scade tra " + d + "gg)" : ""));
-    $("gfC").value = ""; $("gfM").value = ""; $("gfD").value = "";
+    toast("codice " + c + " attivo: " + cosa + (d > 0 ? " (scade tra " + d + "gg)" : ""));
+    $("gfC").value = ""; $("gfM").value = ""; $("gfT").value = ""; $("gfD").value = "";
     refresh();
   } catch (e) { toast(e.message, true); }
 }
