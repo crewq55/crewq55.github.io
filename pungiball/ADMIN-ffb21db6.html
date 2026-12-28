@@ -1059,6 +1059,9 @@ async function salvaPl(i) {
   document.querySelectorAll("#plEdit [data-lk]").forEach(el =>
     nl[el.dataset.lk] = el.dataset.t === "n" ? (+el.value || 0) : el.value);
   try {
+    // charfix = timestamp del fix admin: il gioco applica i char_* ESATTI
+    // una volta (anche in calo — senza questo la sync farebbe solo Max)
+    nuovo.charfix = Math.floor(Date.now() / 1000);
     await db("/users/" + p.uid, "PUT", nuovo);
     if (Object.keys(nl).length) await db("/leaderboard/" + p.uid, "PUT", nl);
     toast("salvato ✓");
