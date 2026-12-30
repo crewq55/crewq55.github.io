@@ -83,6 +83,47 @@
         }
       }
     },
+    "steal": {
+      "$wk": {
+        ".read": "auth != null",
+        "s": {
+          "$k": {
+            ".write": "auth != null &amp;&amp; !root.child('bans').child(auth.uid).exists() &amp;&amp; newData.exists() &amp;&amp; data.parent().parent().child('lk').child($k).child('by').val() == auth.uid &amp;&amp; data.parent().parent().child('lk').child($k).child('ts').val() + 480000 &gt; now &amp;&amp; now - data.parent().parent().child('lk').child($k).child('ts').val() &gt;= 40000",
+            ".validate": "$k.matches(/^p[1-8]$/) &amp;&amp; ((data.parent().parent().child('lk').child($k).child('t').val() == $k &amp;&amp; newData.child('u').val() == auth.uid &amp;&amp; (data.parent().parent().child('lk').child($k).child('mn').val() == 0 || (data.parent().parent().child('lk').child($k).child('tn').val() &lt; data.parent().parent().child('lk').child($k).child('mn').val() &amp;&amp; newData.parent().child(data.parent().parent().child('lk').child($k).child('m').val()).child('u').val() != auth.uid)) &amp;&amp; newData.child('n').isString() &amp;&amp; newData.child('n').val().length &lt;= 30 &amp;&amp; newData.child('av').isNumber() &amp;&amp; newData.child('avv').isNumber() &amp;&amp; newData.child('cor').isNumber() &amp;&amp; newData.child('tit').isString() &amp;&amp; newData.child('tit').val().length &lt;= 30 &amp;&amp; newData.child('lg').isNumber() &amp;&amp; newData.child('lg').val() &gt;= 0 &amp;&amp; newData.child('lg').val() &lt;= 6 &amp;&amp; newData.child('ch').isNumber() &amp;&amp; newData.child('ch').val() &gt;= 0 &amp;&amp; newData.child('ch').val() &lt;= 30 &amp;&amp; newData.child('lv').isNumber() &amp;&amp; newData.child('lv').val() &gt;= 1 &amp;&amp; newData.child('lv').val() &lt;= 30 &amp;&amp; newData.child('au').isNumber() &amp;&amp; newData.child('rec').isNumber() &amp;&amp; newData.child('rec').val() &gt;= 0 &amp;&amp; newData.child('rec').val() &lt;= 6100 &amp;&amp; newData.child('ts').val() == now) || (data.parent().parent().child('lk').child($k).child('m').val() == $k &amp;&amp; data.parent().parent().child('lk').child($k).child('mn').val() != 0 &amp;&amp; ((data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).exists() &amp;&amp; newData.child('u').val() == data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).child('u').val() &amp;&amp; newData.child('n').val() == data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).child('n').val() &amp;&amp; newData.child('ch').val() == data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).child('ch').val() &amp;&amp; newData.child('lv').val() == data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).child('lv').val() &amp;&amp; newData.child('rec').val() == data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).child('rec').val()) || (!data.parent().child(data.parent().parent().child('lk').child($k).child('t').val()).exists() &amp;&amp; newData.child('u').val() == 'bot' + data.parent().parent().child('lk').child($k).child('t').val()))))",
+            "$f": {
+              ".validate": "$f.matches(/^(u|n|av|avv|cor|tit|lg|ch|lv|au|rec|ts)$/)"
+            }
+          }
+        },
+        "lk": {
+          "$k": {
+            ".write": "auth != null &amp;&amp; !root.child('bans').child(auth.uid).exists() &amp;&amp; $k.matches(/^p[1-8]$/) &amp;&amp; (!data.exists() || data.child('by').val() == auth.uid || data.child('ts').val() + 480000 &lt; now)",
+            ".validate": "!newData.exists() || (newData.child('by').val() == auth.uid &amp;&amp; newData.child('ts').val() == now &amp;&amp; newData.child('tn').isNumber() &amp;&amp; newData.child('mn').isNumber() &amp;&amp; ((newData.child('tn').val() == 1 &amp;&amp; newData.child('t').val() == 'p1') || (newData.child('tn').val() == 2 &amp;&amp; newData.child('t').val() == 'p2') || (newData.child('tn').val() == 3 &amp;&amp; newData.child('t').val() == 'p3') || (newData.child('tn').val() == 4 &amp;&amp; newData.child('t').val() == 'p4') || (newData.child('tn').val() == 5 &amp;&amp; newData.child('t').val() == 'p5') || (newData.child('tn').val() == 6 &amp;&amp; newData.child('t').val() == 'p6') || (newData.child('tn').val() == 7 &amp;&amp; newData.child('t').val() == 'p7') || (newData.child('tn').val() == 8 &amp;&amp; newData.child('t').val() == 'p8')) &amp;&amp; ((newData.child('mn').val() == 0 &amp;&amp; newData.child('m').val() == 'p0') || (newData.child('mn').val() == 1 &amp;&amp; newData.child('m').val() == 'p1') || (newData.child('mn').val() == 2 &amp;&amp; newData.child('m').val() == 'p2') || (newData.child('mn').val() == 3 &amp;&amp; newData.child('m').val() == 'p3') || (newData.child('mn').val() == 4 &amp;&amp; newData.child('m').val() == 'p4') || (newData.child('mn').val() == 5 &amp;&amp; newData.child('m').val() == 'p5') || (newData.child('mn').val() == 6 &amp;&amp; newData.child('m').val() == 'p6') || (newData.child('mn').val() == 7 &amp;&amp; newData.child('m').val() == 'p7') || (newData.child('mn').val() == 8 &amp;&amp; newData.child('m').val() == 'p8')) &amp;&amp; newData.child('tn').val() != newData.child('mn').val() &amp;&amp; ($k == newData.child('t').val() || $k == newData.child('m').val()) &amp;&amp; newData.parent().child(newData.child('t').val()).child('by').val() == auth.uid &amp;&amp; newData.parent().child(newData.child('t').val()).child('ts').val() == now &amp;&amp; newData.parent().child(newData.child('t').val()).child('m').val() == newData.child('m').val() &amp;&amp; ((newData.child('mn').val() == 0 &amp;&amp; data.parent().parent().child('s').child('p1').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p2').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p3').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p4').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p5').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p6').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p7').child('u').val() != auth.uid &amp;&amp; data.parent().parent().child('s').child('p8').child('u').val() != auth.uid) || (newData.child('mn').val() != 0 &amp;&amp; newData.parent().child(newData.child('m').val()).child('by').val() == auth.uid &amp;&amp; newData.parent().child(newData.child('m').val()).child('ts').val() == now &amp;&amp; newData.parent().child(newData.child('m').val()).child('t').val() == newData.child('t').val() &amp;&amp; data.parent().parent().child('s').child(newData.child('m').val()).child('u').val() == auth.uid)) &amp;&amp; (newData.parent().parent().child('use').child(auth.uid).child('n').val() != data.parent().parent().child('use').child(auth.uid).child('n').val() || newData.parent().parent().child('use').child(auth.uid).child('d').val() != data.parent().parent().child('use').child(auth.uid).child('d').val()))",
+            "$f": {
+              ".validate": "$f.matches(/^(by|t|m|tn|mn|ts)$/)"
+            }
+          }
+        },
+        "use": {
+          "$uid": {
+            ".write": "auth != null &amp;&amp; auth.uid == $uid &amp;&amp; !root.child('bans').child(auth.uid).exists()",
+            ".validate": "newData.child('d').isNumber() &amp;&amp; newData.child('d').val() * 86400000 &lt;= now &amp;&amp; now &lt; (newData.child('d').val() + 1) * 86400000 &amp;&amp; newData.child('n').isNumber() &amp;&amp; newData.child('n').val() &gt;= 1 &amp;&amp; newData.child('n').val() &lt;= 7 &amp;&amp; ((data.child('d').val() == newData.child('d').val() &amp;&amp; newData.child('n').val() == data.child('n').val() + 1) || (data.child('d').val() != newData.child('d').val() &amp;&amp; newData.child('n').val() == 1))",
+            "$f": {
+              ".validate": "$f.matches(/^(d|n)$/)"
+            }
+          }
+        },
+        "claim": {
+          "$uid": {
+            ".write": "auth != null &amp;&amp; auth.uid == $uid &amp;&amp; !data.exists()",
+            ".validate": "newData.val() == 1"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
     "users": {
       ".read": "auth != null &amp;&amp; root.child('admins').child(auth.uid).exists()",
       "$uid": {
@@ -257,6 +298,7 @@
     <p><code>premiLeader</code><span class="tag">solo admin</span> — premi stagione: <code>p1</code> <code>p2</code> <code>p3</code> <code>p4_10</code> <code>p11_20</code> (numeri). Scrive solo l'admin (Console o pannello), il gioco legge.</p>
     <p><code>torneo/{weekId}/{uid}</code><span class="tag">torneo</span> — classifica torneo della settimana: <code>n</code> nome, <code>av</code>/<code>avv</code> avatar, <code>s0..s2</code> miglior punteggio per sessione (≤20090 = 10 colpi × 2009, <b>monotoni: mai sotto il valore già scritto</b>), <code>t0..t2</code> timestamp. Ognuno scrive solo il PROPRIO uid.</p>
     <p><code>venerdi/{friId}/{uid}</code><span class="tag">evento</span> — classifica Friday King del venerdì: <code>n</code> nome, <code>av</code>/<code>avv</code>/<code>cor</code> avatar+cornice (sempre sincronizzati: il push riparte se cambiano), <code>pf</code> perfect totali (≤12 = 10 colpi + 2 extra, <b>monotono</b>), <code>t</code> timestamp. Ognuno scrive solo il PROPRIO uid.</p>
+    <p><code>steal/{wk}</code><span class="tag">evento</span> — STEAL THE THRONE, classifica top 8 da rubare (<code>wk</code> = giorno unix del lunedì UTC). <code>s/p1..p8</code> posti (<code>u</code> uid o <code>botpK</code>, nome/avatar/cornice/titolo, <code>lg</code> lega, <code>ch</code>/<code>lv</code> char e livello del bot difensore, <code>rec</code> totale 3 colpi). <code>lk/pK</code> lock <code>{by,t,m,tn,mn,ts}</code>: una sfida prende <b>in una sola scrittura</b> il lock del posto sfidato + del proprio posto + 1 chance (<code>use/{uid}</code> = <code>{d,n}</code>, max 7 al giorno) — due sfidanti insieme: passa solo il primo. Lo scambio dei posti è accettato solo col lock valido (<b>≥40s e &lt;8 min</b>), solo verso l'alto, e solo se l'altro posto riceve <b>esattamente</b> chi c'era. <code>claim/{uid}</code> premio della domenica, write-once.</p>
     <p><code>supportMessages/{uid}/{msgId}</code><span class="tag">solo scrittura</span> — messaggi al supporto: email, motivo, testo. L'admin legge tutto.</p>
     <p><code>jackpot/{uid}</code><span class="tag">lettura loggati · scrive il proprietario</span> — ultimo premio speciale della Ruota della Fortuna: <code>n</code> nome, <code>p</code> <code>akras</code>/<code>frame</code>/<code>gold</code>, <code>t</code> = ora server (deve essere <code>now</code>, max 1 write al minuto). Tutti lo leggono (<code>orderBy t</code>, ultimi 10) e mostrano lo striscione colorato "COMPLIMENTI! X HA TROVATO …".</p>
     <p><code>system</code><span class="tag">lettura · scrive admin</span> — gift code (<code>gift/CODE</code> = monete o <code>{"m":coins,"x":scadenza}</code>), override stagioni <code>stagRk</code>/<code>stagTr</code> (unix sec di fine), annunci.</p>
