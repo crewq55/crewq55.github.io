@@ -1010,15 +1010,16 @@ function apriPl(i) {
 async function caricaEditorPl(i) {
   const p = players[i], el = $("plEdit");
   if (!el) return;
-  const [u, lb] = await Promise.all([
+  const [u, lb, fx] = await Promise.all([
     db("/users/" + p.uid, "GET").catch(() => null),
-    db("/leaderboard/" + p.uid, "GET").catch(() => null)]);
+    db("/leaderboard/" + p.uid, "GET").catch(() => null),
+    db("/system/fix/" + p.uid, "GET").catch(() => null)]);
   if (!$("plEdit")) return;
   p.raw = u || p.raw || {};
-  renderEditorPl(i, lb);
+  renderEditorPl(i, lb, fx);
 }
 
-function renderEditorPl(i, lb) {
+function renderEditorPl(i, lb, fx) {
   const p = players[i], u = p.raw || {};
   const inp = (k, v, lk) => {
     const t = typeof v === "number" ? "n" : "s";
@@ -1034,8 +1035,21 @@ function renderEditorPl(i, lb) {
       : inp(k, v);
   }).join("");
   const rowsLb = lb ? Object.keys(lb).sort().map(k => inp(k, lb[k], true)).join("") : "";
+  // fix pendente: il payload autoritativo vive in system/fix/{uid} e il
+  // client lo applica entro ~30s — se char_* live differiscono (device
+  // ancora su build vecchia che ripusha), mostrarlo evita falsi allarmi
+  let fxHtml = "";
+  if (fx && fx.ts && fx.chars) {
+    const diff = Object.keys(fx.chars).filter(k => String(u[k] ?? "") !== String(fx.chars[k]));
+    fxHtml = `<div class="note" style="margin-bottom:8px">🛠 <b>fix admin in attesa</b> (ts ${esc(String(fx.ts))})`
+      + (diff.length
+        ? ` — i char live differiscono su <b>${diff.length}</b> voci; il client li riportera' ai valori del fix appena applica`
+        : " — gia' riflesso sui char live")
+      + `</div>`;
+  }
   $("plEdit").innerHTML = `
     <div class="xs mu2" style="margin-bottom:6px">users/${esc(p.uid)}</div>
+    ${fxHtml}
     ${rows || '<div class="xs mu">nodo vuoto</div>'}
     ${lb ? `<div class="xs mu2" style="margin:12px 0 6px">leaderboard/${esc(p.uid)}</div>${rowsLb}` : ""}
     <div class="row" style="margin-top:10px">
