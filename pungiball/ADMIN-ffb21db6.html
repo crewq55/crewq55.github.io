@@ -1063,6 +1063,11 @@ async function salvaPl(i) {
     // una volta (anche in calo — senza questo la sync farebbe solo Max)
     nuovo.charfix = Math.floor(Date.now() / 1000);
     await db("/users/" + p.uid, "PUT", nuovo);
+    // payload autoritativo in system/fix/{uid} (scrivibile solo da admin):
+    // i push del client non possono sporcarlo -> il fix arriva intatto
+    const chars = {};
+    Object.keys(nuovo).forEach(k => { if (k.startsWith("char_")) chars[k] = nuovo[k]; });
+    await db("/system/fix/" + p.uid, "PUT", { ts: nuovo.charfix, chars });
     if (Object.keys(nl).length) await db("/leaderboard/" + p.uid, "PUT", nl);
     toast("salvato ✓");
     p.raw = nuovo;
