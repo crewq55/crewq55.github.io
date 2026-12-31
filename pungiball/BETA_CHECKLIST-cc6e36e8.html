@@ -418,6 +418,21 @@ terms are published. Online services use Firebase with strict access rules
   </div>
 
   <div class="rel">
+    <div class="rel-h"><span class="ver">v0.1.18</span><span class="st wip">IN PREPARAZIONE</span><span class="meta">code 19 · prossima release</span></div>
+    <div class="rel-b">
+      <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
+      <ul class="fx">
+        <li><span><b>PENDING — pannello RATING</b>: serve il <b>background panel fatto in Unity dall'utente</b>, poi wiring: 4-5⭐ → link Play Store, ≤3⭐ → feedback su <code>supportMessages</code>; trigger dopo vittoria/day-7, una volta per versione</span></li>
+        <li><span><b>PENDING — AdMob SDK vero</b>: le unit rewarded/interstitial vanno create in AdMob (app "PunchKing Arcade" confermata + linkata alla scheda) e gli ID collegati in <code>AdsSdk.cs</code>; house ad resta il fallback offline/no-fill</span></li>
+        <li><span><b>VERIFICA POST-LANCIO — lunedì 4 gen</b>: Steal parte da solo a mezzanotte server (gate <code>Partito</code>) — controllare che sfide/badge/track si accendano e che il primo giro di chance sia corretto; domenica primo premio</span></li>
+        <li><span><b>VERIFICA POST-LANCIO — fix admin</b>: quando 0.1.17 arriva sui device, <code>system/fix</code> applica TheKing (Ronny lv13, altri lv2) e FranceBoss (Young lv13, altri lv2) entro ~30s — confermare in admin che i char restano fissi</span></li>
+        <li><span><b>DA TESTARE — boss lv2 "non parte"</b>: fix <code>busy</code> incastrato committato (watchdog 15s + release su panel nascosto) ma causa non confermata — se START resta morto, il log <code>[Boss] Gioca negato</code>/<code>Avvia saltato</code> in logcat dice la causa esatta</span></li>
+        <li><span><b>DA TESTARE — Steal end-to-end</b>: sfida vs bot e vs ghost giocatore reale, chance/ads, lock concorrente (2 device sullo stesso posto), ricompense giornaliere 2/4/6 (conteggio a fine match), premio domenica, reset lunedì, vetrina pre-lancio (sfide disabilitate + countdown)</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rel">
     <div class="rel-h"><span class="ver">v0.1.17</span><span class="st wip">IN PREPARAZIONE</span><span class="meta">code 18 · release di DOMENICA</span></div>
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
