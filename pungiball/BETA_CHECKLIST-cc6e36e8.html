@@ -288,8 +288,8 @@
       <div class="eyebrow">Command Center · closed beta Alpha</div>
       <h1>PunchKing Arcade</h1>
       <div class="chips">
-        <span class="chip gr">● v0.1.12 ai tester</span>
-        <span class="chip gd">◐ v0.1.14 in build · code 15</span>
+        <span class="chip gr">● v0.1.17 ai tester</span>
+        <span class="chip gd">◐ v0.1.18 in prep · code 19</span>
         <span class="chip">Android · Unity 6 · Firebase</span>
         <span class="chip">6 lingue</span>
       </div>
@@ -305,26 +305,26 @@
   <div class="kpis">
     <div class="kpi gr"><b id="st-done">–</b><span>task completati</span></div>
     <div class="kpi rd"><b id="st-todo">–</b><span>ancora da fare</span></div>
-    <div class="kpi gd"><b>0.1.12</b><span>versione ai tester · code 13</span></div>
+    <div class="kpi gd"><b>0.1.17</b><span>versione ai tester · code 18</span></div>
     <div class="kpi"><b>Alpha</b><span>canale test chiuso</span></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>🚀 Rilascio v0.1.16 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
+    <div class="card-h"><h3>🚀 Rilascio v0.1.18 — passo per passo</h3><span class="right sm mu" id="pipeT"></span></div>
     <div class="pbar"><i id="pipeB"></i></div>
     <div class="pipe" id="pipe">
-      <div class="item"><input type="checkbox" data-k="r0116_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.16</code> · <code>Bundle Version Code 17</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_2"><span><b><span class="stp">02</span>Regole Firebase — OBBLIGATORIE</b><small><b>già pubblicate</b> (jackpot + tit pubblico + lock char_*/torneo/venerdì). Verifica solo che siano live: Firebase Console → Realtime Database → Regole = contenuto di <code>regole_firebase.txt</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small>nessun log nuovo in questa release, spunta e basta</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_5"><span><b><span class="stp">05</span>Test in editor</b><small><b>Day-7</b>: tap forziere → parte l'AD → cornice SEASON 1 nel popup, sbloccata nel profilo; ad chiusa prima = niente premio · <b>Reset 7-days</b>: al primo avvio tutti ripartono da day1 · <b>Intro</b>: Nyx/Astra/Akras entrano con cinematica · <b>Ruota</b>: premi al tap, jackpot + striscione · <b>Ticket</b>: Buttonruotanow + slot shop 3 ads · reward 24h anti-reset · classifica cache istantanea · CharSelect: max stat → UN livello solo · gift code con ticket riscattabile · offline: niente house ad</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_6"><span><b><span class="stp">06</span>06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.16OFF.aab</code></small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>17 (0.1.16)</b>. ⚠️ la 0.1.15 live viene <b>superata</b>: i tester riceveranno direttamente la 0.1.16</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>17 (0.1.16)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.16</b>. Solo allora step 11</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.16</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.16</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.16 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
-      <div class="item"><input type="checkbox" data-k="r0116_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.15</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_1"><span><b><span class="stp">01</span>Versione dentro Unity</b><small>Player Settings → <code>Version 0.1.18</code> · <code>Bundle Version Code 19</code>. Solo dall'editor — modificato da file con Unity aperto viene sovrascritto</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_2"><span><b><span class="stp">02</span>Regole Firebase — OBBLIGATORIE</b><small><b>già pubblicate</b> ✓ (<code>nomi</code>, <code>inviti</code>, <code>richieste</code>+cnt, <code>amici</code>, <code>presenza</code>, <code>regali</code>, <code>regaliSent</code>, <code>sfide</code>). Verifica solo che siano live: Firebase Console → Realtime Database → Regole = contenuto di <code>docs/firebase_rules.json</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_3"><span><b><span class="stp">03</span>Target Architectures: ARMv7 + ARM64</b><small>verifica che restino spuntati <b>ARMv7</b> + ARM64 (senza ARMv7 i device a 32 bit come il Redmi A3 restano fuori)</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_4"><span><b><span class="stp">04</span>Togli i log di debug</b><small>nessun log nuovo in questa release, spunta e basta</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_5"><span><b><span class="stp">05</span>Test in editor + 2 device</b><small><b>Inviti e2e</b>: A copia il link → B "installa" con referrer (<code>InstallRef</code> legge <code>inv=</code>) → entry <code>inviti/{A}/{B} v:0</code> → B fa tutorial + 1 ranked → flip v:1 e A vede +1 VALID + claim soglia · <b>Amici e2e</b>: A cerca B in Panelinvitaamico → B la vede in Panelrichiesta (badge pulsante) → accetta → <code>amici/</code> su entrambi; rifiuto → delete; errori: nome non trovato / te stesso / già amico / già inviata / max 5 · <b>Nav</b>: ButtonBackfriended/Playzoneback, tap-fuori chiude · <b>Lingue</b>: testi nuovi in tutte le 6 · <b>CharSelect</b>: entrata camminando · ranked Bronze 1/1/1</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_6"><span><b><span class="stp">06</span>Build AAB</b><small>File → Build Settings: <b>Development Build OFF</b> · <b>Build App Bundle ON</b> → salva come <code>PunchKingArcade0.1.18OFF.aab</code></small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_7"><span><b><span class="stp">07</span>Upload su Alpha</b><small>Play Console → Test chiusi → Alpha → Crea nuova release → carica l'AAB → la tabella deve dire <b>19 (0.1.18)</b>. ⚠️ la 0.1.17 live viene <b>superata</b>: i tester riceveranno direttamente la 0.1.18</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_8"><span><b><span class="stp">08</span>Nome + note di rilascio</b><small>Nome <code>19 (0.1.18)</code> · note en-US + it-IT pronte nella pagina <a href="#rel" data-go="rel">📦 Release</a> (copia con un clic) → Salva → Controlla release</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_9"><span><b><span class="stp">09</span>Invia per la revisione</b><small>Panoramica pubblicazione → "Invia modifiche per la revisione". Gli avvisi gialli (deoffuscamento / simboli nativi) non bloccano</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_10"><span><b><span class="stp">10</span>LIVE — "Disponibile per tester selezionati"</b><small>aspetta questa scritta in Play Console. ⚠️ "Disponibile" NON vuol dire che i telefoni la vedono: la propagazione dello store richiede ore. Prova sul TUO telefono: Play Store → Gestisci app → aggiorna → in gioco Impostazioni deve dire <b>V 0.1.18</b>. Solo allora step 11</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_11"><span><b><span class="stp">11</span>Force update → minVer 0.1.18</b><small><a href="ADMIN.html#st" target="_blank">ADMIN → Stagione & versione</a> → <code>0.1.18</code> → Imposta. Mai prima che il tuo telefono abbia la 0.1.18 installata dallo store — altrimenti loop AGGIORNA → gioco → AGGIORNA</small></span></div>
+      <div class="item"><input type="checkbox" data-k="r0118_12"><span><b><span class="stp">12</span>Avvisa i tester</b><small>messaggio pronto in <a href="#rel" data-go="rel">📦 Release</a> → mailing list Alpha. Opzionale: striscione in-game da ADMIN → Broadcast con <code>vermax 0.1.17</code></small></span></div>
     </div>
   </div>
 
@@ -422,7 +422,10 @@ terms are published. Online services use Firebase with strict access rules
     <div class="rel-b">
       <h4 style="margin-top:0">Cosa ci sarà dentro</h4>
       <ul class="fx">
-        <li><span><b>NOVITÀ — INVITA E VINCI</b> (<code>InvitiPremi</code>): <code>PanelFriendadd → Buttoninvita → Panelinvita</code> — 5 soglie (1=1000M, 3=2500M, 5=5000M, 10=8 ticket, 15=12 ticket), contatore "INVITE c/t VALID USERS" con c/t giallo, COPY LINK (link store + nome = codice), coach al primo open + <code>Buttoninfoinvito</code>, claim pulsanti + dim a preso (cloud <code>users/invc</code> bitmask). <b>Invitato</b>: "HAI UN CODICE?" (bottone runtime in fondo al panel) → nome amico → <code>nomi/{nome}=uid</code> → entry <code>inviti/{inviter}/{me} v:0</code> → diventa VALIDO a tutorial fatto + 1a ranked (flip v:1 con gate regole su <code>users/tutorial+rkp</code>). ⚠️ <b>DEPLOY REGOLE prima del test</b>: <code>firebase_rules.json</code> aggiunge nodi <code>nomi</code> + <code>inviti</code></span></li>
+        <li><span><b>NOVITÀ — INVITA E VINCI, referral automatico</b> (<code>InvitiPremi</code> + <code>InstallRef</code>): <code>PanelFriendadd → Buttoninvita → Panelinvita</code> — 5 soglie (1=1000M, 3=2500M, 5=5000M, 10=8 ticket, 15=12 ticket), contatore "INVITE c/t VALID USERS" con c/t giallo, coach al primo open + <code>Buttoninfoinvito</code>, claim pulsanti + dim a preso (cloud <code>users/invc</code> bitmask). <b>COPY LINK</b> copia il link store con <code>&referrer=inv=&lt;uid&gt;</code> → l'invitato installa dal link e <code>InstallRef.cs</code> (nuovo; dip. EDM External Dependency Manager aggiunta) legge l'install referrer del Play → entry automatica <code>inviti/{inviter}/{me} v:0</code> — <b>niente più codice da digitare</b> (pannello "HAI UN CODICE?" rimosso). Flip v:1 a tutorial fatto + 1a ranked (gate regole su <code>users/tutorial+rkp</code>). Regole <code>nomi</code>/<code>inviti</code> <b>già pubblicate</b> ✓</span></li>
+        <li><span><b>NOVITÀ — AGGIUNGI AMICO + richieste amicizia</b> (<code>Amici.cs</code>, nuovo): <code>PanelFriendadd → Buttonaddamico → Panelinvitaamico</code> — <code>imputfieldamico</code> (TMP) → lookup <code>nomi/</code> → <code>Buttonaddamico</code> scrive <code>richieste/{target}/{me}</code> (+cnt atomico, max 5). Errori localizzati (<code>am_*</code> ×6): nome non trovato / te stesso / già amico / già inviata / richieste piene. <code>Buttonfriendrequest → Panelrichiesta</code>: 5 righe con avatar (<code>Imageprofiloamico</code>), icona lega (<code>Imageranklamico</code>), nome, livello — ACCETTA scrive <code>amici/</code> su entrambe le parti + cancella la richiesta, RIFIUTA solo delete. Badge pulsante su <code>Buttonfriendrequest</code> (poll 30s), <code>ButtonBackfriended</code> riporta al PanelEvent, tap-fuori chiude, <code>BackManager</code> hookato. Regole <code>richieste</code>/<code>amici</code>/<code>presenza</code>/<code>regali</code>/<code>regaliSent</code>/<code>sfide</code> <b>già pubblicate</b> ✓</span></li>
+        <li><span><b>FIX CRITICO — traduzioni tutte rotte</b> (<code>Lang.cs</code>, commit <code>64bd322</code>): <code>ms_title/ms_claim/ms_bonus</code> erano definiti <b>due volte</b> nel dizionario <code>D</code> → <code>ArgumentException</code> nel costruttore statico → <code>D=null</code> e <b>ogni Lang.T() restituiva la chiave grezza</b> (silenzioso dal blocco "Christmas challenge"). Rinominate <code>mc_*</code> + fix 3 usage in <code>MissioniStellePanel.cs</code></span></li>
+        <li><span><b>FIX — TagManager/TMP</b>: layer/tag mancanti in scena per i nuovi pannelli (side menu ultra pong + intro char) — sistemato in editor</span></li>
         <li><span><b>NOVITÀ — entrata camminando PanelCharacter</b> (<code>CharSelect</code>): il char selezionato entra da sinistra camminando (camminata.fbx / CamminataGirl.fbx donne), ruota verso camera e crossfade walk→idle; 1.7s, clip 0.9x</span></li>
         <li><span><b>FIX — ranked Bronze tutto LV1</b>: i 3 colpi del turno erano 1/2/2 → ora Bronze 1/1/1 e Silver eredita 1/2/2</span></li>
         <li><span><b>FIX — macchina tutorial fissa LV1</b>: <code>Impact()</code> alzava il livello anche in tutorial (mancava il guard <code>!tutorial</code>)</span></li>
@@ -433,7 +436,33 @@ terms are published. Online services use Firebase with strict access rules
         <li><span><b>VERIFICA POST-LANCIO — fix admin</b>: quando la <b>0.1.18</b> (non la 0.1.17 — v18 ha la race) arriva sui device, <code>system/fix</code> applica TheKing (Ronny lv13, altri lv2) e FranceBoss (Young lv13, altri lv2) entro ~30s — confermare in admin che i char restano fissi</span></li>
         <li><span><b>DA TESTARE — boss lv2 "non parte"</b>: fix <code>busy</code> incastrato committato (watchdog 15s + release su panel nascosto) ma causa non confermata — se START resta morto, il log <code>[Boss] Gioca negato</code>/<code>Avvia saltato</code> in logcat dice la causa esatta</span></li>
         <li><span><b>DA TESTARE — Steal end-to-end</b>: sfida vs bot e vs ghost giocatore reale, chance/ads, lock concorrente (2 device sullo stesso posto), ricompense giornaliere 2/4/6 (conteggio a fine match), premio domenica, reset lunedì, vetrina pre-lancio (sfide disabilitate + countdown)</span></li>
+        <li><span><b>DA TESTARE — inviti + amici e2e (2 account)</b>: A copia link invito → B installa/apre → <code>inviti/{A}/{B}</code> appare (v:0) → B finisce tutorial + 1 ranked → VALID (v:1) e A claima la soglia · A cerca B per nome in Panelinvitaamico → richiesta → B accetta in Panelrichiesta → <code>amici/</code> su entrambi · casi limite: max 5 richieste, doppio invio, nome inesistente</span></li>
       </ul>
+      <div class="cpbox"><div class="cpbox-h">📝 Note Play Console · en-US + it-IT<span class="cc" data-max="500"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>&lt;en-US&gt;
+• NEW: INVITE &amp; WIN — Invite friends with your link: they join, you earn coins and tickets!
+• NEW: ADD FRIENDS — Send and accept friend requests, build your squad!
+• NEW: WALK-IN ENTRY — Your fighter now walks into character select in style!
+• General improvements and bug fixes.
+&lt;/en-US&gt;
+&lt;it-IT&gt;
+• NOVITÀ: INVITA E VINCI — Invita gli amici col tuo link: loro entrano, tu vinci monete e ticket!
+• NOVITÀ: AGGIUNGI AMICI — Manda e accetta richieste di amicizia, crea la tua squadra!
+• NOVITÀ: INGRESSO CAMMINANDO — Il tuo fighter entra in scena con stile!
+• Miglioramenti generali e correzioni di bug.
+&lt;/it-IT&gt;</pre></div>
+      <div class="cpbox"><div class="cpbox-h">✉️ Messaggio ai tester<span class="cc"></span><button class="btn sm" data-copy>Copia</button></div>
+<pre>**Beta v0.1.18 is OUT!**
+
+A new update is now available!
+
+• **INVITE &amp; WIN — Rewards for every friend!** Share your personal link — when a friend installs and plays, they automatically count for you: up to 8,500 coins and 20 wheel tickets to claim!
+• **ADD FRIENDS — Build your squad!** Search a player by name, send a friend request and manage them in the new panel — gifts and direct challenges are coming next!
+• **WALK-IN ENTRY — Arrive in style!** Your fighter now walks into the character select screen — plus Bronze ranked is now fair for everyone!
+
+Update the game, try the new features and share your feedback with us. Your suggestions help us improve ArcadePunchKing!
+
+**Thank you for being part of the ArcadePunchKing Beta!**</pre></div>
     </div>
   </div>
 
